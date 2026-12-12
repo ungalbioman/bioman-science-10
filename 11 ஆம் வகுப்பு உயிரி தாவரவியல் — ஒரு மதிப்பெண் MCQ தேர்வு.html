@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11 ஆம் வகுப்பு உயிரி தாவரவியல் — ஒரு மதிப்பெண் MCQ தேர்வு</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Noto Sans Tamil', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f7f5;
+      color: #111827;
+    }
+    .tamil-option-badge {
+      min-width: 2rem;
+      height: 2rem;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-emerald-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-700/80 border border-emerald-500/40 flex items-center justify-center shrink-0">
+          <i data-lucide="sprout" class="w-5 h-5 text-emerald-200"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight">11 ஆம் வகுப்பு உயிரி தாவரவியல்</h1>
+          <p class="text-xs text-emerald-200">அனைத்துப் பாடங்கள் (1–15) • ஒரு மதிப்பெண் MCQ பயிற்சி &amp; தேர்வு</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-2">
+        <button id="navHomeBtn" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-emerald-800 hover:bg-emerald-700 transition flex items-center gap-1.5">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>முகப்பு</span>
+        </button>
+        <button id="navStudyBtn" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-emerald-800/70 hover:bg-emerald-700 transition flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>விடை வங்கி</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <!-- HOME / SETUP VIEW -->
+    <section id="viewHome" class="space-y-6">
+      <!-- Top Summary & Quick Start -->
+      <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-gray-100">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 mb-2">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i>
+              TNSCERT புதிய பாடத்திட்டம்
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-900">MCQ வினாடி வினா அமைப்பு</h2>
+            <p class="text-sm text-gray-600 mt-1">தேர்வு செய்ய வேண்டிய பாடங்கள் மற்றும் தேர்வு முறையைத் தேர்ந்தெடுத்துத் தொடங்கவும்.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-2.5 text-center">
+              <div id="totalQuestionsStat" class="text-xl font-bold text-emerald-800">82</div>
+              <div class="text-xs text-emerald-700">மொத்த வினாக்கள்</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-100 rounded-xl px-4 py-2.5 text-center">
+              <div id="bookmarkedCountStat" class="text-xl font-bold text-amber-800">0</div>
+              <div class="text-xs text-amber-700">குறித்த வினாக்கள்</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode & Options -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-5">
+          <!-- Mode Selection -->
+          <div>
+            <label class="block text-sm font-semibold text-gray-800 mb-2">தேர்வு முறை (Mode)</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" id="modePracticeBtn" class="p-3.5 rounded-xl border-2 text-left transition border-emerald-600 bg-emerald-50/70">
+                <div class="flex items-center gap-2 font-semibold text-sm text-emerald-900">
+                  <i data-lucide="lightbulb" class="w-4 h-4 text-emerald-600"></i>
+                  பயிற்சி முறை
+                </div>
+                <p class="text-xs text-gray-600 mt-1">உடனடி விடை &amp; விளக்கத்துடன் பயிற்சி செய்யலாம்.</p>
+              </button>
+              <button type="button" id="modeExamBtn" class="p-3.5 rounded-xl border-2 text-left transition border-gray-200 bg-white hover:border-gray-300">
+                <div class="flex items-center gap-2 font-semibold text-sm text-gray-900">
+                  <i data-lucide="timer" class="w-4 h-4 text-indigo-600"></i>
+                  தேர்வு முறை
+                </div>
+                <p class="text-xs text-gray-600 mt-1">நேரக் கட்டுப்பாட்டுடன் (Timer) இறுதியில் மதிப்பெண்.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Extra Toggles -->
+          <div class="flex flex-col justify-between gap-3">
+            <label class="block text-sm font-semibold text-gray-800">கூடுதல் விருப்பங்கள்</label>
+            <div class="space-y-2.5">
+              <label class="flex items-center justify-between p-3 rounded-xl border border-gray-200 bg-gray-50/60 cursor-pointer hover:bg-gray-50">
+                <span class="text-sm text-gray-800 flex items-center gap-2">
+                  <i data-lucide="shuffle" class="w-4 h-4 text-gray-500"></i>
+                  வினாக்களைக் கலக்கு (Shuffle Questions)
+                </span>
+                <input type="checkbox" id="shuffleToggle" class="w-4 h-4 accent-emerald-700 rounded" />
+              </label>
+              <label class="flex items-center justify-between p-3 rounded-xl border border-gray-200 bg-gray-50/60 cursor-pointer hover:bg-gray-50">
+                <span class="text-sm text-gray-800 flex items-center gap-2">
+                  <i data-lucide="bookmark" class="w-4 h-4 text-amber-500"></i>
+                  குறித்த வினாக்கள் மட்டும் (Bookmarked Only)
+                </span>
+                <input type="checkbox" id="bookmarkedOnlyToggle" class="w-4 h-4 accent-emerald-700 rounded" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Start Action Bar -->
+        <div class="mt-6 pt-5 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-sm text-gray-700">
+            தேர்ந்தெடுக்கப்பட்டவை: <span id="selectedChapterCount" class="font-bold text-emerald-800">15</span> பாடங்கள் •
+            <span id="selectedQuestionCount" class="font-bold text-emerald-800">82</span> வினாக்கள்
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+            <button id="selectAllBtn" class="px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
+              அனைத்தையும் தேர்ந்தெடு
+            </button>
+            <button id="clearAllBtn" class="px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
+              நீக்கு
+            </button>
+            <button id="startQuizBtn" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span>தேர்வைத் தொடங்கு</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter Grid by Unit -->
+      <div id="chaptersContainer" class="space-y-5"></div>
+    </section>
+
+    <!-- QUIZ RUNNER VIEW -->
+    <section id="viewQuiz" class="hidden space-y-5">
+      <!-- Top Status Bar -->
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="quizModeBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800">பயிற்சி முறை</span>
+          <span class="text-sm font-semibold text-gray-800">
+            வினா <span id="qIndexDisplay">1</span> / <span id="qTotalDisplay">10</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div id="liveScoreBox" class="text-sm font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg">
+            மதிப்பெண்: <span id="liveScoreVal">0</span>
+          </div>
+          <div id="timerBox" class="hidden text-sm font-mono font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-lg flex items-center gap-1.5">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+            <span id="timerDisplay">00:00</span>
+          </div>
+          <button id="togglePaletteBtn" class="lg:hidden px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-medium text-gray-700 hover:bg-gray-50 flex items-center gap-1">
+            <i data-lucide="grid" class="w-4 h-4"></i>
+            <span>பட்டியல்</span>
+          </button>
+          <button id="finishQuizBtn" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition">
+            முடி &amp; மதிப்பிடு
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+        <div id="quizProgressBar" class="bg-emerald-600 h-2 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Card -->
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-gray-200 shadow-sm p-5 sm:p-6 space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <span id="qChapterBadge" class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-100">
+              பாடம் 1: உயிரி உலகம்
+            </span>
+            <button id="bookmarkBtn" class="p-2 rounded-lg border border-gray-200 hover:bg-amber-50 text-gray-500 transition" title="வினாவைக் குறிக்க">
+              <i data-lucide="bookmark" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <h3 id="questionText" class="text-base sm:text-lg font-semibold text-gray-900 leading-relaxed whitespace-pre-line"></h3>
+
+          <!-- Options -->
+          <div id="optionsContainer" class="space-y-3"></div>
+
+          <!-- Practice Mode Explanation -->
+          <div id="explanationBox" class="hidden p-4 rounded-xl border text-sm leading-relaxed"></div>
+
+          <!-- Navigation Buttons -->
+          <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
+            <button id="prevBtn" class="px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>முந்தையது</span>
+            </button>
+            <button id="nextBtn" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold flex items-center gap-1.5">
+              <span>அடுத்தது</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Palette Sidebar -->
+        <aside id="paletteSidebar" class="hidden lg:block lg:col-span-4 bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-semibold text-sm text-gray-800">வினாப் பட்டியல்</h4>
+            <span id="answeredCountLabel" class="text-xs text-gray-500">0 / 0 பதிலளித்தது</span>
+          </div>
+          <div id="paletteGrid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-80 overflow-y-auto custom-scroll p-0.5"></div>
+          <div class="pt-3 border-t border-gray-100 flex flex-wrap gap-3 text-xs text-gray-600">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> பதிலளித்தது</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-gray-200 inline-block"></span> பதிலளிக்காதது</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded ring-2 ring-amber-400 bg-amber-50 inline-block"></span> குறித்தது</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULTS VIEW -->
+    <section id="viewResults" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-6 border-b border-gray-100">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700">தேர்வு முடிவுகள்</span>
+            <h2 class="text-2xl font-bold text-gray-900 mt-1">உங்கள் செயல்திறன் அறிக்கை</h2>
+            <p id="resultTimeText" class="text-sm text-gray-500 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button id="retryWrongBtn" class="hidden px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition flex items-center gap-1.5">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>தவறானவற்றை மீண்டும் செய்</span>
+            </button>
+            <button id="newQuizBtn" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition flex items-center gap-1.5">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>புதிய தேர்வு</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Score Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-6">
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-center">
+            <div id="resScore" class="text-2xl font-bold text-emerald-800">0 / 0</div>
+            <div class="text-xs text-emerald-700 mt-1">மொத்த மதிப்பெண்</div>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-100 text-center">
+            <div id="resPercent" class="text-2xl font-bold text-indigo-800">0%</div>
+            <div class="text-xs text-indigo-700 mt-1">சதவீதம்</div>
+          </div>
+          <div class="p-4 rounded-xl bg-green-50 border border-green-100 text-center">
+            <div id="resCorrect" class="text-2xl font-bold text-green-700">0</div>
+            <div class="text-xs text-green-700 mt-1">சரியானவை</div>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-100 text-center">
+            <div id="resWrong" class="text-2xl font-bold text-rose-700">0</div>
+            <div class="text-xs text-rose-700 mt-1">தவறானவை / விடப்பட்டவை</div>
+          </div>
+        </div>
+
+        <!-- Chapter-wise Breakdown -->
+        <div>
+          <h3 class="text-sm font-semibold text-gray-800 mb-3">பாடம் வாரியான மதிப்பெண்</h3>
+          <div id="chapterBreakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Detailed Review -->
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-lg font-bold text-gray-900">வினா &amp; விடை ஆய்வு</h3>
+          <div class="flex flex-wrap gap-2" id="reviewFilterBtns">
+            <button data-filter="all" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 text-white">அனைத்தும்</button>
+            <button data-filter="wrong" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200">தவறானவை</button>
+            <button data-filter="correct" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200">சரியானவை</button>
+            <button data-filter="bookmarked" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200">குறித்தவை</button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- STUDY / ANSWER BANK VIEW -->
+    <section id="viewStudy" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-gray-900">முழு விடை வங்கி (Quick Revision)</h2>
+            <p class="text-sm text-gray-600">அனைத்து 15 பாடங்களின் ஒரு மதிப்பெண் வினாக்கள் மற்றும் சரியான விடைகள்.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="studyChapterFilter" class="px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="all">அனைத்துப் பாடங்களும் (1–15)</option>
+            </select>
+            <input id="studySearchInput" type="text" placeholder="வினாவைத் தேடு..." class="px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+      </div>
+      <div id="studyList" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <!-- In-Page Modal -->
+  <div id="modalOverlay" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 id="modalTitle" class="text-lg font-bold text-gray-900">உறுதிப்படுத்தவும்</h3>
+      <p id="modalMessage" class="text-sm text-gray-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button id="modalCancelBtn" class="px-4 py-2 rounded-xl border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50">ரத்து செய்</button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold">சரி</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-gray-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    const CHAPTERS = [
+      { id: 1, unit: "அலகு I: உயிரி உலகின் பன்முகத்தன்மை", title: "1. உயிரி உலகம்" },
+      { id: 2, unit: "அலகு I: உயிரி உலகின் பன்முகத்தன்மை", title: "2. தாவர உலகம்" },
+      { id: 3, unit: "அலகு II: தாவரப் புறஅமைப்பியல் மற்றும் மூடுவிதைத்தாவரங்களின் வகைப்பாடு", title: "3. உடலப் புற அமைப்பியல்" },
+      { id: 4, unit: "அலகு II: தாவரப் புறஅமைப்பியல் மற்றும் மூடுவிதைத்தாவரங்களின் வகைப்பாடு", title: "4. இனப்பெருக்க புற அமைப்பியல்" },
+      { id: 5, unit: "அலகு II: தாவரப் புறஅமைப்பியல் மற்றும் மூடுவிதைத்தாவரங்களின் வகைப்பாடு", title: "5. வகைப்பாட்டியல் மற்றும் குழுமப் பரிணாம வகைப்பாட்டியல்" },
+      { id: 6, unit: "அலகு III: செல் உயிரியல் மற்றும் உயிரி மூலக்கூறுகள்", title: "6. செல்: ஒரு வாழ்வியல் அலகு" },
+      { id: 7, unit: "அலகு III: செல் உயிரியல் மற்றும் உயிரி மூலக்கூறுகள்", title: "7. செல் சுழற்சி" },
+      { id: 8, unit: "அலகு III: செல் உயிரியல் மற்றும் உயிரி மூலக்கூறுகள்", title: "8. உயிரி மூலக்கூறுகள்" },
+      { id: 9, unit: "அலகு IV: தாவர உள்ளமைப்பியல்", title: "9. திசு மற்றும் திசுத்தொகுப்பு" },
+      { id: 10, unit: "அலகு IV: தாவர உள்ளமைப்பியல்", title: "10. இரண்டாம் நிலை வளர்ச்சி" },
+      { id: 11, unit: "அலகு V: தாவர செயலியல்", title: "11. தாவரங்களில் கடத்து முறைகள்" },
+      { id: 12, unit: "அலகு V: தாவர செயலியல்", title: "12. கனிம ஊட்டம்" },
+      { id: 13, unit: "அலகு V: தாவர செயலியல்", title: "13. ஒளிச்சேர்க்கை" },
+      { id: 14, unit: "அலகு V: தாவர செயலியல்", title: "14. சுவாசித்தல்" },
+      { id: 15, unit: "அலகு V: தாவர செயலியல்", title: "15. தாவர வளர்ச்சியும் படிம வளர்ச்சியும்" }
+    ];
+
+    const QUESTIONS = [
+      // Chapter 1
+      {
+        id: "1-1", chapterId: 1,
+        q: "பின்வருவனவற்றுள் வைரஸ்களைப் பற்றிய சரியான கூற்று எது?",
+        options: ["வளர்சிதை மாற்றத்தைக் கொண்டுள்ளன", "நிலைமாறும் ஒட்டுண்ணிகளாகும்", "DNA அல்லது RNA-வைக் கொண்டுள்ளன", "நொதிகள் காணப்படுகின்றன"],
+        ans: 2,
+        exp: "வைரஸ்கள் உயிரற்ற மற்றும் உயிருள்ள பண்புகளைக் கொண்டவை; இவை மரபுப் பொருளாக DNA அல்லது RNA-வைக் கொண்டுள்ளன."
+      },
+      {
+        id: "1-2", chapterId: 1,
+        q: "கிராம் நேர் பாக்டீரியங்களைப் பற்றிய தவறான கூற்றைக் கண்டறிக.",
+        options: ["டெக்காயிக் அமிலம் காணப்படுவதில்லை", "செல்சுவரில் அதிகளவு பெப்டிடோகிளைக்கான் உள்ளது", "செல்சுவர் ஓரடுக்கால் ஆனது", "லிப்போபாலிசாக்கரைடுகள் கொண்ட செல்சுவர்"],
+        ans: 0,
+        exp: "கிராம் நேர் பாக்டீரியங்களின் செல்சுவரில் டெக்காயிக் அமிலம் காணப்படுகிறது. எனவே 'காணப்படுவதில்லை' என்பது தவறான கூற்றாகும்."
+      },
+      {
+        id: "1-3", chapterId: 1,
+        q: "ஆர்க்கிபாக்டீரியம் எது?",
+        options: ["அசட்டோபாக்டர்", "எர்வினீயா", "டிரிப்போனிமா", "மெத்தனோபாக்டீரியம்"],
+        ans: 3,
+        exp: "மெத்தனோபாக்டீரியம் என்பது சதுப்பு நிலங்களிலும் கால்நடைகளின் இரைப்பையிலும் வாழும் ஆர்க்கிபாக்டீரியம் ஆகும்."
+      },
+      {
+        id: "1-4", chapterId: 1,
+        q: "நீலப்பசும் பாசிகளோடு தொடர்புடைய சரியான கூற்று எது?",
+        options: ["நகர்வதற்கான உறுப்புகள் இல்லை", "செல்சுவரில் செல்லுலோஸ் காணப்படுகிறது", "உடலத்தைச் சுற்றி மியூசிலேஜ் காணப்படுவதில்லை", "ஃபுளோரிடியன் தரசம் காணப்படுகிறது"],
+        ans: 0,
+        exp: "நீலப்பசும் பாசிகளில் (சயனோபாக்டீரியா) கசையிழை போன்ற நகர்வதற்கான உறுப்புகள் இல்லை."
+      },
+      {
+        id: "1-5", chapterId: 1,
+        q: "சரியாகப் பொருந்திய இணையைக் கண்டறிக.",
+        options: ["ஆக்டினோமைசீட்கள் – தாமதித்த வெப்புநோய்", "மைக்கோபிளாஸ்மா – கழலைத் தாடை நோய்", "பாக்டீரியங்கள் – நுனிக்கழலை நோய்", "பூஞ்சைகள் – சந்தனக் கூர்நுனி நோய்"],
+        ans: 2,
+        exp: "அக்ரோபாக்டீரியம் டியூமிஃபேசியன்ஸ் என்ற பாக்டீரியம் தாவரங்களில் நுனிக்கழலை நோயை (Crown gall) ஏற்படுத்துகிறது."
+      },
+
+      // Chapter 2
+      {
+        id: "2-1", chapterId: 2,
+        q: "எப்பிரிவு தாவரம் ஓங்கிய கேமீட்டகத் தாவர சந்ததியைக் கொண்டது?",
+        options: ["டெரிடோஃபைட்கள்", "பிரையோஃபைட்கள்", "ஜிம்னோஸ்பெர்ம்கள்", "ஆஞ்சியோஸ்பெர்ம்கள்"],
+        ans: 1,
+        exp: "பிரையோஃபைட்களில் ஓங்கிய நிலை ஒற்றைமடிய கேமீட்டகத் தாவர சந்ததியாகும்."
+      },
+      {
+        id: "2-2", chapterId: 2,
+        q: "டெரிடோஃபைட்களில் கேமீட்டகத் தாவர சந்ததியைக் குறிப்பது...",
+        options: ["முன்உடலம் (Prothallus)", "உடலம் (Thallus)", "கூம்பு", "வேர்த்தாங்கி"],
+        ans: 0,
+        exp: "டெரிடோஃபைட்களில் ஸ்போர்கள் முளைத்து உருவாகும் முன்உடலம் (Prothallus) கேமீட்டகத் தாவர சந்ததியைக் குறிக்கிறது."
+      },
+      {
+        id: "2-3", chapterId: 2,
+        q: "ஒரு ஆஞ்சியோஸ்பெர்ம் தாவரத்தின் ஒற்றைமடிய குரோமோசோம் எண்ணிக்கை 14 எனில், அதன் கருவூண் திசுவில் உள்ள குரோமோசோம் எண்ணிக்கை?",
+        options: ["7", "14", "42", "28"],
+        ans: 2,
+        exp: "ஆஞ்சியோஸ்பெர்ம்களில் கருவூண் திசு மும்மடிய (3n) நிலை கொண்டது. n = 14 எனில், 3n = 3 × 14 = 42."
+      },
+      {
+        id: "2-4", chapterId: 2,
+        q: "ஜிம்னோஸ்பெர்ம்களில் கருவூண் திசு உருவாவது...",
+        options: ["கருவுறுதலின் போது", "கருவுறுதலுக்கு முன்", "கருவுறுதலுக்குப் பின்", "கரு வளரும் போது"],
+        ans: 1,
+        exp: "ஜிம்னோஸ்பெர்ம்களில் கருவூண் திசு கருவுறுதலுக்கு முன்னரே உருவாவதால் அது ஒற்றைமடிய (n) நிலையில் இருக்கும்."
+      },
+
+      // Chapter 3
+      {
+        id: "3-1", chapterId: 3,
+        q: "வேர்கள் என்பவை...",
+        options: [
+          "கீழ்நோக்கியவை, எதிர் புவி நாட்டமுடையவை, நேர் ஒளி நாட்டமுடையவை",
+          "கீழ்நோக்கியவை, நேர் புவி நாட்டமுடையவை, எதிர் ஒளி நாட்டமுடையவை",
+          "மேல்நோக்கியவை, நேர் புவி நாட்டமுடையவை, எதிர் ஒளி நாட்டமுடையவை",
+          "மேல்நோக்கியவை, எதிர் புவி நாட்டமுடையவை, நேர் ஒளி நாட்டமுடையவை"
+        ],
+        ans: 1,
+        exp: "வேர்கள் மண்ணை நோக்கி (கீழ்நோக்கி) வளரும் நேர் புவி நாட்டமும், ஒளிக்கு எதிராக வளரும் எதிர் ஒளி நாட்டமும் கொண்டவை."
+      },
+      {
+        id: "3-2", chapterId: 3,
+        q: "இவை அடர்த்தியான, சதைப்பற்றுள்ள, குறிப்பிட்ட வடிவமற்ற வேர்களாகும்.",
+        options: ["முடிச்சு வேர்கள்", "கிழங்கு வேர்கள்", "மணிவடிவ வேர்கள்", "தொகுப்பு வேர்கள்"],
+        ans: 1,
+        exp: "கிழங்கு வேர்கள் (எ.கா: சர்க்கரைவள்ளிக்கிழங்கு) உணவு சேமிப்பால் பருத்து, குறிப்பிட்ட வடிவமற்றதாகக் காணப்படும்."
+      },
+      {
+        id: "3-3", chapterId: 3,
+        q: "எதிர் புவி நாட்டமுடைய வேர்களுக்கு எடுத்துக்காட்டு...",
+        options: ["ஐபோமியா, டாலியா", "அஸ்பாரகஸ், ரூயெல்லா", "வைடிஸ், போர்டுலகா", "அவிசினியா, ரைசோஃபோரா"],
+        ans: 3,
+        exp: "அவிசினியா மற்றும் ரைசோஃபோரா போன்ற சதுப்புநிலத் தாவரங்களில் சுவாச வேர்கள் (Pneumatophores) மேல்நோக்கி (எதிர் புவி நாட்டம்) வளர்கின்றன."
+      },
+      {
+        id: "3-4", chapterId: 3,
+        q: "குர்குமா அமாடா, குர்குமா டொமஸ்டிகா, அஸ்பாரகஸ், மராண்டா ஆகியவை இதற்கு எடுத்துக்காட்டுகள் ஆகும்.",
+        options: ["கிழங்கு வேர்", "வளைய வேர்", "மணிவடிவ வேர்", "முடிச்சு வேர்"],
+        ans: 3,
+        exp: "இத்தாவரங்களின் வேர்களின் நுனிப்பகுதி பருத்து முடிச்சு வேர்களாகக் காணப்படுகின்றன."
+      },
+      {
+        id: "3-5", chapterId: 3,
+        q: "பிரையோஃபில்லம், டயாஸ்கோரியா — இதற்கு எடுத்துக்காட்டு...",
+        options: ["இலை மொட்டு, நுனி மொட்டு", "இலை மொட்டு, தண்டு மொட்டு", "தண்டு மொட்டு, நுனி மொட்டு", "தண்டு மொட்டு, இலை மொட்டு"],
+        ans: 1,
+        exp: "பிரையோஃபில்லம் இலை மொட்டுக்கும், டயாஸ்கோரியா தண்டு மொட்டுக்கும் (பல்பில்) எடுத்துக்காட்டுகளாகும்."
+      },
+      {
+        id: "3-6", chapterId: 3,
+        q: "கீழ்க்கண்டவற்றில் சரியான கூற்று எது?",
+        options: [
+          "பைசம் சட்டைவம் தாவரத்தில் சிற்றிலைகள் பற்றுக்கம்பியாக மாறியுள்ளன",
+          "அடலான்ஷியா தாவரத்தில் நுனி மொட்டு முட்களாக மாறியுள்ளது",
+          "நெப்பந்தஸ் தாவரத்தில் நடு நரம்பு மூடியாக மாறியுள்ளது",
+          "ஸ்மைலாக்ஸ் தாவரத்தில் மஞ்சரி அச்சு பற்றுக்கம்பியாக மாறியுள்ளது"
+        ],
+        ans: 0,
+        exp: "பட்டாணி (பைசம் சட்டைவம்) தாவரத்தில் நுனிச் சிற்றிலைகள் பற்றுக்கம்பியாக மாறியுள்ளன."
+      },
+      {
+        id: "3-7", chapterId: 3,
+        q: "தவறான இணையைத் தேர்ந்தெடு.",
+        options: [
+          "சாஜிட்டேரியா – ஹெட்டிரோஃபில்லி",
+          "லாப்லாப் – முச்சிற்றிலை அங்கைக்கூட்டிலை",
+          "பெகோனியா – இலை மொசைக்",
+          "அலமாண்டா – மூவிலை அமைவு"
+        ],
+        ans: 3,
+        exp: "அலமாண்டா தாவரத்தில் வட்ட இலை அமைவு (ஒரு கணுவில் நான்கு இலைகள்) காணப்படும்; நீரியம் தாவரத்திலேயே மூவிலை அமைவு காணப்படும்."
+      },
+
+      // Chapter 4
+      {
+        id: "4-1", chapterId: 4,
+        q: "வெக்ஸில்லரி இதழமைவு இந்தக் குடும்பத்தின் பண்பாகும்.",
+        options: ["ஃபேபேஸி", "ஆஸ்ட்ரேஸி", "சொலானேசி", "பிராஸிகேசி"],
+        ans: 0,
+        exp: "பட்டாணி குடும்பமான ஃபேபேஸி (பாப்பிலியோனேசி) மலர்களில் வெக்ஸில்லரி (இறங்கு தழுவு) இதழமைவு காணப்படுகிறது."
+      },
+      {
+        id: "4-2", chapterId: 4,
+        q: "இணைந்த சூலக இலைகள் கொண்ட சூலகவட்டம் இவ்வாறு அழைக்கப்படும்.",
+        options: ["இணையாச் சூலக இலை சூலகம்", "பல சூலக இலை சூலகம்", "இணைந்த சூலக இலை சூலகம்", "மேற்கூறிய எதுவும் இல்லை"],
+        ans: 2,
+        exp: "இரண்டு அல்லது அதற்கு மேற்பட்ட சூலக இலைகள் இணைந்திருந்தால் அது இணைந்த சூலக இலை சூலகம் (Syncarpous) எனப்படும்."
+      },
+      {
+        id: "4-3", chapterId: 4,
+        q: "திரள்கனி இதிலிருந்து உருவாகிறது.",
+        options: ["பல இணையாச் சூலக இலை சூலகப்பை", "பல இணைந்த சூலக இலை சூலகப்பை", "பல சூலக இலை சூலகப்பை", "முழு மஞ்சரி"],
+        ans: 0,
+        exp: "ஒரு மலரின் பல இணையாச் சூலக இலைகளிலிருந்து (Apocarpous) உருவாகும் சிறு கனிகளின் தொகுப்பு திரள்கனி ஆகும் (எ.கா: சீதாப்பழம்)."
+      },
+      {
+        id: "4-4", chapterId: 4,
+        q: "ஒரு மஞ்சரியில் மலர்கள் பக்கவாட்டில் அடி முதல் நுனி நோக்கிய வரிசையில் அமைந்திருந்தால், இளம் மொட்டுகள்...",
+        options: ["அண்மையிலிருக்கும்", "சேய்மையிலிருக்கும்", "இடைச்செருகப்பட்டிருக்கும்", "எங்குமிருக்கும்"],
+        ans: 1,
+        exp: "அடி முதல் நுனி நோக்கிய வரிசையில் (Acropetal) அமைந்திருக்கும்போது முதிர்ந்த மலர்கள் அடியிலும், இளம் மொட்டுகள் நுனியிலும் (சேய்மையில் / Distal) இருக்கும்."
+      },
+      {
+        id: "4-5", chapterId: 4,
+        q: "உண்மைக்கனி என்பது...",
+        options: [
+          "மலரின் சூலகப்பை மட்டுமே கனியாக உருவாவது",
+          "மலரின் சூலகப்பை மற்றும் புல்லிவட்டம் கனியாக உருவாவது",
+          "மலரின் சூலகப்பை, புல்லிவட்டம் மற்றும் பூத்தளம் கனியாக உருவாவது",
+          "மலரின் அனைத்து வட்டங்களும் கனியாக உருவாவது"
+        ],
+        ans: 0,
+        exp: "மலரின் சூலகப்பை (Ovary) மட்டுமே கருவுறுதலுக்குப் பின் கனியாக உருவானால் அது உண்மைக்கனி (True fruit) எனப்படும்."
+      },
+
+      // Chapter 5
+      {
+        id: "5-1", chapterId: 5,
+        q: "முதன்மை வகைக்காட்டு காணப்படாத போது அசலற்ற தொகுப்பிலிருந்து பெறப்பட்ட மாதிரி பெயர்ச்சொல் இவ்வாறு அறியப்படுகிறது.",
+        options: ["ஹோலோடைப்", "நியோடைப்", "ஐசோடைப்", "பாராடைப்"],
+        ans: 1,
+        exp: "அசல் வகைக்காட்டு மாதிரிகள் அனைத்தும் அழிந்துவிட்டாலோ அல்லது காணப்படாத போதோ புதிதாகத் தேர்ந்தெடுக்கப்படும் மாதிரி 'நியோடைப்' (Neotype) எனப்படும்."
+      },
+      {
+        id: "5-2", chapterId: 5,
+        q: "மரபுவழி வகைப்பாடு எதனைப் பிரதிபலிப்பதால் மிகவும் விரும்பத்தக்க வகைப்பாடாக உள்ளது?",
+        options: ["ஒப்பீட்டு உள்ளமைப்பியல்", "உற்பத்தி செய்யப்பட்ட பூக்களின் எண்ணிக்கை", "ஒப்பீட்டு செல்லியல்", "பரிணாம உறவுமுறை"],
+        ans: 3,
+        exp: "மரபுவழி வகைப்பாடு (Phylogenetic classification) தாவரங்களின் பரிணாம உறவுமுறையைப் பிரதிபலிக்கிறது."
+      },
+      {
+        id: "5-3", chapterId: 5,
+        q: "பல்வேறு வகைப்பட்ட தாவர நோயெதிர்ப்பு மண்டலத்தின் ஒற்றுமைகள் மற்றும் வேற்றுமைகள் அடங்கிய வகைப்பாடு...",
+        options: ["வேதிய வகைப்பாடு", "மூலக்கூறு வகைப்பாட்டு அமைப்பு முறை", "ஊநீர்சார் வகைப்பாடு", "எண்ணியல் வகைப்பாடு"],
+        ans: 2,
+        exp: "ஆன்டிஜென் – ஆன்டிபாடி வினைகளின் அடிப்படையில் அமைந்த வகைப்பாடு ஊநீர்சார் வகைப்பாடு (Serotaxonomy) ஆகும்."
+      },
+      {
+        id: "5-4", chapterId: 5,
+        q: "பின்வரும் எந்தத் தாவரத்தின் வேர் முண்டுகளில் நைட்ரஜனை நிலைநிறுத்தும் இழை நுண்ணுயிர்கள் உள்ளன?",
+        options: ["குரோட்டலேரியா ஜன்சியா", "சைகஸ் ரெவலூட்டா", "சைசர் அரிட்டினம்", "கேசியுவரைனா ஈகுசிடிஃபோலியா"],
+        ans: 3,
+        exp: "சவுக்கு (Casuarina equisetifolia) போன்ற லெகூம் அல்லாத தாவரங்களின் வேர் முண்டுகளில் ஃபிரான்கியா (Frankia) என்ற இழை நுண்ணுயிர் நைட்ரஜனை நிலைநிறுத்துகிறது."
+      },
+      {
+        id: "5-5", chapterId: 5,
+        q: "இரு பக்கச்சமச்சீர் கொண்ட மலர்கள் எதில் காணப்படுகின்றன?",
+        options: ["சீரோஃபிஜியா", "தெவிஷியா", "டாட்டூரா", "சொலானம்"],
+        ans: 0,
+        exp: "சீரோஃபிஜியா தாவரத்தின் மலர்கள் இரு பக்கச்சமச்சீர் (Zygomorphic) கொண்டவை."
+      },
+
+      // Chapter 6
+      {
+        id: "6-1", chapterId: 6,
+        q: "ரைபோசோம்களின் இரண்டு துணை அலகுகளும் எந்த அயனி நிலையில் நெருக்கமாகத் தொடர்ந்து சேர்ந்திருக்கும்?",
+        options: ["மெக்னீசியம்", "கால்சியம்", "சோடியம்", "ஃபெர்ரஸ்"],
+        ans: 0,
+        exp: "Mg²⁺ (மெக்னீசியம்) அயனியின் சரியான செறிவில் ரைபோசோமின் பெரிய மற்றும் சிறிய துணை அலகுகள் இணைந்திருக்கும்."
+      },
+      {
+        id: "6-2", chapterId: 6,
+        q: "பைலோஜெனியைத் தெரிந்து கொள்ள கீழ்க்கண்ட எந்த வரிசைகள் பயன்படுத்தப்படுகின்றன?",
+        options: ["mRNA", "rRNA", "tRNA", "HnRNA"],
+        ans: 1,
+        exp: "rRNA (ரைபோசோமல் RNA) வரிசைகள் பரிணாம வளர்ச்சியில் அதிக மாற்றமின்றி உள்ளதால் பைலோஜெனி (இனப்பரிணாம) ஆய்வுகளில் பயன்படுகின்றன."
+      },
+      {
+        id: "6-3", chapterId: 6,
+        q: "பல செல்களின் பணிகள் ஒழுங்காகவும் மற்றும் மைட்டாட்டிக் செல்பகுப்பு இருந்தாலும் கூட இவைகளைப் பெற்றிருப்பதில்லை?",
+        options: ["பிளாஸ்மா சவ்வு", "சைட்டோஸ்கெலிட்டன்", "மைட்டோகாண்டிரியா", "கணிகங்கள்"],
+        ans: 3,
+        exp: "விலங்கு செல்கள் உள்ளிட்ட பல யூகேரியோட்டிக் செல்களில் பிளாஸ்மா சவ்வு, சைட்டோஸ்கெலிட்டன், மைட்டோகாண்டிரியா இருந்தாலும் கணிகங்கள் (Plastids) இருப்பதில்லை."
+      },
+      {
+        id: "6-4", chapterId: 6,
+        q: "செல் சவ்வின் அமைப்பில் பாய்ம திட்டு மாதிரியைக் கருத்தில் கொண்டு லிப்பிடுகளும் புரதங்களும் லிப்பிடு ஒற்றை அடுக்கிலிருந்து மறுபுறத்திற்கு இடப்பெயர்ந்து செல்லக் கீழ்க்காணும் கூற்றுகளில் எது சரியானது?",
+        options: [
+          "லிப்பிடுகள் மற்றும் புரதங்கள் அங்கும் இங்கும் இடப்பெயர்வதில்லை",
+          "லிப்பிடுகள் மற்றும் புரதங்கள் அங்கும் இங்கும் இடப்பெயர்கின்றன",
+          "லிப்பிடுகள் அரிதாக அங்கும் இங்கும் இடப்பெயர்கின்றன, புரதங்கள் அல்ல",
+          "புரதங்கள் அங்கும் இங்கும் இடப்பெயர்கின்றன, லிப்பிடுகள் அல்ல"
+        ],
+        ans: 2,
+        exp: "லிப்பிடுகள் அரிதாக ஒரு அடுக்கிலிருந்து மறு அடுக்கிற்கு (Flip-flop) இடப்பெயர்கின்றன; ஆனால் புரதங்கள் அவ்வாறு இடப்பெயர்வதில்லை."
+      },
+      {
+        id: "6-5", chapterId: 6,
+        q: "பட்டியல்-I ஐ பட்டியல்-II உடன் பொருத்திச் சரியான விடையைத் தேர்ந்தெடுக்கவும்:\nஅ) தைலக்காய்டுகள் — (i) தட்டு வடிவப் பை போன்ற கோல்கை உறுப்புகள்\nஆ) கிரிஸ்டே — (ii) சுருங்கிய அமைப்பைக் கொண்ட DNA\nஇ) சிஸ்டர்னே — (iii) ஸ்ட்ரோமாவின் தட்டையான பை போன்ற சவ்வு\nஈ) குரோமாட்டின் — (iv) மைட்டோகாண்டிரியாவில் உள்ள மடிப்புகள்",
+        options: [
+          "அ-(iii), ஆ-(iv), இ-(ii), ஈ-(i)",
+          "அ-(iv), ஆ-(iii), இ-(i), ஈ-(ii)",
+          "அ-(iii), ஆ-(iv), இ-(i), ஈ-(ii)",
+          "அ-(iii), ஆ-(i), இ-(iv), ஈ-(ii)"
+        ],
+        ans: 2,
+        exp: "தைலக்காய்டுகள் (iii), கிரிஸ்டே (iv), சிஸ்டர்னே (i), குரோமாட்டின் (ii) என்பதே சரியான பொருத்தமாகும்."
+      },
+
+      // Chapter 7
+      {
+        id: "7-1", chapterId: 7,
+        q: "செல் சுழற்சியின் சரியான வரிசையை எழுதுக.",
+        options: ["S – M – G1 – G2", "S – G1 – G2 – M", "G1 – S – G2 – M", "M – G1 – G2 – S"],
+        ans: 2,
+        exp: "செல் சுழற்சியின் வரிசை: G1 நிலை → S நிலை → G2 நிலை → M நிலை."
+      },
+      {
+        id: "7-2", chapterId: 7,
+        q: "செல் சுழற்சியில் G1 நிலையில் செல்பகுப்பு வரையறைப்படுத்தப்பட்டால், அந்த நிலையின் பெயர் என்ன?",
+        options: ["S நிலை", "G2 நிலை", "M நிலை", "G0 நிலை"],
+        ans: 3,
+        exp: "செல்கள் G1 நிலையிலிருந்து பிரிவடையாமல் அமைதி நிலைக்குச் சென்றால் அது G0 (அமைதி) நிலை எனப்படும்."
+      },
+      {
+        id: "7-3", chapterId: 7,
+        q: "விலங்கு செல்களில் மைட்டாசிஸ் சரியாக நடைபெறுவதற்கு (APC) அனஃபேஸ் பிரிநிலைக்கு முன்னேறுதலை ஏற்படுத்த கூட்டமைப்பு உதவுகிறது. மனித செல்லில் APC பிழையானால் கீழே உள்ளவற்றில் எது நிகழ முடியும்?",
+        options: ["குரோமோசோம்கள் துண்டாக்கப்படுதல்", "குரோமோசோம்கள் குறுக்கம் அடையாது", "குரோமோசோம்கள் பிரிவுறாது", "குரோமோசோம்களில் மீள் சேர்க்கை நிகழும்"],
+        ans: 2,
+        exp: "Anaphase Promoting Complex (APC) செயல்படாதபோது சகோதரி குரோமேட்டிடுகள் பிரிவுறாது."
+      },
+      {
+        id: "7-4", chapterId: 7,
+        q: "செல் சுழற்சியின் S-நிலையில்...",
+        options: [
+          "ஒவ்வொரு செல்லிலும் உள்ள DNA-வின் அளவு இரண்டு மடங்காகிறது",
+          "ஒவ்வொரு செல்லிலும் உள்ள DNA-வின் அளவு தொடர்ந்து அதே அளவில் இருக்கும்",
+          "குரோமோசோம்களின் எண்ணிக்கை அதிகமாகும்",
+          "ஒவ்வொரு செல்லிலும் உள்ள DNA-வின் அளவு பாதியாகக் குறையும்"
+        ],
+        ans: 0,
+        exp: "S (Synthesis) நிலையில் DNA இரட்டிப்பாதல் நடைபெறுவதால் DNA-வின் அளவு இரண்டு மடங்காகிறது (குரோமோசோம் எண்ணிக்கை மாறாது)."
+      },
+      {
+        id: "7-5", chapterId: 7,
+        q: "சென்ட்ரோமியர் இதற்குத் தேவை...",
+        options: [
+          "படியெடுத்தல்",
+          "குறுக்கே கலத்தல்",
+          "சைட்டோபிளாசம் பிளவுறுதல்",
+          "குரோமோசோம்களை துருவப்பகுதியை நோக்கி நகர்த்துவதற்கு"
+        ],
+        ans: 3,
+        exp: "கதிர்கோல் இழைகள் சென்ட்ரோமியரின் கைனட்டோகோர் பகுதியில் இணைந்து குரோமோசோம்களை துருவங்களை நோக்கி நகர்த்துகின்றன."
+      },
+      {
+        id: "7-6", chapterId: 7,
+        q: "எதற்கு இடையே ஜோடி சேர்தல் (சினாப்சிஸ்) நடைபெறுகிறது?",
+        options: [
+          "mRNA மற்றும் ரைபோசோம்கள்",
+          "கதிர்கோல் இழை மற்றும் சென்ட்ரோமியர்கள்",
+          "இரண்டு ஒத்த குரோமோசோம்கள்",
+          "ஒரு ஆண் மற்றும் ஒரு பெண் கேமீட்டுகள்"
+        ],
+        ans: 2,
+        exp: "குன்றல் பகுப்பு புரோஃபேஸ் I-இல் உள்ள சைகோட்டீன் நிலையில் இரண்டு ஒத்திசைவு (ஒத்த) குரோமோசோம்களுக்கு இடையே சினாப்சிஸ் நடைபெறுகிறது."
+      },
+      {
+        id: "7-7", chapterId: 7,
+        q: "குன்றல் பகுப்பில் (மியாசிஸ்) குறுக்கே கலத்தல் எங்கு ஆரம்பிக்கிறது?",
+        options: ["டிப்ளோட்டீன்", "பாக்கிடீன்", "லெப்டோடீன்", "சைகோட்டீன்"],
+        ans: 1,
+        exp: "மியாசிஸ் I புரோஃபேஸ்-இல் பாக்கிடீன் நிலையில் ஒத்திசைவு குரோமோசோம்களுக்கு இடையே குறுக்கே கலத்தல் (Crossing over) நடைபெறுகிறது."
+      },
+      {
+        id: "7-8", chapterId: 7,
+        q: "கீழே கொடுக்கப்பட்டுள்ள மறைமுக செல்பகுப்பை (மைட்டாசிஸ்) கால்சிஸின் மூலம் எந்த நிலையில் தடைசெய்யலாம்?",
+        options: ["அனாஃபேஸ்", "மெட்டாஃபேஸ்", "புரோஃபேஸ்", "இடைக் காலநிலை"],
+        ans: 1,
+        exp: "கால்சிஸின் கதிர்கோல் இழைகள் உருவாவதைத் தடுத்து மைட்டாசிஸ் செல்பகுப்பை மெட்டாஃபேஸ் நிலையில் நிறுத்துகிறது."
+      },
+      {
+        id: "7-9", chapterId: 7,
+        q: "குன்றல் பகுப்பில் ஒத்த குரோமோசோம்கள் ஜோடி சேர்தலை இவ்வாறு அழைக்கலாம்.",
+        options: ["இரட்டைகள்", "ஜோடி சேர்தல் (Synapsis)", "பிரிவு நிலை", "சினர்ஜிட்டுகள்"],
+        ans: 1,
+        exp: "ஒத்திசைவு குரோமோசோம்கள் நெருங்கி ஜோடி சேரும் நிகழ்வு ஜோடி சேர்தல் (Synapsis) எனப்படும்."
+      },
+      {
+        id: "7-10", chapterId: 7,
+        q: "நட்சத்திர இழையற்ற பகுப்பு (Anastral) மைட்டாசிஸின் சிறப்புப் பண்பு.",
+        options: ["கீழ்நிலை விலங்குகள்", "உயர்நிலை விலங்குகள்", "உயர்நிலைத் தாவரங்கள்", "அனைத்து உயிருள்ள உயிரினங்கள்"],
+        ans: 2,
+        exp: "உயர்நிலைத் தாவர செல்களில் சென்ட்ரியோல்கள் இல்லாததால் நட்சத்திர இழையற்ற மைட்டாசிஸ் (Anastral mitosis) நடைபெறுகிறது."
+      },
+
+      // Chapter 8
+      {
+        id: "8-1", chapterId: 8,
+        q: "கார அமினோ அமிலம் எது?",
+        options: ["ஆர்ஜினைன்", "ஹிஸ்டிடின்", "கிளைசின்", "குளுட்டாமைன்"],
+        ans: 0,
+        exp: "ஆர்ஜினைன் (மற்றும் லைசின்) கார அமினோ அமிலங்களாகும். (குறிப்பு: பாடநூல் விடைக்குறிப்பில் ஆர்ஜினைன்/குளுட்டாமைன் எனக் குறிப்பிடப்பட்டிருப்பினும், வேதியியல் அடிப்படையில் ஆர்ஜினைன் கார அமினோ அமிலம் ஆகும்)."
+      },
+      {
+        id: "8-2", chapterId: 8,
+        q: "பின்னூட்ட ஒடுக்கத்திற்கு உதாரணம்...",
+        options: [
+          "சைட்டோகுரோமில் சையனைடு வினை",
+          "ஃபோலிக் அமிலத்தை உருவாக்கும் பாக்டீரியாவில் சல்ஃபர் மருந்தின் வினை",
+          "குளுக்கோஸ்-6-பாஸ்பேட்டை ஆலோஸ்டீரிக் ஒடுக்கம் மூலம் ஹெக்சோகைனேசை ஒடுக்கம் செய்கிறது",
+          "சக்சினிக் டிஹைட்ரோஜினேஸை மலோனேட் ஒடுக்கம் செய்கிறது"
+        ],
+        ans: 2,
+        exp: "விளைபொருளான குளுக்கோஸ்-6-பாஸ்பேட், முதல் நொதியான ஹெக்சோகைனேஸை ஆலோஸ்டீரிக் ஒடுக்கம் செய்வது பின்னூட்ட ஒடுக்கத்திற்கு உதாரணமாகும்."
+      },
+      {
+        id: "8-3", chapterId: 8,
+        q: "பார்வை ஒளி சார்ந்த ஐசோமியர், வடிவியல் ஐசோமியர் அல்லது நிலை சார்ந்த ஐசோமியர்களாக பரிமாற்றங்களை மேற்கொள்வதற்கு நொதிகள் இவற்றிற்கு ஊக்கிகளாகச் செயல்படுகின்றன.",
+        options: ["லைகேஸ்கள்", "லையேஸ்கள்", "ஹைட்ரோலேஸ்கள்", "ஐசோமியரேஸ்கள்"],
+        ans: 3,
+        exp: "ஐசோமியரேஸ்கள் மூலக்கூறுகளுக்கிடையே ஐசோமியர் மாற்றங்களை ஊக்குவிக்கின்றன."
+      },
+      {
+        id: "8-4", chapterId: 8,
+        q: "புரதங்கள் பல செயலியல் பயன்பாடுகள் கொண்டுள்ளன. உதாரணமாகச் சில நொதிகளாகப் பயன்படுகின்றன. கீழ்க்கண்டவற்றில் ஒன்று புரதங்களின் கூடுதலான பணியை மேற்கொள்கிறது.",
+        options: [
+          "உயிர் எதிர் பொருள்",
+          "நிறமிகளாகக் கொண்டு தோலின் நிறத்தை நிர்ணயித்தல்",
+          "மலர்களின் நிறங்கள் நிறமிகளைக் கொண்டு தீர்மானிக்கப்படுகின்றன",
+          "ஹார்மோன்கள்"
+        ],
+        ans: 3,
+        exp: "இன்சுலின் போன்ற பல ஹார்மோன்கள் புரதங்களால் ஆனவை மற்றும் முக்கிய செயலியல் பணிகளை மேற்கொள்கின்றன."
+      },
+      {
+        id: "8-5", chapterId: 8,
+        q: "உயிருள்ள திசுக்களில் சிறு மூலக்கூறுகளின் எடையைக் கொண்ட கரிமச் சேர்மங்கள் கீழே கொடுக்கப்பட்டுள்ளன. பிரிவு & சேர்மம் பொருத்தமானது எது?",
+        options: ["கொலஸ்டிரால் – குவானைன்", "அமினோ அமிலம் – NH2", "நியூக்ளியோடைடு – அடினைன்", "நியூக்ளியோசைடு – யூராசில்"],
+        ans: 3,
+        exp: "நியூக்ளியோசைடு பிரிவில் யூரிடின் / யூராசில் சார்ந்த அமைப்பு பொருந்துகிறது."
+      },
+
+      // Chapter 9
+      {
+        id: "9-1", chapterId: 9,
+        q: "தண்டு நுனியின் ஹிஸ்டோஜென் கொள்கையில் (A-உள் அடுக்கு, B-நடு அடுக்கு, C-வெளி அடுக்கு) சரியான கூற்றுகளைத் தேர்ந்தெடுக்கவும்:\n(i) A, B மற்றும் C தண்டு நுனியின் ஹிஸ்டோஜென் கொள்கை ஆகும்.\n(ii) A – மெடுல்லா கதிர்களை உருவாக்குகிறது.\n(iii) B – புறணியை உருவாக்குகிறது.\n(iv) C – புறத்தோலை உருவாக்குகிறது.",
+        options: ["(i) மற்றும் (ii) மட்டும்", "(ii) மற்றும் (iii) மட்டும்", "(i) மற்றும் (iii) மட்டும்", "(ii) மற்றும் (iv) மட்டும்"],
+        ans: 2,
+        exp: "ஹிஸ்டோஜென் கொள்கையில் டெர்மடோஜென் புறத்தோலையும், பெரிபிளம் (B) புறணியையும், பிளிரோம் மைய உருளையையும் உருவாக்குகின்றன."
+      },
+      {
+        id: "9-2", chapterId: 9,
+        q: "கீழ்க்கண்டவற்றைப் படித்து சரியான விடையைத் தேர்ந்தெடுக்கவும்:\n(i) எக்ஸார்க் எனப்படுவது மெட்டாசைலத்திற்கு வெளியே புரோட்டோசைலம் அமைந்துள்ளது.\n(ii) எண்டார்க் எனப்படுவது புரோட்டோசைலம் மையத்தை நோக்கி அமைந்துள்ளது.\n(iii) சென்ட்ரார்க் எனப்படுவது புரோட்டோசைலத்திற்கு நடுவில் மெட்டாசைலம் அமைந்துள்ளது.\n(iv) மீஸார்க் எனப்படுவது மெட்டாசைலத்திற்கு நடுவில் புரோட்டோசைலம் அமைந்துள்ளது.",
+        options: ["(i), (ii) மற்றும் (iii) மட்டும்", "(i), (iii) மற்றும் (iv) மட்டும்", "(i), (ii) மற்றும் (iv) மட்டும்", "இவை அனைத்தும்"],
+        ans: 2,
+        exp: "சென்ட்ரார்க் என்பதில் புரோட்டோசைலம் மையத்தில் அமைந்திருக்கும்; எனவே (iii) தவறு, (i), (ii) மற்றும் (iv) சரியானவை."
+      },
+      {
+        id: "9-3", chapterId: 9,
+        q: "ஜிம்னோஸ்பெர்ம்களில் சல்லடை செல்களைக் கட்டுப்படுத்துவது எது?",
+        options: [
+          "அருகாமையில் உள்ள சல்லடை குழாய்கள்",
+          "ஃபுளோயம் பாரங்கைமா செல்கள்",
+          "துணைச்செல்களின் உட்கருக்கள்",
+          "அல்புமீனஸ் செல்களின் உட்கருக்கள்"
+        ],
+        ans: 3,
+        exp: "ஜிம்னோஸ்பெர்ம்களில் துணைச்செல்களுக்குப் பதிலாக அல்புமீனஸ் செல்கள் சல்லடை செல்களைக் கட்டுப்படுத்துகின்றன."
+      },
+      {
+        id: "9-4", chapterId: 9,
+        q: "இருவிதையிலைத் தண்டில் வாஸ்குலக் கற்றையிலிருந்து இலை இழுவை நீட்டிக்கப்படும்போது இலை நரம்பின் வாஸ்குலத் திசுக்கள் எவ்வாறு அமைந்திருக்கும்?",
+        options: [
+          "சைலம் மேல்புறத்திலும் ஃபுளோயம் கீழ்புறத்திலும் இருக்கும்",
+          "ஃபுளோயம் மேல்புறத்திலும் சைலம் கீழ்புறத்திலும் இருக்கும்",
+          "சைலம் ஃபுளோயத்தைச் சூழ்ந்திருக்கும்",
+          "ஃபுளோயம் சைலத்தைச் சூழ்ந்திருக்கும்"
+        ],
+        ans: 0,
+        exp: "இலையில் சைலம் மேல்புறம் (அடாக்சியல்) நோக்கியும், ஃபுளோயம் கீழ்புறம் (அபாக்சியல்) நோக்கியும் அமைந்திருக்கும்."
+      },
+      {
+        id: "9-5", chapterId: 9,
+        q: "இருவிதையிலைத் தாவரங்களில் ஒட்டுப்போடுதல் வெற்றிகரமாக உள்ளது; ஆனால் ஒருவிதையிலைத் தாவரங்களில் அவ்வாறு இல்லை. ஏனென்றால், இருவிதையிலைத் தாவரங்களில்...",
+        options: [
+          "வளையமாக வாஸ்குலக் கற்றைகள் அமைந்திருப்பது",
+          "இரண்டாம் நிலை வளர்ச்சிக்கான கேம்பியம் அமைந்துள்ளது",
+          "சைலக்குழாய் கூறுகள் ஒரு முனையிலிருந்து அடுத்த முனை வரை இணைந்து அமைந்திருப்பது",
+          "கார்க் கேம்பியம் அமைந்திருப்பது"
+        ],
+        ans: 1,
+        exp: "இருவிதையிலைத் தாவரங்களில் வாஸ்குலக் கேம்பியம் காணப்படுவதால் புதிய திசுக்கள் உருவாகி ஒட்டுப்போடுதல் வெற்றியடைகிறது."
+      },
+
+      // Chapter 10
+      {
+        id: "10-1", chapterId: 10,
+        q: "கீழ்க்கண்ட வாக்கியங்களைக் கருத்தில் கொள்க. வசந்தகாலத்தில் கேம்பியம்:\n(i) குறைவான செயல்பாடு கொண்டது\n(ii) அதிகப்படியான சைலக்கூறுகளைத் தோற்றுவிக்கின்றன\n(iii) அகன்ற உள்வெளி கொண்ட சைலக்குழாய்களை உருவாக்குகிறது",
+        options: [
+          "(i) சரியானது ஆனால் (ii), (iii) சரியானவையல்ல",
+          "(i) சரியானதல்ல ஆனால் (ii), (iii) சரியானவை",
+          "(i) & (ii) சரியானவை ஆனால் (iii) சரியானதல்ல",
+          "(i) & (ii) சரியானவையல்ல ஆனால் (iii) சரியானது"
+        ],
+        ans: 1,
+        exp: "வசந்த காலத்தில் கேம்பியம் மிகுந்த செயல்பாட்டுடன் இருந்து, அகன்ற உள்வெளியுடைய அதிக சைலக்கூறுகளை உருவாக்குகிறது."
+      },
+      {
+        id: "10-2", chapterId: 10,
+        q: "வழக்கமாக ஒருவிதையிலைத் தாவரத்தில் சுற்றளவு அதிகரிப்பதில்லை. ஏனென்றால்...",
+        options: [
+          "செயல்படும் வாஸ்குலக் கேம்பியத்தைக் கொண்டுள்ளது",
+          "செயல்படும் வாஸ்குலக் கேம்பியத்தைக் கொண்டிருப்பதில்லை",
+          "கேம்பியத்தின் செயல்பாடு தடை செய்யப்படுகிறது",
+          "அனைத்தும் சரியானவை"
+        ],
+        ans: 1,
+        exp: "ஒருவிதையிலைத் தாவரங்களில் வாஸ்குலக் கேம்பியம் இல்லாததால் (மூடிய வாஸ்குலக் கற்றை) இரண்டாம் நிலை வளர்ச்சி நடைபெறுவதில்லை."
+      },
+      {
+        id: "10-3", chapterId: 10,
+        q: "பட்டைத்துளை (லென்டிசெல்) படத்தில் குறிப்பிடப்பட்டுள்ள பாகங்களின் சரியான வரிசை (வெளிப்புறத்திலிருந்து உட்புறமாக):",
+        options: [
+          "அ) ஃபெல்லம் ஆ) நிரப்பிச்செல்கள் இ) ஃபெல்லோடெர்ம் ஈ) ஃபெல்லோஜென்",
+          "அ) நிரப்பிச்செல்கள் ஆ) ஃபெல்லம் இ) ஃபெல்லோஜென் ஈ) ஃபெல்லோடெர்ம்",
+          "அ) ஃபெல்லோஜென் ஆ) ஃபெல்லம் இ) ஃபெல்லோடெர்ம் ஈ) நிரப்பிச்செல்கள்",
+          "அ) ஃபெல்லோடெர்ம் ஆ) ஃபெல்லம் இ) நிரப்பிச்செல்கள் ஈ) ஃபெல்லோஜென்"
+        ],
+        ans: 0,
+        exp: "பட்டைத்துளையில் ஃபெல்லம், நிரப்பிச்செல்கள், ஃபெல்லோடெர்ம் மற்றும் ஃபெல்லோஜென் ஆகியவை குறிக்கப்படுகின்றன."
+      },
+      {
+        id: "10-4", chapterId: 10,
+        q: "வழக்கமாகக் குப்பி தக்கை எதிலிருந்து தயாரிக்கப்படுகிறது?",
+        options: ["டெர்மடோஜன்", "ஃபெல்லோஜென்", "சைலம்", "வாஸ்குலக் கேம்பியம்"],
+        ans: 1,
+        exp: "குவெர்கஸ் சூபர் தாவரத்தின் தக்கை கேம்பியமான ஃபெல்லோஜென்னிலிருந்து உருவாகும் ஃபெல்லம் (தக்கை) குப்பி தக்கையாகப் பயன்படுகிறது."
+      },
+      {
+        id: "10-5", chapterId: 10,
+        q: "இருவிதையிலைத் தாவர வேரின் ஒரே சீரான இரண்டாம் நிலை வளர்ச்சி வெளிப்பாட்டில் முதல் நிலை சைலம்...",
+        options: [
+          "மையப் பகுதியில் நிலைத்து நிற்கிறது",
+          "நசுக்கப்படும்",
+          "நசுக்கப்படலாம் அல்லது நசுக்கப்படாமல் இருக்கலாம்",
+          "முதல் நிலை ஃபுளோயத்தைச் சுற்றி காணப்படும்"
+        ],
+        ans: 1,
+        exp: "வேரில் இரண்டாம் நிலை சைலம் தொடர்ந்து உருவாவதால் முதல் நிலை சைலம் நசுக்கப்படுகிறது (அல்லது மையத்தில் சிறியதாகத் தள்ளப்படுகிறது)."
+      },
+
+      // Chapter 11
+      {
+        id: "11-1", chapterId: 11,
+        q: "விறைப்பழுத்தம் உடைய செல்லில்...",
+        options: [
+          "DPD = 10 வளி; OP = 5 வளி; TP = 10 வளி",
+          "DPD = 0 வளி; OP = 10 வளி; TP = 10 வளி",
+          "DPD = 0 வளி; OP = 5 வளி; TP = 10 வளி",
+          "DPD = 20 வளி; OP = 20 வளி; TP = 10 வளி"
+        ],
+        ans: 1,
+        exp: "முழு விறைப்பு நிலையில் OP = TP ஆகும். எனவே DPD = OP - TP = 10 - 10 = 0 வளி."
+      },
+      {
+        id: "11-2", chapterId: 11,
+        q: "கீழ்க்கண்டவற்றுள் சரியான கூற்றினைக் கண்டறிக:\n(i) அப்போபிளாஸ்ட் என்பது வேகமானது, உயிரற்ற பகுதிகளில் நடைபெறுவது.\n(ii) சவ்விடை வழிப்பாதை வாக்குவோலை உள்ளடக்கியது.\n(iii) சிம்பிளாஸ்ட் அருகமைந்த செல்களின் பிளாஸ்மாடெஸ்மேட்டாக்களை இணைக்கிறது.\n(iv) சிம்பிளாஸ்ட் மற்றும் சவ்விடை வழி ஆகியவை செல்லின் உயிருள்ள பகுதிகளில் நடைபெறுபவை.",
+        options: ["(i) மற்றும் (ii)", "(ii) மற்றும் (iii)", "(i) மற்றும் (iv)", "(i), (ii), (iii), (iv)"],
+        ans: 3,
+        exp: "அப்போபிளாஸ்ட், சிம்பிளாஸ்ட் மற்றும் சவ்விடை வழிப்பாதை குறித்த நான்கு கூற்றுகளுமே சரியானவை."
+      },
+      {
+        id: "11-3", chapterId: 11,
+        q: "வறண்ட நிலத் தாவரமான ஒபன்ஷியாவில் எவ்வகை நீராவிப்போக்கு சாத்தியம்?",
+        options: ["இலைத்துளை நீராவிப்போக்கு", "லெண்டிசெல் நீராவிப்போக்கு", "க்யூட்டிகிள் நீராவிப்போக்கு", "மேற்கூறிய அனைத்தும்"],
+        ans: 2,
+        exp: "ஒபன்ஷியாவில் இலைகள் முட்களாக மாறியுள்ளதால், தண்டின் புறத்தோலில் உள்ள க்யூட்டிகிள் வழியாக நீராவிப்போக்கு நடைபெறுகிறது."
+      },
+      {
+        id: "11-4", chapterId: 11,
+        q: "இலைத்துளைத் திறப்பு எதைச் சார்ந்தது?",
+        options: [
+          "பொட்டாசியம் அயனியின் உள்நுழைவு",
+          "பொட்டாசியம் அயனியின் வெளியேற்றம்",
+          "குளோரைடு அயனியின் உள்நுழைவு",
+          "ஹைட்ராக்ஸில் அயனியின் உள்நுழைவு"
+        ],
+        ans: 0,
+        exp: "காப்பு செல்களுக்குள் K⁺ (பொட்டாசியம்) அயனிகள் உள்நுழையும்போது உட்சவ்வூடுபரவல் நிகழ்ந்து இலைத்துளை திறக்கிறது."
+      },
+      {
+        id: "11-5", chapterId: 11,
+        q: "முன்ச்சின் கருத்தாக்கம் எதை அடிப்படையாகக் கொண்டது?",
+        options: [
+          "விறைப்பழுத்தச் சரிவு மற்றும் உள்ளீர்த்தல் விசை காரணமாக உணவு இடப்பெயர்ச்சி அடைதல்",
+          "விறைப்பழுத்தம் காரணமாக உணவு இடம்பெயர்தல்",
+          "உள்ளீர்த்தல் விசை காரணமாக உணவு இடம்பெயர்தல்",
+          "மேற்கூறியவற்றுள் ஏதுவுமில்லை"
+        ],
+        ans: 0,
+        exp: "முன்ச்சின் மொத்த ஓட்டக் கருதுகோள் விறைப்பழுத்தச் சரிவு மற்றும் உள்ளீர்த்தல் விசை அடிப்படையில் உணவு கடத்தலை விளக்குகிறது."
+      },
+
+      // Chapter 12
+      {
+        id: "12-1", chapterId: 12,
+        q: "பொருத்தமான இணையைத் தேர்ந்தெடுக்கவும்:\n1. சிட்ரஸ் அடிநுனி இறப்பு — (i) Mo\n2. சாட்டை வால் நோய் — (ii) Zn\n3. பழுப்பு மையக் கருக்கல் — (iii) Cu\n4. சிற்றிலை நோய் — (iv) B",
+        options: [
+          "1-(iii), 2-(ii), 3-(iv), 4-(i)",
+          "1-(iii), 2-(i), 3-(iv), 4-(ii)",
+          "1-(i), 2-(ii), 3-(iii), 4-(iv)",
+          "1-(iii), 2-(iv), 3-(ii), 4-(i)"
+        ],
+        ans: 1,
+        exp: "சிட்ரஸ் அடிநுனி இறப்பு (Cu), சாட்டை வால் நோய் (Mo), பழுப்பு மையக் கருக்கல் (B), சிற்றிலை நோய் (Zn)."
+      },
+      {
+        id: "12-2", chapterId: 12,
+        q: "ஒரு தாவரத்திற்கு அனைத்துக் கனிமங்களும் வழங்கப்பட்டு Mn செறிவு மட்டும் அதிகமாக இருந்தால் ஏற்படும் குறைபாடு யாது?",
+        options: [
+          "Fe, Mg உட்கொள்திறனைத் தடுக்கும் ஆனால் Ca தவிர",
+          "Fe, Mg மற்றும் Ca உட்கொள்திறனை அதிகரிக்கும்",
+          "Ca உட்கொள்திறனை மட்டும் அதிகரிக்கும்",
+          "Fe, Mg மற்றும் Ca உட்கொள்திறனைத் தடுக்கும்"
+        ],
+        ans: 0,
+        exp: "மாங்கனீசு (Mn) நச்சுத்தன்மை இரும்பு (Fe), மெக்னீசியம் (Mg) ஆகியவற்றின் உட்கொள்திறனைத் தடுக்கிறது மற்றும் கால்சியம் இடம்பெயர்தலையும் பாதிக்கிறது."
+      },
+      {
+        id: "12-3", chapterId: 12,
+        q: "மீண்டும் இடம்பெயராத தனிமம் எது?",
+        options: ["பாஸ்பரஸ்", "பொட்டாசியம்", "கால்சியம்", "நைட்ரஜன்"],
+        ans: 2,
+        exp: "கால்சியம் (Ca) தாவரங்களில் மீண்டும் இடம்பெயராத தனிமம் ஆகும்; எனவே இதன் பற்றாக்குறை அறிகுறி இளம் இலைகளில் முதலில் தோன்றும்."
+      },
+      {
+        id: "12-4", chapterId: 12,
+        q: "சரியானவற்றைப் பொருத்துக:\nA. மாலிப்டினம் — 1. பச்சையம்\nB. துத்தநாகம் — 2. மெத்தியோனின்\nC. மெக்னீசியம் — 3. ஆக்சின்\nD. சல்ஃபர் — 4. நைட்ரோஜினேஸ்",
+        options: [
+          "A-1, B-3, C-4, D-2",
+          "A-2, B-1, C-3, D-4",
+          "A-4, B-3, C-1, D-2",
+          "A-4, B-2, C-1, D-3"
+        ],
+        ans: 2,
+        exp: "மாலிப்டினம் (நைட்ரோஜினேஸ்), துத்தநாகம் (ஆக்சின் உற்பத்தி), மெக்னீசியம் (பச்சையம்), சல்ஃபர் (மெத்தியோனின்)."
+      },
+      {
+        id: "12-5", chapterId: 12,
+        q: "சரியான கூற்றைக் கண்டறிக:\nI. சிஸ்டைன், மெத்தியோனின் அமினோ அமிலத்திற்குச் சல்ஃபர் அவசியம்.\nII. N, K, S மற்றும் Mo குறைபாடு செல்பிரிவை பாதிக்கிறது.\nIII. லெகூம் அல்லாத தாவரத்தில் ஃபிரான்கியா பாக்டீரியம் காணப்படுகிறது.\nIV. நைட்ரஜன் வெளியேற்றம் செயல்படுத்தும் பாக்டீரியாக்கள் நைட்ரோசோமோனாஸ் மற்றும் நைட்ரோபாக்டர்.",
+        options: ["I, II சரி", "I, II, III சரி", "I மட்டும் சரி", "அனைத்தும் சரி"],
+        ans: 1,
+        exp: "நைட்ரோசோமோனாஸ் மற்றும் நைட்ரோபாக்டர் நைட்ரஜனாக்க (Nitrification) பாக்டீரியாக்கள் ஆகும்; நைட்ரஜன் வெளியேற்றம் (Denitrification) செய்பவை அல்ல. எனவே I, II, III சரி."
+      },
+
+      // Chapter 13
+      {
+        id: "13-1", chapterId: 13,
+        q: "கூற்று (A): தைலக்காய்டுகளின் உள் இடைவெளியில் அதிகரிக்கும் புரோட்டான் செறிவானது ATP உற்பத்திக்குக் காரணமாக உள்ளது.\nகாரணம் (R): PS I-இல் காணப்படும் ஆக்ஸிஜன் வெளியேற்றும் கூட்டமைப்பு தைலக்காய்டு உறையின் மீது ஸ்ட்ரோமாவை நோக்கி காணப்படுவதுடன் H⁺ அயனிகளை வெளியேற்றுகிறது.",
+        options: [
+          "கூற்று மற்றும் காரணம் சரி",
+          "கூற்று சரி, காரணம் தவறு",
+          "கூற்று தவறு, காரணம் சரி",
+          "கூற்று, காரணம் இரண்டும் தவறு"
+        ],
+        ans: 1,
+        exp: "ஆக்ஸிஜன் வெளியேற்றும் கூட்டமைப்பு (OEC) PS II-உடன் இணைந்து தைலக்காய்டு உள் இடைவெளியை (Lumen) நோக்கி அமைந்துள்ளது."
+      },
+      {
+        id: "13-2", chapterId: 13,
+        q: "எவ்வகை பச்சையத்தில் பைட்டால் வால் பகுதி காணப்படுவதில்லை?",
+        options: ["பச்சையம் a", "பச்சையம் b", "பச்சையம் c", "பச்சையம் d"],
+        ans: 2,
+        exp: "பச்சையம் c (Chlorophyll c) மூலக்கூறில் பைட்டால் வால் பகுதி காணப்படுவதில்லை."
+      },
+      {
+        id: "13-3", chapterId: 13,
+        q: "ஒளி வினையின் எலக்ட்ரான் ஓட்டத்தின் சரியான வரிசை முறை...",
+        options: [
+          "PS II → பிளாஸ்டோகுயினோன் → சைட்டோகுரோம் → PS I → பெர்ரிடாக்ஸின்",
+          "PS I → பிளாஸ்டோகுயினோன் → சைட்டோகுரோம் → PS II → பெர்ரிடாக்ஸின்",
+          "PS II → பெர்ரிடாக்ஸின் → பிளாஸ்டோகுயினோன் → சைட்டோகுரோம் → PS I",
+          "PS I → சைட்டோகுரோம் → பிளாஸ்டோகுயினோன் → PS II → பெர்ரிடாக்ஸின்"
+        ],
+        ans: 0,
+        exp: "சுழலா ஒளி பாஸ்பரிகரணத்தில் எலக்ட்ரான்கள் PS II-இல் இருந்து பிளாஸ்டோகுயினோன், சைட்டோகுரோம் b6f, பிளாஸ்டோசயனின் வழியாக PS I-க்கும் பின்னர் பெர்ரிடாக்ஸினுக்கும் செல்கின்றன."
+      },
+      {
+        id: "13-4", chapterId: 13,
+        q: "C3 சுழற்சியில் நுழையும் ஒவ்வொரு CO₂ மூலக்கூறுக்கும் தேவைப்படும் ATP மற்றும் NADPH எண்ணிக்கை...",
+        options: ["2 ATP + 2 NADPH", "2 ATP + 3 NADPH", "3 ATP + 2 NADPH", "3 ATP + 3 NADPH"],
+        ans: 2,
+        exp: "C3 (கால்வின்) சுழற்சியில் ஒரு CO₂ மூலக்கூறை நிலைநிறுத்த 3 ATP மற்றும் 2 NADPH தேவைப்படுகின்றன."
+      },
+      {
+        id: "13-5", chapterId: 13,
+        q: "ஒளிச்சேர்க்கை ஒளிவினையின் சரியான கூற்றினைக் கண்டறிக.",
+        options: [
+          "ஒளி சார் நீர் பகுப்பு PS I உடன் தொடர்புடையது",
+          "PS I மற்றும் PS II ஆகியவை NADPH + H⁺ உருவாதலில் பங்கு பெறுகின்றன",
+          "PS I-ன் வினை மையமான பச்சையம் 'a' இன் ஒளி ஈர்ப்பு உச்சம் 680 nm ஆகும்",
+          "PS II-ன் வினை மையமான பச்சையம் 'a' இன் ஒளி ஈர்ப்பு உச்சம் 700 nm ஆகும்"
+        ],
+        ans: 1,
+        exp: "சுழலா எலக்ட்ரான் ஓட்டத்தில் PS II மற்றும் PS I இரண்டும் இணைந்து செயல்பட்டு NADPH + H⁺ உருவாக்குகின்றன."
+      },
+
+      // Chapter 14
+      {
+        id: "14-1", chapterId: 14,
+        q: "ஒரு மூலக்கூறு பைருவிக் அமிலம் முழுவதுமாக ஆக்ஸிஜனேற்றமடைந்து உருவாகும் ATP மூலக்கூறுகளின் எண்ணிக்கை...",
+        options: ["12", "13", "14", "15"],
+        ans: 3,
+        exp: "ஒரு மூலக்கூறு பைருவிக் அமிலம் (இணைப்பு வினை + கிரப்ஸ் சுழற்சி) முழுமையாக ஆக்ஸிஜனேற்றம் அடையும்போது 4 NADH (12 ATP) + 1 FADH2 (2 ATP) + 1 GTP (1 ATP) = 15 ATP கிடைக்கின்றன."
+      },
+      {
+        id: "14-2", chapterId: 14,
+        q: "இரண்டு மூலக்கூறு சைட்டோசோலிக் NADH + H⁺ ஆக்ஸிஜனேற்றமடையும் போது தாவரங்களில் உருவாகும் ATP மூலக்கூறுகளின் எண்ணிக்கை...",
+        options: ["3", "4", "6", "8"],
+        ans: 1,
+        exp: "தாவர செல்களில் சைட்டோசோலிக் NADH + H⁺ ஆக்ஸிஜனேற்றம் அடையும்போது ஒரு மூலக்கூறுக்கு 2 ATP வீதம் இரண்டு மூலக்கூறுகளுக்கு 4 ATP உருவாகின்றன."
+      },
+      {
+        id: "14-3", chapterId: 14,
+        q: "கிளைக்காலைசிஸ் மற்றும் கிரப்ஸ் சுழற்சியினை இணைக்கும் சேர்மம் எது?",
+        options: ["சக்சினிக் அமிலம்", "பைருவிக் அமிலம்", "அசிட்டைல் CoA", "சிட்ரிக் அமிலம்"],
+        ans: 2,
+        exp: "கிளைக்காலைசிஸின் இறுதி விளைபொருளான பைருவிக் அமிலம் அசிட்டைல் CoA-வாக மாற்றப்பட்டு கிரப்ஸ் சுழற்சியில் நுழைகிறது."
+      },
+      {
+        id: "14-4", chapterId: 14,
+        q: "கூற்று: ஆக்ஸிஜனேற்ற பாஸ்பரிகரணம் மைட்டோகாண்ட்ரியாவின் எலக்ட்ரான் கடத்துச் சங்கிலியில் நடைபெறுகிறது.\nகாரணம்: சக்சினைல் CoA பாஸ்பரிகரணமடைந்து சக்சினிக் அமிலமாக தளப்பொருள் பாஸ்பரிகரணத்தால் நடைபெறுகிறது.",
+        options: [
+          "கூற்று மற்றும் காரணம் சரி; கூற்றுக்கான சரியான விளக்கம் காரணம்",
+          "கூற்று மற்றும் காரணம் சரி; ஆனால் கூற்றுக்கான சரியான விளக்கமல்ல காரணம்",
+          "கூற்று சரி ஆனால் காரணம் தவறு",
+          "கூற்று மற்றும் காரணம் தவறு"
+        ],
+        ans: 1,
+        exp: "கூற்று மற்றும் காரணம் இரண்டும் தனித்தனியே சரியானவை; ஆனால் காரணம் கூற்றை விளக்கவில்லை."
+      },
+      {
+        id: "14-5", chapterId: 14,
+        q: "கீழ்க்கண்டவற்றுள் கிரப்ஸ் சுழற்சியில் நடைபெறாத வினை யாது?",
+        options: [
+          "3C லிருந்து 2C க்கு ஃபாஸ்பேட் மாறுதல்",
+          "ஃப்ரக்டோஸ் 1,6 பிஸ்ஃபாஸ்பேட் உடைந்து இரண்டு மூலக்கூறு 3C சேர்மங்களாக மாறுகிறது",
+          "தளப்பொருளிலிருந்து ஃபாஸ்பேட் நீக்கம்",
+          "இவை அனைத்தும்"
+        ],
+        ans: 1,
+        exp: "ஃப்ரக்டோஸ் 1,6-பிஸ்ஃபாஸ்பேட் உடைவது கிளைக்காலைசிஸில் நடைபெறும் வினையாகும்; கிரப்ஸ் சுழற்சியில் அல்ல."
+      },
+
+      // Chapter 15
+      {
+        id: "15-1", chapterId: 15,
+        q: "தவறான வாக்கியத்தைத் தேர்ந்தெடு:",
+        options: [
+          "உருவாக்க கட்டத்தில் செல்பகுப்பைத் தக்கவைத்துக் கொள்ளும்",
+          "நீட்சியுறு கட்டத்தில் மைய வாக்குவோல் செல்லில் தோன்றுகிறது",
+          "முதிர்ச்சியுறு கட்டத்தில் தடிப்படைதல் மற்றும் வேறுபாடு அடைதல் நடைபெறுகிறது",
+          "முதிர்ச்சியுறு கட்டத்தில் செல்கள் மேலும் வளர்கின்றன"
+        ],
+        ans: 3,
+        exp: "முதிர்ச்சியுறு கட்டத்தில் செல்கள் இறுதி வடிவத்தையும் அளவையும் அடைந்து விடுவதால் மேலும் வளர்வதில்லை."
+      },
+      {
+        id: "15-2", chapterId: 15,
+        q: "கப்பியின் விட்டம் 12 அங்குலம் (ஆரம் 6 அங்குலம்), குறிமுள்ளின் நீளம் 10 அங்குலம் மற்றும் குறிமுள் நகர்ந்த தூரம் 5 அங்குலமாக இருந்தால் தாவரத்தின் உண்மையான நீள் வளர்ச்சியைக் கண்டுபிடி.",
+        options: ["3 அங்குலம்", "6 அங்குலம்", "12 அங்குலம்", "30 அங்குலம்"],
+        ans: 0,
+        exp: "உண்மையான வளர்ச்சி = (குறிமுள் நகர்ந்த தூரம் × கப்பி ஆரம்) / குறிமுள் நீளம் = (5 × 6) / 10 = 3 அங்குலம்."
+      },
+      {
+        id: "15-3", chapterId: 15,
+        q: "ஒரு பால் மலர்கள் கொண்ட தாவரங்களில் இந்த ஹார்மோன்களால் இனமாற்றம் நிகழ்கிறது.",
+        options: ["எத்தனால்", "சைட்டோகைனின்", "ABA", "ஆக்சின்"],
+        ans: 3,
+        exp: "வெள்ளரி போன்ற ஒருபால் மலர்கள் கொண்ட தாவரங்களில் ஆக்சின் பெண் மலர்களின் எண்ணிக்கையை அதிகரித்து இனமாற்றத்தை ஏற்படுத்துகிறது."
+      },
+      {
+        id: "15-4", chapterId: 15,
+        q: "சரியாகப் பொருந்தியுள்ளதைத் தேர்ந்தெடு:\n1) மனிதச் சிறுநீர் — (i) ஆக்சின் B\n2) மக்காச்சோள எண்ணெய் — (ii) GA3\n3) பூஞ்சைகள் — (iii) அப்சிசிக் அமிலம் II\n4) ஹெர்ரிங் மீன் விந்து — (iv) கைனடின்\n5) இளம் மக்காச்சோளம் — (v) சியாடின்\n6) இளம் பருத்திக் காய் — (vi) ஆக்சின் A",
+        options: [
+          "1-(iii), 2-(iv), 3-(v), 4-(vi), 5-(i), 6-(ii)",
+          "1-(vi), 2-(i), 3-(ii), 4-(iv), 5-(v), 6-(iii)",
+          "1-(iii), 2-(v), 3-(vi), 4-(i), 5-(ii), 6-(iv)",
+          "1-(ii), 2-(iii), 3-(v), 4-(vi), 5-(iv), 6-(i)"
+        ],
+        ans: 1,
+        exp: "மனிதச் சிறுநீர் (ஆக்சின் A), மக்காச்சோள எண்ணெய் (ஆக்சின் B), பூஞ்சைகள் (GA3), ஹெர்ரிங் மீன் விந்து (கைனடின்), இளம் மக்காச்சோளம் (சியாடின்), இளம் பருத்திக் காய் (அப்சிசிக் அமிலம் II)."
+      },
+      {
+        id: "15-5", chapterId: 15,
+        q: "தாவரங்களின் விதை உறக்கம்...",
+        options: [
+          "சாதகமற்ற பருவ மாற்றங்களைத் தாண்டி வருதல்",
+          "வளமான விதைகளை உருவாக்குதல்",
+          "வீரியத்தைக் குறைக்கிறது",
+          "விதைச்சிதைவைத் தடுக்கிறது"
+        ],
+        ans: 0,
+        exp: "விதை உறக்கம் (Seed dormancy) தாவரங்கள் சாதகமற்ற சூழ்நிலைகளைத் தாண்டி சாதகமான பருவத்தில் முளைக்க உதவுகிறது."
+      },
+      {
+        id: "15-6", chapterId: 15,
+        q: "பின்வருவனவற்றுள் எந்த முறை விதை உறக்கத்தை நீக்கப் பயன்படுத்தப்படுகின்றன?",
+        options: ["விதையுறை செதுக்கீடு", "மோதல் நிகழ்த்துதல்", "அடுக்கமைத்தல்", "இவை அனைத்தும்"],
+        ans: 3,
+        exp: "விதையுறை செதுக்கீடு (Scarification), மோதல் நிகழ்த்துதல் (Impaction) மற்றும் அடுக்கமைத்தல் (Stratification) ஆகிய அனைத்தும் விதை உறக்கத்தை நீக்கப் பயன்படுகின்றன."
+      }
+    ];
+
+    const TAMIL_LETTERS = ["அ", "ஆ", "இ", "ஈ"];
+    const STORAGE_KEY_BOOKMARKS = "tn11_biobotany_bookmarks_v1";
+    const STORAGE_KEY_SCORES = "tn11_biobotany_best_scores_v1";
+
+    let state = {
+      view: "home",
+      selectedChapters: new Set(CHAPTERS.map(c => c.id)),
+      mode: "practice", // 'practice' | 'exam'
+      shuffle: false,
+      bookmarkedOnly: false,
+      quizQuestions: [],
+      currentIndex: 0,
+      answers: {}, // { qId: optionIndex }
+      timerSeconds: 0,
+      timerId: null,
+      submitted: false,
+      reviewFilter: "all",
+      bookmarks: new Set(),
+      bestScores: {} // { chapterId: { score, total } }
+    };
+
+    function loadStorage() {
+      try {
+        const bm = JSON.parse(localStorage.getItem(STORAGE_KEY_BOOKMARKS) || "[]");
+        if (Array.isArray(bm)) state.bookmarks = new Set(bm);
+        const sc = JSON.parse(localStorage.getItem(STORAGE_KEY_SCORES) || "{}");
+        if (sc && typeof sc === "object") state.bestScores = sc;
+      } catch (e) {}
+    }
+
+    function saveBookmarks() {
+      try {
+        localStorage.setItem(STORAGE_KEY_BOOKMARKS, JSON.stringify([...state.bookmarks]));
+      } catch (e) {}
+    }
+
+    function saveBestScores() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SCORES, JSON.stringify(state.bestScores));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+
+    function openModal(title, message, onConfirm) {
+      const overlay = document.getElementById("modalOverlay");
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      overlay.classList.remove("hidden");
+      const confirmBtn = document.getElementById("modalConfirmBtn");
+      const cancelBtn = document.getElementById("modalCancelBtn");
+      const close = () => overlay.classList.add("hidden");
+      cancelBtn.onclick = close;
+      confirmBtn.onclick = () => { close(); onConfirm(); };
+    }
+
+    function switchView(viewName) {
+      if (state.view === "quiz" && !state.submitted && viewName !== "quiz") {
+        openModal(
+          "தேர்விலிருந்து வெளியேறவா?",
+          "நடந்து கொண்டிருக்கும் தேர்விலிருந்து வெளியேறினால் தற்போதைய பதில்கள் அழிக்கப்படும்.",
+          () => {
+            stopTimer();
+            state.view = viewName;
+            renderAll();
+          }
+        );
+        return;
+      }
+      state.view = viewName;
+      renderAll();
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, "0");
+      const s = (sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function getFilteredSetupQuestions() {
+      return QUESTIONS.filter(q => {
+        if (!state.selectedChapters.has(q.chapterId)) return false;
+        if (state.bookmarkedOnly && !state.bookmarks.has(q.id)) return false;
+        return true;
+      });
+    }
+
+    function renderHome() {
+      document.getElementById("totalQuestionsStat").textContent = QUESTIONS.length;
+      document.getElementById("bookmarkedCountStat").textContent = state.bookmarks.size;
+
+      const practiceBtn = document.getElementById("modePracticeBtn");
+      const examBtn = document.getElementById("modeExamBtn");
+      if (state.mode === "practice") {
+        practiceBtn.className = "p-3.5 rounded-xl border-2 text-left transition border-emerald-600 bg-emerald-50/70";
+        examBtn.className = "p-3.5 rounded-xl border-2 text-left transition border-gray-200 bg-white hover:border-gray-300";
+      } else {
+        examBtn.className = "p-3.5 rounded-xl border-2 text-left transition border-indigo-600 bg-indigo-50/70";
+        practiceBtn.className = "p-3.5 rounded-xl border-2 text-left transition border-gray-200 bg-white hover:border-gray-300";
+      }
+
+      const filtered = getFilteredSetupQuestions();
+      document.getElementById("selectedChapterCount").textContent = state.selectedChapters.size;
+      document.getElementById("selectedQuestionCount").textContent = filtered.length;
+
+      const container = document.getElementById("chaptersContainer");
+      container.innerHTML = "";
+
+      const units = [...new Set(CHAPTERS.map(c => c.unit))];
+      units.forEach(unitName => {
+        const unitChapters = CHAPTERS.filter(c => c.unit === unitName);
+        const unitDiv = document.createElement("div");
+        unitDiv.className = "space-y-3";
+
+        const header = document.createElement("h3");
+        header.className = "text-sm font-bold text-emerald-900 px-1";
+        header.textContent = unitName;
+        unitDiv.appendChild(header);
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3";
+
+        unitChapters.forEach(ch => {
+          const chQs = QUESTIONS.filter(q => q.chapterId === ch.id);
+          const isSelected = state.selectedChapters.has(ch.id);
+          const best = state.bestScores[ch.id];
+
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = `text-left p-4 rounded-2xl border-2 transition flex flex-col justify-between gap-2 ${
+            isSelected
+              ? "border-emerald-600 bg-white shadow-sm"
+              : "border-gray-200 bg-white/60 opacity-75 hover:opacity-100"
+          }`;
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-semibold text-sm text-gray-900 leading-snug">${ch.title}</span>
+              <span class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${
+                isSelected ? "bg-emerald-600 text-white" : "border border-gray-300 bg-white"
+              }">
+                ${isSelected ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ""}
+              </span>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-1">
+              <span class="text-gray-600">${chQs.length} வினாக்கள்</span>
+              ${best ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium">சிறந்த மதிப்பெண்: ${best.score}/${best.total}</span>` : `<span class="text-gray-400">முயற்சிக்கவில்லை</span>`}
+            </div>
+          `;
+          card.addEventListener("click", () => {
+            if (state.selectedChapters.has(ch.id)) state.selectedChapters.delete(ch.id);
+            else state.selectedChapters.add(ch.id);
+            renderHome();
+          });
+          grid.appendChild(card);
+        });
+
+        unitDiv.appendChild(grid);
+        container.appendChild(unitDiv);
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function startQuiz(customQuestions = null) {
+      let list = customQuestions ? [...customQuestions] : getFilteredSetupQuestions();
+      if (list.length === 0) {
+        showToast("குறைந்தது ஒரு வினாவையாவது தேர்ந்தெடுக்கவும்.");
+        return;
+      }
+      if (state.shuffle) {
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [list[i], list[j]] = [list[j], list[i]];
+        }
+      }
+      stopTimer();
+      state.quizQuestions = list;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.submitted = false;
+      state.timerSeconds = state.mode === "exam" ? list.length * 60 : 0;
+      state.view = "quiz";
+
+      if (state.mode === "exam") {
+        state.timerId = setInterval(() => {
+          state.timerSeconds--;
+          const disp = document.getElementById("timerDisplay");
+          if (disp) disp.textContent = formatTime(Math.max(0, state.timerSeconds));
+          if (state.timerSeconds <= 0) {
+            stopTimer();
+            submitQuiz();
+            showToast("நேரம் முடிந்தது! தேர்வு தானாக சமர்ப்பிக்கப்பட்டது.");
+          }
+        }, 1000);
+      } else {
+        state.timerId = setInterval(() => {
+          state.timerSeconds++;
+        }, 1000);
+      }
+
+      renderAll();
+    }
+
+    function renderQuiz() {
+      const q = state.quizQuestions[state.currentIndex];
+      const ch = CHAPTERS.find(c => c.id === q.chapterId);
+      const total = state.quizQuestions.length;
+      const answeredCount = Object.keys(state.answers).length;
+
+      document.getElementById("quizModeBadge").textContent = state.mode === "practice" ? "பயிற்சி முறை" : "தேர்வு முறை";
+      document.getElementById("quizModeBadge").className = state.mode === "practice"
+        ? "px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800"
+        : "px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-100 text-indigo-800";
+
+      document.getElementById("qIndexDisplay").textContent = state.currentIndex + 1;
+      document.getElementById("qTotalDisplay").textContent = total;
+      document.getElementById("quizProgressBar").style.width = `${Math.round(((state.currentIndex + 1) / total) * 100)}%`;
+
+      const liveScoreBox = document.getElementById("liveScoreBox");
+      const timerBox = document.getElementById("timerBox");
+      if (state.mode === "practice") {
+        liveScoreBox.classList.remove("hidden");
+        timerBox.classList.add("hidden");
+        let correctNow = 0;
+        state.quizQuestions.forEach(item => {
+          if (state.answers[item.id] === item.ans) correctNow++;
+        });
+        document.getElementById("liveScoreVal").textContent = `${correctNow} / ${answeredCount}`;
+      } else {
+        liveScoreBox.classList.add("hidden");
+        timerBox.classList.remove("hidden");
+        document.getElementById("timerDisplay").textContent = formatTime(Math.max(0, state.timerSeconds));
+      }
+
+      document.getElementById("qChapterBadge").textContent = `பாடம் ${ch.title}`;
+      document.getElementById("questionText").textContent = `${state.currentIndex + 1}. ${q.q}`;
+
+      const bmBtn = document.getElementById("bookmarkBtn");
+      const isBm = state.bookmarks.has(q.id);
+      bmBtn.className = isBm
+        ? "p-2 rounded-lg border border-amber-300 bg-amber-50 text-amber-600 transition"
+        : "p-2 rounded-lg border border-gray-200 hover:bg-amber-50 text-gray-500 transition";
+
+      const optContainer = document.getElementById("optionsContainer");
+      optContainer.innerHTML = "";
+      const userAns = state.answers[q.id];
+      const hasAnswered = userAns !== undefined;
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ";
+
+        if (state.mode === "practice" && hasAnswered) {
+          if (idx === q.ans) {
+            cls += "border-emerald-600 bg-emerald-50 text-emerald-950";
+          } else if (idx === userAns && userAns !== q.ans) {
+            cls += "border-rose-500 bg-rose-50 text-rose-950";
+          } else {
+            cls += "border-gray-200 bg-white opacity-70";
+          }
+        } else {
+          if (userAns === idx) {
+            cls += "border-indigo-600 bg-indigo-50 text-indigo-950";
+          } else {
+            cls += "border-gray-200 bg-white hover:border-emerald-400 hover:bg-emerald-50/30";
+          }
+        }
+
+        btn.className = cls;
+        btn.innerHTML = `
+          <span class="tamil-option-badge rounded-lg flex items-center justify-center text-sm font-bold shrink-0 ${
+            state.mode === "practice" && hasAnswered
+              ? (idx === q.ans ? "bg-emerald-600 text-white" : (idx === userAns ? "bg-rose-600 text-white" : "bg-gray-100 text-gray-700"))
+              : (userAns === idx ? "bg-indigo-600 text-white" : "bg-gray-100 text-gray-700")
+          }">${TAMIL_LETTERS[idx]}</span>
+          <span class="text-sm sm:text-base leading-relaxed pt-0.5">${optText}</span>
+        `;
+        btn.addEventListener("click", () => {
+          if (state.mode === "practice" && state.answers[q.id] !== undefined) return;
+          state.answers[q.id] = idx;
+          renderQuiz();
+        });
+        optContainer.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanationBox");
+      if (state.mode === "practice" && hasAnswered) {
+        const isCorrect = userAns === q.ans;
+        expBox.classList.remove("hidden");
+        expBox.className = isCorrect
+          ? "p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-sm leading-relaxed"
+          : "p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-900 text-sm leading-relaxed";
+        expBox.innerHTML = `
+          <div class="font-bold mb-1">${isCorrect ? "சரியான விடை!" : `தவறான விடை. சரியான விடை: ${TAMIL_LETTERS[q.ans]}) ${q.options[q.ans]}`}</div>
+          <p class="text-gray-700">${q.exp}</p>
+        `;
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      document.getElementById("prevBtn").disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById("nextBtn");
+      if (state.currentIndex === total - 1) {
+        nextBtn.innerHTML = `<span>முடி &amp; மதிப்பிடு</span><i data-lucide="check-circle" class="w-4 h-4"></i>`;
+      } else {
+        nextBtn.innerHTML = `<span>அடுத்தது</span><i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+      }
+
+      // Palette
+      document.getElementById("answeredCountLabel").textContent = `${answeredCount} / ${total} பதிலளித்தது`;
+      const paletteGrid = document.getElementById("paletteGrid");
+      paletteGrid.innerHTML = "";
+      state.quizQuestions.forEach((item, idx) => {
+        const pBtn = document.createElement("button");
+        pBtn.type = "button";
+        const isCurr = idx === state.currentIndex;
+        const isAns = state.answers[item.id] !== undefined;
+        const isB = state.bookmarks.has(item.id);
+        let pCls = "h-9 rounded-lg text-xs font-bold transition ";
+        if (isAns) {
+          if (state.mode === "practice") {
+            pCls += state.answers[item.id] === item.ans ? "bg-emerald-600 text-white " : "bg-rose-500 text-white ";
+          } else {
+            pCls += "bg-emerald-600 text-white ";
+          }
+        } else {
+          pCls += "bg-gray-100 text-gray-700 hover:bg-gray-200 ";
+        }
+        if (isB) pCls += "ring-2 ring-amber-400 ";
+        if (isCurr) pCls += "outline outline-2 outline-offset-2 outline-gray-900 ";
+        pBtn.className = pCls;
+        pBtn.textContent = idx + 1;
+        pBtn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderQuiz();
+        });
+        paletteGrid.appendChild(pBtn);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function submitQuiz() {
+      stopTimer();
+      state.submitted = true;
+      state.view = "results";
+
+      // Update per-chapter best scores if a whole chapter was attempted
+      const byCh = {};
+      state.quizQuestions.forEach(q => {
+        if (!byCh[q.chapterId]) byCh[q.chapterId] = { correct: 0, total: 0 };
+        byCh[q.chapterId].total++;
+        if (state.answers[q.id] === q.ans) byCh[q.chapterId].correct++;
+      });
+      Object.entries(byCh).forEach(([chId, stat]) => {
+        const fullChTotal = QUESTIONS.filter(q => q.chapterId === Number(chId)).length;
+        if (stat.total === fullChTotal) {
+          const prev = state.bestScores[chId];
+          if (!prev || stat.correct > prev.score) {
+            state.bestScores[chId] = { score: stat.correct, total: stat.total };
+          }
+        }
+      });
+      saveBestScores();
+      renderAll();
+    }
+
+    function renderResults() {
+      const total = state.quizQuestions.length;
+      let correct = 0;
+      const wrongList = [];
+      state.quizQuestions.forEach(q => {
+        if (state.answers[q.id] === q.ans) correct++;
+        else wrongList.push(q);
+      });
+      const wrong = total - correct;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById("resScore").textContent = `${correct} / ${total}`;
+      document.getElementById("resPercent").textContent = `${pct}%`;
+      document.getElementById("resCorrect").textContent = correct;
+      document.getElementById("resWrong").textContent = wrong;
+
+      const timeUsed = state.mode === "exam"
+        ? Math.max(0, total * 60 - state.timerSeconds)
+        : state.timerSeconds;
+      document.getElementById("resultTimeText").textContent = `எடுத்துக்கொண்ட நேரம்: ${formatTime(timeUsed)} • ${state.mode === "practice" ? "பயிற்சி முறை" : "தேர்வு முறை"}`;
+
+      const retryBtn = document.getElementById("retryWrongBtn");
+      if (wrongList.length > 0) {
+        retryBtn.classList.remove("hidden");
+        retryBtn.onclick = () => startQuiz(wrongList);
+      } else {
+        retryBtn.classList.add("hidden");
+      }
+
+      // Chapter breakdown
+      const bd = document.getElementById("chapterBreakdown");
+      bd.innerHTML = "";
+      const byCh = {};
+      state.quizQuestions.forEach(q => {
+        if (!byCh[q.chapterId]) byCh[q.chapterId] = { correct: 0, total: 0 };
+        byCh[q.chapterId].total++;
+        if (state.answers[q.id] === q.ans) byCh[q.chapterId].correct++;
+      });
+      Object.entries(byCh).forEach(([chId, stat]) => {
+        const ch = CHAPTERS.find(c => c.id === Number(chId));
+        const chPct = Math.round((stat.correct / stat.total) * 100);
+        const card = document.createElement("div");
+        card.className = "p-3.5 rounded-xl border border-gray-200 bg-gray-50/70 space-y-2";
+        card.innerHTML = `
+          <div class="flex justify-between items-start gap-2 text-xs font-semibold text-gray-800">
+            <span>${ch.title}</span>
+            <span class="text-emerald-700 shrink-0">${stat.correct}/${stat.total} (${chPct}%)</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-1.5">
+            <div class="bg-emerald-600 h-1.5 rounded-full" style="width:${chPct}%"></div>
+          </div>
+        `;
+        bd.appendChild(card);
+      });
+
+      // Review list
+      renderReviewList();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderReviewList() {
+      const listEl = document.getElementById("reviewList");
+      listEl.innerHTML = "";
+      const filtered = state.quizQuestions.filter(q => {
+        const isCorrect = state.answers[q.id] === q.ans;
+        if (state.reviewFilter === "wrong") return !isCorrect;
+        if (state.reviewFilter === "correct") return isCorrect;
+        if (state.reviewFilter === "bookmarked") return state.bookmarks.has(q.id);
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="text-sm text-gray-500 py-4 text-center">இந்தப் பிரிவில் வினாக்கள் இல்லை.</p>`;
+        return;
+      }
+
+      filtered.forEach((q, i) => {
+        const ch = CHAPTERS.find(c => c.id === q.chapterId);
+        const userAns = state.answers[q.id];
+        const isCorrect = userAns === q.ans;
+        const card = document.createElement("div");
+        card.className = `p-4 rounded-xl border ${isCorrect ? "border-emerald-200 bg-emerald-50/30" : "border-rose-200 bg-rose-50/30"} space-y-2.5`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-gray-600">${ch.title}</span>
+            <span class="px-2 py-0.5 rounded-full font-semibold ${isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+              ${isCorrect ? "சரி" : (userAns === undefined ? "விடை அளிக்கவில்லை" : "தவறு")}
+            </span>
+          </div>
+          <p class="font-semibold text-sm sm:text-base text-gray-900 whitespace-pre-line">${i + 1}. ${q.q}</p>
+          <div class="text-sm space-y-1">
+            ${userAns !== undefined && !isCorrect ? `<div class="text-rose-700">உங்கள் விடை: <strong>${TAMIL_LETTERS[userAns]}) ${q.options[userAns]}</strong></div>` : ""}
+            <div class="text-emerald-800">சரியான விடை: <strong>${TAMIL_LETTERS[q.ans]}) ${q.options[q.ans]}</strong></div>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-700 bg-white/80 p-2.5 rounded-lg border border-gray-100">${q.exp}</p>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderStudy() {
+      const select = document.getElementById("studyChapterFilter");
+      if (select.options.length === 1) {
+        CHAPTERS.forEach(ch => {
+          const opt = document.createElement("option");
+          opt.value = ch.id;
+          opt.textContent = ch.title;
+          select.appendChild(opt);
+        });
+      }
+
+      const chFilter = select.value;
+      const query = document.getElementById("studySearchInput").value.trim().toLowerCase();
+
+      const filtered = QUESTIONS.filter(q => {
+        if (chFilter !== "all" && q.chapterId !== Number(chFilter)) return false;
+        if (query && !q.q.toLowerCase().includes(query) && !q.options.some(o => o.toLowerCase().includes(query))) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById("studyList");
+      listEl.innerHTML = "";
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-gray-500 text-sm">பொருந்தும் வினாக்கள் எதுவும் கிடைக்கவில்லை.</div>`;
+        return;
+      }
+
+      filtered.forEach((q, idx) => {
+        const ch = CHAPTERS.find(c => c.id === q.chapterId);
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl border border-gray-200 shadow-sm p-5 space-y-3";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800">${ch.title}</span>
+            <span class="text-xs text-gray-400">#${idx + 1}</span>
+          </div>
+          <p class="font-semibold text-gray-900 text-sm sm:text-base whitespace-pre-line">${q.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.options.map((opt, i) => `
+              <div class="p-2.5 rounded-xl border text-sm flex items-start gap-2 ${
+                i === q.ans ? "border-emerald-500 bg-emerald-50 font-semibold text-emerald-950" : "border-gray-200 bg-gray-50/50 text-gray-700"
+              }">
+                <span class="font-bold">${TAMIL_LETTERS[i]})</span>
+                <span>${opt}</span>
+              </div>
+            `).join("")}
+          </div>
+          <div class="text-xs sm:text-sm text-gray-700 bg-amber-50/60 border border-amber-100 rounded-xl p-3">
+            <strong>விளக்கம்:</strong> ${q.exp}
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      ["Home", "Quiz", "Results", "Study"].forEach(v => {
+        document.getElementById("view" + v).classList.toggle("hidden", state.view !== v.toLowerCase());
+      });
+      if (state.view === "home") renderHome();
+      else if (state.view === "quiz") renderQuiz();
+      else if (state.view === "results") renderResults();
+      else if (state.view === "study") renderStudy();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Event Bindings
+    document.getElementById("navHomeBtn").addEventListener("click", () => switchView("home"));
+    document.getElementById("navStudyBtn").addEventListener("click", () => switchView("study"));
+
+    document.getElementById("modePracticeBtn").addEventListener("click", () => {
+      state.mode = "practice";
+      renderHome();
+    });
+    document.getElementById("modeExamBtn").addEventListener("click", () => {
+      state.mode = "exam";
+      renderHome();
+    });
+    document.getElementById("shuffleToggle").addEventListener("change", e => {
+      state.shuffle = e.target.checked;
+    });
+    document.getElementById("bookmarkedOnlyToggle").addEventListener("change", e => {
+      state.bookmarkedOnly = e.target.checked;
+      renderHome();
+    });
+
+    document.getElementById("selectAllBtn").addEventListener("click", () => {
+      state.selectedChapters = new Set(CHAPTERS.map(c => c.id));
+      renderHome();
+    });
+    document.getElementById("clearAllBtn").addEventListener("click", () => {
+      state.selectedChapters.clear();
+      renderHome();
+    });
+    document.getElementById("startQuizBtn").addEventListener("click", () => startQuiz());
+
+    document.getElementById("bookmarkBtn").addEventListener("click", () => {
+      const q = state.quizQuestions[state.currentIndex];
+      if (!q) return;
+      if (state.bookmarks.has(q.id)) {
+        state.bookmarks.delete(q.id);
+        showToast("குறியீடு நீக்கப்பட்டது.");
+      } else {
+        state.bookmarks.add(q.id);
+        showToast("வினா குறிக்கப்பட்டது.");
+      }
+      saveBookmarks();
+      renderQuiz();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuiz();
+      }
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (state.currentIndex < state.quizQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuiz();
+      } else {
+        openModal(
+          "தேர்வை முடிக்கவா?",
+          `மொத்தமுள்ள ${state.quizQuestions.length} வினாக்களில் ${Object.keys(state.answers).length} வினாக்களுக்குப் பதிலளித்துள்ளீர்கள். மதிப்பீடு செய்யலாமா?`,
+          submitQuiz
+        );
+      }
+    });
+    document.getElementById("finishQuizBtn").addEventListener("click", () => {
+      openModal(
+        "தேர்வை முடிக்கவா?",
+        `மொத்தமுள்ள ${state.quizQuestions.length} வினாக்களில் ${Object.keys(state.answers).length} வினாக்களுக்குப் பதிலளித்துள்ளீர்கள். மதிப்பீடு செய்யலாமா?`,
+        submitQuiz
+      );
+    });
+    document.getElementById("togglePaletteBtn").addEventListener("click", () => {
+      document.getElementById("paletteSidebar").classList.toggle("hidden");
+    });
+
+    document.getElementById("newQuizBtn").addEventListener("click", () => {
+      state.view = "home";
+      renderAll();
+    });
+
+    document.querySelectorAll(".review-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.reviewFilter = btn.dataset.filter;
+        document.querySelectorAll(".review-filter-btn").forEach(b => {
+          b.className = b.dataset.filter === state.reviewFilter
+            ? "review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 text-white"
+            : "review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200";
+        });
+        renderReviewList();
+      });
+    });
+
+    document.getElementById("studyChapterFilter").addEventListener("change", renderStudy);
+    document.getElementById("studySearchInput").addEventListener("input", renderStudy);
+
+    document.addEventListener("keydown", e => {
+      if (state.view !== "quiz" || !document.getElementById("modalOverlay").classList.contains("hidden")) return;
+      if (e.key === "ArrowRight") document.getElementById("nextBtn").click();
+      else if (e.key === "ArrowLeft") document.getElementById("prevBtn").click();
+      else if (["1", "2", "3", "4"].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        const q = state.quizQuestions[state.currentIndex];
+        if (q && !(state.mode === "practice" && state.answers[q.id] !== undefined)) {
+          state.answers[q.id] = idx;
+          renderQuiz();
+        }
+      }
+    });
+
+    loadStorage();
+    renderAll();
+  </script>
+</body>
+</html>
