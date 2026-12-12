@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12ஆம் வகுப்பு விலங்கியல் — ஒரு மதிப்பெண் வினாத் தேர்வு (MCQ Test) | Bioman Blogs Tamil</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans Tamil', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .tamil-opt-badge {
+      min-width: 2rem;
+      height: 2rem;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-gradient-to-r from-indigo-800 via-indigo-700 to-sky-700 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center text-xl shrink-0" aria-hidden="true">🧬</div>
+        <div class="min-w-0">
+          <div class="text-[11px] font-bold tracking-wide text-indigo-200 uppercase">Bioman Blogs Tamil</div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight truncate">12ஆம் வகுப்பு விலங்கியல்</h1>
+          <p class="text-xs text-indigo-100 truncate">சமச்சீர் கல்வி • அனைத்து அத்தியாயங்கள் (1–12) • ஒரு மதிப்பெண் தேர்வு</p>
+        </div>
+      </div>
+      <div id="bestScoreBadge" class="hidden sm:flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-full text-xs font-semibold shrink-0">
+        <span>🏆 சிறந்த மதிப்பெண்:</span>
+        <span id="bestScoreText">—</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+    <!-- VIEW 1: HOME / SETUP -->
+    <section id="homeView" class="space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md mb-2">Tamil Nadu State Board</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">ஒரு மதிப்பெண் வினாத் தேர்வு (MCQ Test)</h2>
+            <p class="text-sm text-slate-600 mt-1">12 அத்தியாயங்களிலிருந்தும் <span id="totalBankCount" class="font-bold text-indigo-700">134</span> புத்தகப் பயிற்சி வினாக்கள் சேர்க்கப்பட்டுள்ளன.</p>
+          </div>
+          <div id="mobileBestScore" class="sm:hidden inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-800 px-3 py-1.5 rounded-full text-xs font-semibold self-start">
+            <span>🏆 சிறந்த மதிப்பெண்:</span>
+            <span id="mobileBestScoreText">—</span>
+          </div>
+        </div>
+
+        <!-- Chapter Selection -->
+        <div class="mt-5">
+          <div class="flex items-center justify-between mb-3">
+            <label class="text-sm font-bold text-slate-800">1. அத்தியாயத்தைத் தேர்ந்தெடுக்கவும்</label>
+            <span id="selectedChapterCountBadge" class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">134 வினாக்கள்</span>
+          </div>
+          <div id="chapterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Settings Row -->
+        <div class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Question Count -->
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-2">2. வினாக்களின் எண்ணிக்கை</label>
+            <div id="countSelector" class="grid grid-cols-2 gap-2">
+              <button type="button" data-count="all" class="count-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">அனைத்தும்</button>
+              <button type="button" data-count="15" class="count-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">15 வினாக்கள்</button>
+              <button type="button" data-count="30" class="count-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">30 வினாக்கள்</button>
+              <button type="button" data-count="50" class="count-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition">50 வினாக்கள்</button>
+            </div>
+          </div>
+
+          <!-- Test Mode -->
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-2">3. தேர்வு முறை</label>
+            <div id="modeSelector" class="grid grid-cols-1 gap-2">
+              <button type="button" data-mode="practice" class="mode-btn text-left px-3.5 py-2.5 rounded-xl border transition">
+                <div class="text-sm font-bold">பயிற்சி முறை (Practice)</div>
+                <div class="text-xs opacity-80">உடனடி விடை மற்றும் விளக்கம்</div>
+              </button>
+              <button type="button" data-mode="exam" class="mode-btn text-left px-3.5 py-2.5 rounded-xl border transition">
+                <div class="text-sm font-bold">தேர்வு முறை (Exam)</div>
+                <div class="text-xs opacity-80">நேரக் கட்டுப்பாடு • இறுதியில் மதிப்பெண்</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Shuffle & Start -->
+          <div class="flex flex-col justify-between gap-4">
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-2">4. கூடுதல் அமைப்பு</label>
+              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer hover:bg-slate-100 transition">
+                <input id="shuffleToggle" type="checkbox" class="w-4 h-4 accent-indigo-700 rounded" />
+                <div>
+                  <div class="text-sm font-semibold text-slate-800">வரிசை மாற்று (Shuffle)</div>
+                  <div class="text-xs text-slate-500">வினாக்களைக் கலைத்து அமைக்கவும்</div>
+                </div>
+              </label>
+            </div>
+
+            <button id="startQuizBtn" type="button" class="w-full py-3.5 px-5 rounded-xl bg-indigo-700 hover:bg-indigo-800 active:scale-[0.99] text-white font-bold text-base shadow-sm transition flex items-center justify-center gap-2">
+              <span>தேர்வைத் தொடங்கு</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ -->
+    <section id="quizView" class="hidden space-y-4">
+      <!-- Top Status Bar -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span id="quizProgressText" class="text-sm sm:text-base font-bold text-slate-900">வினா 1 / 10</span>
+            <span id="quizChapterTag" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800">அத்தியாயம் 1</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="liveStatBadge" class="text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800">
+              மதிப்பெண்: 0
+            </div>
+            <button id="finishEarlyBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold transition">
+              தேர்வை முடி
+            </button>
+          </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="mt-3 w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card + Palette Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+        <!-- Question Card -->
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <h3 id="questionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed whitespace-pre-line"></h3>
+            <button id="markReviewBtn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg border text-xs font-semibold transition">
+              🔖 குறி
+            </button>
+          </div>
+
+          <div id="optionsList" class="space-y-2.5"></div>
+
+          <!-- Practice Feedback -->
+          <div id="feedbackBox" class="hidden rounded-xl p-4 border text-sm">
+            <div id="feedbackTitle" class="font-bold mb-1"></div>
+            <p id="feedbackExp" class="text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <!-- Navigation -->
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button id="prevBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition">
+              ← முந்தையது
+            </button>
+            <div class="text-xs text-slate-400 hidden sm:block">விசைப்பலகை: 1–4 தேர்வு, ←/→ நகர்வு</div>
+            <button id="nextBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold transition">
+              அடுத்தது →
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Palette -->
+        <aside class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-slate-800">வினாப் பட்டியல்</h4>
+            <span id="answeredCountText" class="text-xs font-semibold text-slate-500">0 / 0</span>
+          </div>
+          <div id="questionPalette" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-52 overflow-y-auto pr-1"></div>
+          <div class="pt-2 border-t border-slate-100 grid grid-cols-2 gap-1.5 text-[11px] text-slate-600">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> தற்போதையது</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> பதிலளித்தது</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> மறுபரிசீலனை</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> பதிலளிக்காதது</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS -->
+    <section id="resultsView" class="hidden space-y-6">
+      <!-- Score Summary -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 text-center space-y-4">
+        <div id="resultGradeBadge" class="inline-block px-4 py-1.5 rounded-full text-sm font-bold"></div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          உங்கள் மதிப்பெண்: <span id="finalScoreText" class="text-indigo-700">0 / 0</span>
+        </h2>
+        <div class="flex flex-wrap justify-center gap-4 text-sm text-slate-600">
+          <div>சதவீதம்: <strong id="finalPercentText" class="text-slate-900">0%</strong></div>
+          <div>•</div>
+          <div>எடுத்துக்கொண்ட நேரம்: <strong id="finalTimeText" class="text-slate-900">00:00</strong></div>
+          <div>•</div>
+          <div>சரி / தவறு / விடப்பட்டது: <strong id="finalSplitText" class="text-slate-900">0 / 0 / 0</strong></div>
+        </div>
+        <p id="newBestBanner" class="hidden text-sm font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl py-2 px-4 inline-block">
+          🎉 புதிய சிறந்த மதிப்பெண் பதிவு செய்யப்பட்டது!
+        </p>
+
+        <div class="pt-3 flex flex-wrap justify-center gap-3">
+          <button id="retryWrongBtn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold transition disabled:opacity-40">
+            தவறான வினாக்களை மட்டும் மீண்டும் செய்
+          </button>
+          <button id="restartSameBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold transition">
+            மீண்டும் தேர்வு எழுது
+          </button>
+          <button id="backHomeBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold transition">
+            முகப்புக்குச் செல்
+          </button>
+        </div>
+      </div>
+
+      <!-- Chapter Breakdown -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3">அத்தியாயம் வாரியான மதிப்பெண் விவரம்</h3>
+        <div id="chapterBreakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Answer Review -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">விடைகளின் முழுப் பார்வை</h3>
+          <div id="reviewFilterBar" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition">அனைத்தும்</button>
+            <button type="button" data-filter="wrong" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition">தவறானவை</button>
+            <button type="button" data-filter="correct" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition">சரியானவை</button>
+            <button type="button" data-filter="skipped" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition">பதிலளிக்காதவை</button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- In-Page Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <h3 id="modalTitle" class="text-lg font-bold text-slate-900">தேர்வைச் சமர்ப்பிக்கவா?</h3>
+      <p id="modalBody" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
+          தொடரவும்
+        </button>
+        <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold transition">
+          ஆம், சமர்ப்பி
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mt-4 bg-indigo-900 text-indigo-100 text-center py-4 px-4 space-y-1">
+    <div class="text-xs text-indigo-300">12ஆம் வகுப்பு விலங்கியல் • தமிழ்நாடு சமச்சீர் கல்விப் பாடத்திட்டம்</div>
+    <div class="text-xs sm:text-sm font-semibold">Created by Bioman, P.G. ASSIST, KAMAK HSS, Krishnaperi</div>
+  </footer>
+
+  <script>
+    const CHAPTERS = [
+      { id: 1, name: "1. உயிரிகளின் இனப்பெருக்கம்" },
+      { id: 2, name: "2. மனித இனப்பெருக்கம்" },
+      { id: 3, name: "3. இனப்பெருக்க நலன்" },
+      { id: 4, name: "4. மரபுக் கடத்தல் கொள்கைகள் மற்றும் மாறுபாடுகள்" },
+      { id: 5, name: "5. மூலக்கூறு மரபியல்" },
+      { id: 6, name: "6. பரிணாமம்" },
+      { id: 7, name: "7. மனித நலன் மற்றும் நோய்கள்" },
+      { id: 8, name: "8. நோய்த்தடைக்காப்பியல்" },
+      { id: 9, name: "9. மனித நலனில் நுண்ணுயிரிகள்" },
+      { id: 10, name: "10. உயிரி தொழில்நுட்பவியலின் பயன்பாடுகள்" },
+      { id: 11, name: "11. உயிரினங்கள் மற்றும் இனக்கூட்டம்" },
+      { id: 12, name: "12. உயிரிய பல்வகைத்தன்மை மற்றும் அதன் பாதுகாப்பு" }
+    ];
+
+    const OPT_LABELS = ["அ", "ஆ", "இ", "ஈ"];
+
+    const QUESTIONS = [
+      // Chapter 1: உயிரிகளின் இனப்பெருக்கம் (7)
+      { ch: 1, q: "எவ்வகைக் கன்னி இனப்பெருக்கத்தில் ஆண் உயிரிகள் மட்டுமே உருவாகின்றன?", opts: ["அர்ரீனோடோக்கி", "தெலிடோக்கி", "ஆம்ஃபிடோக்கி", "'அ' மற்றும் 'இ' இரண்டும்"], ans: 0, exp: "அர்ரீனோடோக்கி கன்னி இனப்பெருக்கத்தில் கருவுறாத முட்டையிலிருந்து ஆண் உயிரிகள் மட்டுமே உருவாகின்றன (எ.கா. தேனீக்கள்)." },
+      { ch: 1, q: "இளம் உயிரிகளை ஈனும் விலங்குகள் எவை?", opts: ["முட்டையிடுபவை", "தாயுள் முட்டை பொரித்துக்குட்டி ஈனுபவை", "குட்டி ஈனுபவை", "'அ' மற்றும் 'ஆ' இரண்டும்"], ans: 2, exp: "குட்டி ஈனும் விலங்குகள் (Viviparous) முழு வளர்ச்சியடைந்த இளம் உயிரிகளைப் பெற்றெடுக்கின்றன." },
+      { ch: 1, q: "பாக்டீரியாவில் இனப்பெருக்கம் கீழ்க்கண்ட எந்த முறையில் நடைபெறுகிறது?", opts: ["கேமிட் உருவாக்கம்", "என்டோஸ்போர் உருவாக்கம்", "இணைதல்", "சூஸ்போர் உருவாக்கம்"], ans: 2, exp: "பாக்டீரியாக்களில் மரபணுப் பரிமாற்றம் 'இணைதல்' (Conjugation) முறையில் நடைபெறுகிறது." },
+      { ch: 1, q: "எவ்வகை இனப்பெருக்கத்தில் வேறுபாடுகள் தோன்றும்?", opts: ["பாலிலி இனப்பெருக்கம்", "கன்னி இனப்பெருக்கம்", "பாலினப்பெருக்கம்", "'அ' மற்றும் 'ஆ' இரண்டும்"], ans: 2, exp: "பாலினப்பெருக்கத்தில் இரு பெற்றோர்களின் இனச்செல்கள் இணைவதால் மரபியல் வேறுபாடுகள் தோன்றுகின்றன." },
+      { ch: 1, q: "உறுதிக்கூற்று (உ): தேனீக்களின் சமூகத்தில் ஆண் தேனீக்களைத் தவிர மற்ற அனைத்தும் இருமயம் கொண்டவை.\nகாரணம் (கா): ஆண் தேனீக்கள் கன்னி இனப்பெருக்கம் மூலம் உற்பத்தி செய்யப்படுகின்றன.", opts: ["'உ' மற்றும் 'கா' இரண்டும் சரி, 'கா' என்பது 'உ'வின் சரியான விளக்கம் ஆகும்", "'உ' மற்றும் 'கா' இரண்டும் சரி, ஆனால் 'கா' என்பது 'உ'வின் சரியான விளக்கம் அல்ல", "'உ' சரியானது ஆனால் 'கா' தவறானது", "'உ' மற்றும் 'கா' இரண்டும் தவறானவை"], ans: 0, exp: "கருவுறாத முட்டைகளிலிருந்து கன்னி இனப்பெருக்கம் மூலம் ஒற்றைமய ஆண் தேனீக்கள் உருவாகின்றன." },
+      { ch: 1, q: "உறுதிக்கூற்று (உ): பாலிலா இனப்பெருக்கம் மூலம் உருவாகும் சேய்கள் பெற்றோரை ஒத்த மரபியல் பண்புகளைக் கொண்டிருக்கும்.\nகாரணம் (கா): பாலிலா இனப்பெருக்கத்தில் மறைமுகப்பிரிவு மட்டுமே நடைபெறுகிறது.", opts: ["'உ' மற்றும் 'கா' இரண்டும் சரி, 'கா' என்பது 'உ'வின் சரியான விளக்கம் ஆகும்", "'உ' மற்றும் 'கா' இரண்டும் சரி, ஆனால் 'கா' என்பது 'உ'வின் சரியான விளக்கம் அல்ல", "'உ' சரியானது ஆனால் 'கா' தவறானது", "'உ' மற்றும் 'கா' இரண்டும் தவறானவை"], ans: 0, exp: "மறைமுகப்பிரிவில் (Mitosis) குரோமோசோம் எண்ணிக்கை மாறாததால் சேய்கள் பெற்றோரை ஒத்திருக்கும்." },
+      { ch: 1, q: "உறுதிக்கூற்று (உ): குட்டி ஈனும் விலங்குகள் தங்களது குட்டிகளுக்கு சிறந்த பாதுகாப்பை வழங்குகின்றன.\nகாரணம் (கா): அவை பாதுகாப்பான சூழல் உள்ள இடங்களில் தங்களது முட்டைகளை இடுகின்றன.", opts: ["'உ' மற்றும் 'கா' இரண்டும் சரி, 'கா' என்பது 'உ'வின் சரியான விளக்கம் ஆகும்", "'உ' மற்றும் 'கா' இரண்டும் சரி, ஆனால் 'கா' என்பது 'உ'வின் சரியான விளக்கம் அல்ல", "'உ' சரியானது ஆனால் 'கா' தவறானது", "'உ' மற்றும் 'கா' இரண்டும் தவறானவை"], ans: 2, exp: "குட்டி ஈனும் விலங்குகள் முட்டை இடுவதில்லை; தாயின் கருப்பையிலேயே கரு வளர்கிறது. எனவே காரணம் தவறானது." },
+
+      // Chapter 2: மனித இனப்பெருக்கம் (16)
+      { ch: 2, q: "முதிர்ந்த விந்து செல்கள் சேகரிக்கப்படும் இடம்:", opts: ["விந்தக நுண் குழல்கள்", "விந்து நாளம்", "விந்தகமேல் சுருள் குழல்", "விந்துப்பை"], ans: 2, exp: "முதிர்ந்த விந்து செல்கள் விந்தகமேல் சுருள் குழலில் (Epididymis) தற்காலிகமாகச் சேகரிக்கப்படுகின்றன." },
+      { ch: 2, q: "ஆண்பால் ஹார்மோனான டெஸ்டோஸ்டீரோன் சுரக்கும் இடம்:", opts: ["செர்டோலி செல்கள்", "லீடிக் செல்", "விந்தகமேல் சுருள் குழல்", "புரோஸ்டேட் சுரப்பி"], ans: 1, exp: "விந்தகத்தின் இடையீட்டுச் செல்களான லீடிக் செல்கள் டெஸ்டோஸ்டீரோனைச் சுரக்கின்றன." },
+      { ch: 2, q: "விந்து திரவத்தின் பெரும்பான்மைப் பகுதியைச் சுரக்கும் துணைச் சுரப்பி:", opts: ["விந்துப்பை", "பல்போயுரித்ரல் சுரப்பி", "புரோஸ்டேட் சுரப்பி", "கோழைச் சுரப்பி"], ans: 0, exp: "விந்து திரவத்தின் சுமார் 60%–70% பகுதியை விந்துப்பை (Seminal vesicle) சுரக்கிறது." },
+      { ch: 2, q: "பெண்ணின் சுமரி (Clitoris) ஆணின் எவ்வுறுப்புக்கு ஒப்பானது?", opts: ["விதைப்பை", "ஆண்குறி", "சிறுநீர் வடிகுழல்", "விந்தகம்"], ans: 1, exp: "பெண்ணின் சுமரி, ஆணின் ஆண்குறிக்கு (Penis) அமைப்பொத்த உறுப்பாகும்." },
+      { ch: 2, q: "கரு பதியும் இடம்:", opts: ["கருப்பை", "வயிற்றுக்குழி", "கலவிக் கால்வாய்", "ஃபெல்லோப்பியன் குழாய்"], ans: 0, exp: "கருவுற்ற கருக்கோளம் (Blastocyst) கருப்பையின் எண்டோமெட்ரியம் சுவரில் பதிகிறது." },
+      { ch: 2, q: "தொப்புள் கொடியை உருவாக்கும் கரு சூழ் படலத்தின் அடிப்படை:", opts: ["ஆலன்டாயிஸ்", "ஆம்னியான்", "கோரியான்", "கரு உணவுப்பை"], ans: 0, exp: "ஆலன்டாயிஸ் (Allantois) தொப்புள் கொடியின் இரத்த நாளங்களை உருவாக்கும் அடிப்படையாகும்." },
+      { ch: 2, q: "குழந்தை பிறப்புக்குப்பின் பால் சுரத்தலைத் தொடங்கி வைப்பதும் தொடர்ச்சியாகச் சுரக்க வைக்கவும் உதவும் முக்கிய ஹார்மோன்:", opts: ["ஈஸ்ட்ரோஜன்", "FSH", "புரோலாக்டின்", "ஆக்ஸிடோசின்"], ans: 2, exp: "முன் பிட்யூட்டரி சுரக்கும் புரோலாக்டின் பால் உற்பத்தியைத் தூண்டித் தொடர்ச்சியாகச் சுரக்க வைக்கிறது." },
+      { ch: 2, q: "பாலூட்டியின் முட்டை:", opts: ["மீசோலெசித்தல், ஓடற்றது", "மைக்ரோலெசிதல், ஓடற்றது", "ஏலெசித்தல், ஓடற்றது", "ஏலெசித்தல், ஓடுடையது"], ans: 2, exp: "மனிதன் உள்ளிட்ட பாலூட்டிகளின் முட்டை கரு உணவு அற்றது (ஏலெசித்தல்) மற்றும் ஓடற்றது." },
+      { ch: 2, q: "அண்ட செல்லைத் துளைத்துச் செல்வதற்கு முன் விந்து செல்லில் நடைபெறும் நிகழ்வு:", opts: ["ஸ்பெர்மியேஷன்", "கார்டிகல் வினைகள்", "ஸ்பெர்மியோஜெனிசிஸ்", "திறனேற்றம்"], ans: 3, exp: "பெண் இனப்பெருக்கப் பாதையில் விந்து செல் கருவுறச் செய்யும் திறனைப் பெறுவது திறனேற்றம் (Capacitation) ஆகும்." },
+      { ch: 2, q: "குழந்தை பிறந்தவுடன் உடனடியாகச் சுரக்கும் பாலின் பெயர்:", opts: ["கோழை", "சீம்பால்", "லாக்டோஸ்", "சுக்ரோஸ்"], ans: 1, exp: "குழந்தை பிறந்த முதல் சில நாட்களில் சுரக்கும் ஊட்டச்சத்து மிக்க பால் 'சீம்பால்' (Colostrum) எனப்படும்." },
+      { ch: 2, q: "சீம்பாலில் அதிகம் காணப்படுவது:", opts: ["IgE", "IgA", "IgD", "IgM"], ans: 1, exp: "சீம்பாலில் IgA எதிர்ப்பொருள் அதிக அளவில் உள்ளது; இது குழந்தைக்கு நோய் எதிர்ப்பு சக்தியை அளிக்கிறது." },
+      { ch: 2, q: "ஆண்ட்ரோஜன் இணைவுப்புரதத்தை உற்பத்தி செய்பவை:", opts: ["லீடிக் செல்கள்", "ஹைபோதலாமஸ்", "செர்டோலி செல்கள்", "பிட்யூட்டரி சுரப்பி"], ans: 2, exp: "செர்டோலி செல்கள் ஆண்ட்ரோஜன் இணைவுப் புரதத்தை (ABP) உற்பத்தி செய்கின்றன." },
+      { ch: 2, q: "தவறான இணையைக் கண்டுபிடி:", opts: ["இரத்தப்போக்கு நிலை - ஈஸ்ட்ரோஜன் மற்றும் புரோஜெஸ்டிரான் குறைதல்", "நுண்பை செல்கள் (ஃபாலிகுலார்) நிலை - ஈஸ்ட்ரோஜன் அதிகரித்தல்", "லூட்டியல் நிலை - FSH அளவு அதிகரிப்பு", "அண்டம் விடுபடு நிலை - LH எழுச்சி"], ans: 2, exp: "லூட்டியல் நிலையில் கார்பஸ் லூட்டியம் புரோஜெஸ்டிரானை அதிகமாகச் சுரக்கிறது; FSH அளவு அதிகரிப்பதில்லை." },
+      { ch: 2, q: "கூற்று (A): ஆணில் விந்தகங்கள் வயிற்றுக்கு வெளியே விதைப்பையினுள் காணப்படுகின்றன.\nகாரணம் (R): விதைப்பை வெப்ப நெறிப்படுத்தியாகச் செயல்பட்டு விந்தகத்தின் வெப்பநிலையை 2°C குறைத்து இயல்பான விந்தணு உற்பத்திக்கு உதவுகிறது.", opts: ["A மற்றும் R இரண்டும் உண்மை, மேலும் R என்பது A-யின் சரியான விளக்கம் ஆகும்", "A மற்றும் R இரண்டும் உண்மை, ஆனால் R என்பது A-யின் சரியான விளக்கம் அல்ல", "A உண்மை ஆனால் R பொய்", "A மற்றும் R இரண்டுமே பொய்"], ans: 0, exp: "உடல் வெப்பநிலையை விட 2–2.5°C குறைவான வெப்பநிலையே விந்தணு உற்பத்திக்குத் தேவைப்படுகிறது." },
+      { ch: 2, q: "கூற்று (A): அண்டம் விடுபடுதல் என்பது கிராஃபியன் நுண்பையிலிருந்து அண்டம் வெளியேறும் நிகழ்ச்சியாகும்.\nகாரணம் (R): இது மாதவிடாய் சுழற்சியின் நுண்பை (ஃபாலிகுலார்) நிலையில் நடைபெறுகிறது.", opts: ["A மற்றும் R இரண்டும் உண்மை, மேலும் R என்பது A-யின் சரியான விளக்கம் ஆகும்", "A மற்றும் R இரண்டும் உண்மை, ஆனால் R என்பது A-யின் சரியான விளக்கம் அல்ல", "A உண்மை ஆனால் R பொய்", "A மற்றும் R இரண்டுமே பொய்"], ans: 2, exp: "அண்டம் விடுபடுதல் மாதவிடாய் சுழற்சியின் 14ஆம் நாளில் (அண்டம் விடுபடு நிலையில்) நடைபெறுகிறது; நுண்பை நிலையில் அல்ல." },
+      { ch: 2, q: "கூற்று (A): விந்து செல்லின் தலைப்பகுதியில் அக்ரோசோம் மற்றும் மைட்டோகாண்ட்ரியாவைக் கொண்டிருக்கிறது.\nகாரணம் (R): அக்ரோசோம் திருகு வடிவிலமைந்த மைட்டோகாண்ட்ரியங்களைக் கொண்டுள்ளது.", opts: ["A மற்றும் R இரண்டும் உண்மை, மேலும் R என்பது A-யின் சரியான விளக்கம் ஆகும்", "A மற்றும் R இரண்டும் உண்மை, ஆனால் R என்பது A-யின் சரியான விளக்கம் அல்ல", "A உண்மை ஆனால் R பொய்", "A மற்றும் R இரண்டுமே பொய்"], ans: 3, exp: "மைட்டோகாண்ட்ரியாக்கள் விந்து செல்லின் நடுப்பகுதியில் அமைந்துள்ளன; தலையிலுள்ள அக்ரோசோமில் இல்லை." },
+
+      // Chapter 3: இனப்பெருக்க நலன் (8)
+      { ch: 3, q: "கீழ்வருவனவற்றுள் HIV, ஹிபாடிடிஸ் B, வெட்டைநோய் மற்றும் டிரைகோமோனியாஸிஸ் பற்றிய சரியான கூற்று எது?", opts: ["வெட்டைநோய் மட்டும் பால்வினை நோய், பிற அனைத்தும் பால்வினை நோய்கள் அல்ல", "டிரைகோமோனியாஸிஸ் ஒரு வைரஸ் நோய், பிற அனைத்தும் பாக்டீரிய நோய்கள்", "HIV என்பது நோய்க்கிருமி, பிற அனைத்தும் நோய்கள்", "ஹிபாடிடிஸ் மட்டும் முழுமையாக ஒழிக்கப்பட்டு விட்டது"], ans: 2, exp: "HIV என்பது எய்ட்ஸ் நோயை உருவாக்கும் வைரஸ் (நோய்க்கிருமி); மற்ற மூன்றும் பால்வினை நோய்களாகும்." },
+      { ch: 3, q: "பாக்டீரிய பால்வினை நோய்க்குழுவைக் குறிப்பிடுக:", opts: ["கிரந்தி, வெட்டைநோய் மற்றும் கேன்டிடியாஸிஸ்", "கிரந்தி, கிளாமிடியாஸிஸ், வெட்டைநோய்", "கிரந்தி, கொனோரியா, டிரைகோமோனியாஸிஸ்", "கிரந்தி, டிரைகோமோனியாஸிஸ், பெடிகுலோஸிஸ்"], ans: 1, exp: "கிரந்தி, கிளாமிடியாஸிஸ் மற்றும் வெட்டைநோய் (கொனோரியா) ஆகிய மூன்றும் பாக்டீரியாவால் ஏற்படும் பால்வினை நோய்கள்." },
+      { ch: 3, q: "கீழ் வருவனவற்றுள் சரியான கூற்று எது?", opts: ["கிளாமிடியாஸிஸ் ஒரு வைரஸ் நோய்", "டிரிபோனிமா பாலிடம் எனும் ஸ்பைரோகீட் பாக்டீரியத்தால் வெட்டைநோய் தோன்றுகின்றது", "கிரந்தி நோயின் நோய் வெளிப்படு காலம் ஆண்களில் 2–14 நாட்கள், பெண்களில் 7–21 நாட்கள்", "எதிர் உயிரி பொருட்களைக் கொண்டு கிரந்தி மற்றும் வெட்டைநோயை எளிதில் குணப்படுத்த இயலும்"], ans: 3, exp: "கிரந்தி மற்றும் வெட்டைநோய் ஆகிய இரண்டும் பாக்டீரிய நோய்கள் என்பதால் எதிர் உயிர் மருந்துகளால் குணப்படுத்த முடியும்." },
+      { ch: 3, q: "ஒரு கருத்தடை மாத்திரை அண்ட செல் வெளியீட்டை எவ்வாறு தடுக்கிறது?", opts: ["அண்ட நாளத்தில் அடைப்பு ஏற்படுத்துதல் மூலம்", "FSH மற்றும் LH ஹார்மோன்கள் சுரத்தலைத் தடுப்பதன் மூலம்", "FSH மற்றும் LH ஹார்மோன்கள் சுரத்தலைத் தூண்டுவதன் மூலம்", "அண்ட செல் விடுபட்டவுடன் அதனை உடனடியாக அழித்துவிடுவதன் மூலம்"], ans: 1, exp: "கருத்தடை மாத்திரைகள் FSH மற்றும் LH ஹார்மோன்களின் சுரப்பைத் தடுத்து அண்டம் விடுபடுதலைத் தடுக்கின்றன." },
+      { ch: 3, q: "கீழ்வரும் அணுகுமுறைகளில் எது கருத்தடை சாதனங்களின் செயல்பாடுகளைப் பற்றி வரையறுத்துக் கூறவில்லை?", opts: ["ஹார்மோன் வழி கருத்தடைகள் - விந்து செல்கள் உள் நுழைவதைத் தடைசெய்யும்", "விந்து குழல் தடை - விந்து செல்லாக்கத்தைத் தடைசெய்யும்", "தடுப்பு முறைகள் - கருவுறுதலைத் தடைசெய்யும்", "உள்கருப்பை சாதனங்கள் - விந்து செல்கள் விழுங்கப்படுதலை அதிகரிக்கும்"], ans: 1, exp: "விந்து குழல் தடை (Vasectomy) விந்து செல்கள் வெளியேறுவதை மட்டுமே தடுக்கிறது; விந்து செல்லாக்கத்தைத் தடுப்பதில்லை." },
+      { ch: 3, q: "கூற்று அ: இரப்பரால் செய்யப்பட்ட திரைச்சவ்வுகள், கருப்பைவாய் மூடிகள் மற்றும் மறைப்புத் திரைகள் பெண் இனப்பெருக்கப் பாதையில் கருப்பைவாயினை கலவிக்கு முன் மூடப் பயன்படுகின்றன.\nகூற்று ஆ: மேற்கூறிய அனைத்தும் மீண்டும் பயன்படுத்தக்கூடிய வேதிப்பொருள் தடுப்புகள் ஆகும்.", opts: ["கூற்று அ மற்றும் ஆ ஆகிய இரண்டும் சரியானவை, மேலும் கூற்று ஆ கூற்று அ-விற்கு சரியான விளக்கம் ஆகும்", "கூற்று அ மற்றும் ஆ ஆகிய இரண்டும் சரியானவை, ஆனால் கூற்று ஆ கூற்று அ-விற்கு சரியான விளக்கம் அல்ல", "கூற்று அ சரி ஆனால் கூற்று ஆ தவறு", "கூற்று அ மற்றும் ஆ ஆகிய இரண்டும் தவறானவை"], ans: 2, exp: "திரைச்சவ்வுகள் மற்றும் மூடிகள் இயக்க முறை (Mechanical) தடுப்புகளே தவிர வேதிப்பொருள் தடுப்புகள் அல்ல." },
+      { ch: 3, q: "பொருத்துக:\nA. தாமிரம் வெளிவிடு IUD — (i) LNG-20\nB. ஹார்மோன் வெளிவிடு IUD — (ii) லிப்பஸ் வளைய IUD\nC. மருந்தில்லா IUD — (iii) சாஹெலி\nD. மாத்திரைகள் — (iv) Multiload-375", opts: ["A-iv, B-ii, C-i, D-iii", "A-iv, B-i, C-iii, D-ii", "A-i, B-iv, C-ii, D-iii", "A-iv, B-i, C-ii, D-iii"], ans: 3, exp: "தாமிர IUD: Multiload-375; ஹார்மோன் IUD: LNG-20; மருந்தில்லா IUD: லிப்பஸ் வளையம்; மாத்திரை: சாஹெலி." },
+      { ch: 3, q: "ஹார்மோன் கருத்தடை மாத்திரைகளின் செயல்கள் பற்றிய தவறான கூற்று எது?", opts: ["விந்து செல்லாக்கத்தைத் தடைசெய்தல்", "அண்ட வெளிப்பாட்டைத் தடைசெய்தல்", "கருப்பைவாய் கோழையின் தன்மை மாற்றத்தால் விந்துசெல் நகர்வதை பலவீனப்படுத்துகின்றது", "கருப்பை உட்கோழைப் படலத்தில் ஏற்படும் மாற்றம் கருப்பதிவிற்கு எதிரான சூழலை ஏற்படுத்துகின்றது"], ans: 0, exp: "ஹார்மோன் கருத்தடை மாத்திரைகள் பெண்களுக்கானவை; இவை விந்து செல்லாக்கத்தைத் தடை செய்வதில்லை." },
+
+      // Chapter 4: மரபுக் கடத்தல் கொள்கைகள் மற்றும் மாறுபாடுகள் (21)
+      { ch: 4, q: "இரத்தக்கசிவு நோய் ஆண்களில் பொதுவாகக் காணப்படும் காரணம் என்ன?", opts: ["Y - குரோமோசோமில் ஒடுங்கு பண்பு கொண்டுள்ளதால்", "Y - குரோமோசோமில் ஓங்கு பண்பு கொண்டுள்ளதால்", "X - குரோமோசோமில் ஓங்கு பண்பு கொண்டுள்ளதால்", "X - குரோமோசோமில் ஒடுங்கு பண்பு கொண்டுள்ளதால்"], ans: 3, exp: "ஆண்களில் ஒரே ஒரு X குரோமோசோம் மட்டுமே உள்ளதால் X-சார்ந்த ஒடுங்கு பண்பு உடனடியாக வெளிப்படுகிறது." },
+      { ch: 4, q: "மனிதனின் ABO இரத்த வகைகளைக் கட்டுப்படுத்துவது:", opts: ["பல்கூட்டு அல்லீல்கள்", "கொல்லி மரபணுக்கள்", "பால் சார்ந்த மரபணுக்கள்", "Y - சார்ந்த மரபணுக்கள்"], ans: 0, exp: "ABO இரத்த வகைகள் I^A, I^B, I^O ஆகிய மூன்று பல்கூட்டு அல்லீல்களால் கட்டுப்படுத்தப்படுகின்றன." },
+      { ch: 4, q: "ஒரு குடும்பத்தில் மூன்று குழந்தைகள் A, AB மற்றும் B என்ற இரத்தவகைகளைக் கொண்டுள்ளனர். இவர்களின் பெற்றோர்கள் எவ்வகையான மரபுவகையைக் கொண்டிருப்பார்கள்?", opts: ["I^A I^B மற்றும் I^O I^O", "I^A I^O மற்றும் I^B I^O", "I^B I^B மற்றும் I^A I^A", "I^A I^A மற்றும் I^O I^O"], ans: 1, exp: "I^A I^O மற்றும் I^B I^O பெற்றோர்களுக்கு A, B, AB, O ஆகிய நான்கு வகை குழந்தைகளும் பிறக்க வாய்ப்புள்ளது." },
+      { ch: 4, q: "கீழ்க்கண்டவைகளில் தவறானவை எது?", opts: ["இரண்டு அல்லது அதற்கு மேற்பட்ட அல்லீல்கள் ஓர் உயிரினத் தொகையில் காணப்பட்டால் அவை பல்கூட்டு அல்லீல்கள் என அழைக்கப்படுகின்றன", "இயல்பான மரபணுக்கள் திடீர்மாற்றம் அடைந்து பல அல்லீல்களை உருவாக்குகின்றன", "பல்கூட்டு அல்லீல்கள் குரோமோசோமின் வெவ்வேறு இடத்தில் அமைந்துள்ளன", "பல்வேறு உயிரினத்தொகையில் இரட்டைமய உயிரிகள் இரண்டு அல்லீல்கள் மட்டுமே கொண்டுள்ளன"], ans: 2, exp: "பல்கூட்டு அல்லீல்கள் ஒத்த குரோமோசோம்களின் ஒரே மரபணு இடத்தில் (Locus) அமைந்திருக்கும்; வெவ்வேறு இடத்தில் அல்ல." },
+      { ch: 4, q: "கீழ்க்கண்ட எந்த புறத்தோற்ற சந்ததிகள் பெற்றோர்கள் A x B களுக்கிடையே பிறக்க சாத்தியம் உண்டு?", opts: ["A மற்றும் B மட்டும்", "A, B மற்றும் AB மட்டும்", "AB மட்டும்", "A, B, AB மற்றும் O"], ans: 3, exp: "I^A I^O x I^B I^O கலப்பில் A, B, AB மற்றும் O ஆகிய அனைத்து இரத்த வகை சந்ததிகளும் பிறக்கலாம்." },
+      { ch: 4, q: "கீழ்க்கண்ட எந்த புறத்தோற்ற சந்ததி பெற்றோர்களின் மரபுவகையான I^A I^O x I^A I^B களுக்கிடையே பிறக்க சாத்தியமில்லை?", opts: ["AB", "O", "A", "B"], ans: 1, exp: "ஒரு பெற்றோரிடம் I^O அல்லீல் இல்லாததால் O (I^O I^O) இரத்த வகை பிறக்க வாய்ப்பில்லை." },
+      { ch: 4, q: "பெற்றோர்களான Dd x Dd களுக்கிடையே பிறக்கும் சந்ததிகளில், Rh காரணியைப் பற்றி பின்வருவனவற்றில் எது சரியானவை?", opts: ["அனைவரும் Rh+ வாக இருப்பார்கள்", "இரண்டில் ஒரு பங்கு Rh+ வாக இருப்பார்கள்", "நான்கில் மூன்று பங்கு Rh- வாக இருப்பார்கள்", "நான்கில் ஒரு பங்கு Rh- வாக இருப்பார்கள்"], ans: 3, exp: "Dd x Dd கலப்பில் DD, Dd, Dd (3/4 Rh+) மற்றும் dd (1/4 Rh-) எனப் பிறப்பர்." },
+      { ch: 4, q: "இரண்டு பெற்றோர்களின் இரத்தவகையும் AB யாக இருக்கும் பொழுது சந்ததிகளின் இரத்தவகை என்னவாக இருக்க முடியும்?", opts: ["AB மட்டும்", "A, B மற்றும் AB", "A, B, AB மற்றும் O", "A மற்றும் B மட்டும்"], ans: 1, exp: "I^A I^B x I^A I^B கலப்பில் A (I^A I^A), AB (I^A I^B), B (I^B I^B) ஆகிய வகைகள் மட்டுமே பிறக்கும்." },
+      { ch: 4, q: "குழந்தையின் இரத்தவகை O என்றால், A இரத்தவகை கொண்ட தந்தையும் மற்றும் B இரத்த வகை கொண்ட தாயும் எவ்வகையான மரபுவகையைக் கொண்டிருப்பார்?", opts: ["I^A I^A மற்றும் I^B I^O", "I^A I^O மற்றும் I^B I^O", "I^A I^O மற்றும் I^O I^O", "I^O I^O மற்றும் I^B I^O"], ans: 1, exp: "குழந்தைக்கு O (I^O I^O) வர இரு பெற்றோரிடமும் I^O அல்லீல் இருக்க வேண்டும்." },
+      { ch: 4, q: "XO வகை பால் நிர்ணயம் மற்றும் XY வகை பால் நிர்ணயம் எதற்கு உதாரணமாகக் கூறலாம்?", opts: ["வேறுபட்ட இனச்செல் ஆண்", "வேறுபட்ட இனச்செல் பெண்", "ஒத்த இனச்செல் ஆண்", "'ஆ' மற்றும் 'இ'"], ans: 0, exp: "XO மற்றும் XY முறைகளில் ஆண்கள் இருவேறு வகையான விந்து செல்களை உருவாக்குவதால் 'வேறுபட்ட இனச்செல் ஆண்' எனப்படும்." },
+      { ch: 4, q: "ஒரு விபத்தில் மிகப்பெரிய அளவில் இரத்த இழப்பு ஏற்பட்டு மற்றும் இரத்தவகையை ஆய்வு செய்ய நேரம் இல்லாதபோது எந்த இரத்தவகை பாதுகாப்பாக ஒரு நபருக்கு உடனடியாக ஏற்ற முடியும்?", opts: ["O மற்றும் Rh-", "O மற்றும் Rh+", "B மற்றும் Rh-", "AB மற்றும் Rh+"], ans: 0, exp: "O- (O மற்றும் Rh-) இரத்த வகையில் எதிர்ப்பொருள் தூண்டிகள் இல்லாததால் பாதுகாப்பாக உடனடியாக ஏற்றலாம்." },
+      { ch: 4, q: "ஒரு குழந்தையின் தந்தை நிறக்குருடாகவும் மற்றும் தாய் நிறக்குருடு கடத்தியாகவும் உள்ள பொழுது குழந்தையின் நிறக்குருடுக்கான வாய்ப்பு எவ்வளவு?", opts: ["25%", "50%", "100%", "75%"], ans: 1, exp: "X^c Y x X^+ X^c கலப்பில் 50% குழந்தைகளுக்கு நிறக்குருடு ஏற்பட வாய்ப்புள்ளது." },
+      { ch: 4, q: "ஒரு நிறக்குருடு ஆண் இயல்பான பெண்ணை திருமணம் செய்கின்ற போது பிறக்கும் குழந்தைகள் எவ்வாறு இருக்கும்?", opts: ["மகள்கள் அனைவரும் கடத்திகளாகவும் மற்றும் மகன்கள் இயல்பாகவும் இருப்பார்கள்", "50% மகள்கள் கடத்திகளாகவும் மற்றும் 50% இயல்பான பெண்களாக இருப்பார்கள்", "50% நிறக்குருடு ஆண்களாகவும் மற்றும் 50% இயல்பான ஆண்களாக இருப்பார்கள்", "அனைத்து சந்ததிகளும் கடத்திகளாக இருப்பார்கள்"], ans: 0, exp: "X^c Y x X^+ X^+ கலப்பில் மகள்கள் அனைவரும் (X^+ X^c) கடத்திகளாகவும், மகன்கள் அனைவரும் (X^+ Y) இயல்பாகவும் இருப்பர்." },
+      { ch: 4, q: "டவுன்சின்ட்ரோம் என்பது ஒரு மரபியல் குறைபாடு ஆகும். இது எந்த குரோமோசோமின் எண்ணிக்கை கூடுதல் காரணமாக ஏற்படுகிறது?", opts: ["20", "21", "4", "23"], ans: 1, exp: "21ஆவது குரோமோசோம் மூன்றாக இருப்பதால் (21-டிரைசோமி) டவுன்சின்ட்ரோம் ஏற்படுகிறது." },
+      { ch: 4, q: "கிளைன்ஃபெல்டர் சிண்ட்ரோம் குரோமோசோம் தொகுப்பு வரைபடம் எவ்வாறு வகைப்படுத்தப்பட்டுள்ளது?", opts: ["XYY", "XO", "XXX", "XXY"], ans: 3, exp: "கிளைன்ஃபெல்டர் சிண்ட்ரோம் 47, XXY என்ற குரோமோசோம் அமைப்பைக் கொண்டது." },
+      { ch: 4, q: "டர்னர் சிண்ட்ரோம் கொண்ட பெண்களிடம் காணப்படுவது:", opts: ["சிறிய கருப்பை", "வளர்ச்சியடையாத அண்டகங்கள்", "வளர்ச்சியடையாத மார்பகம்", "மேற்கண்ட அனைத்தும்"], ans: 3, exp: "45, XO அமைப்பு கொண்ட டர்னர் சிண்ட்ரோம் பெண்களிடம் இம்மூன்று பண்புகளும் காணப்படும்." },
+      { ch: 4, q: "பட்டாவ் சிண்ட்ரோம் எவ்வாறு அழைக்கப்படுகிறது?", opts: ["13 - டிரைசோமி", "18 - டிரைசோமி", "21 - டிரைசோமி", "மேற்கண்ட எதுவும் இல்லை"], ans: 0, exp: "13ஆவது குரோமோசோம் மூன்றாக இருப்பதால் ஏற்படும் குறைபாடு பட்டாவ் சிண்ட்ரோம் ஆகும்." },
+      { ch: 4, q: "பொதுக்கொடையாளர் மற்றும் பொதுப்பெறுநர் ஆகியோரின் இரத்தவகை முறையே ______ மற்றும் ______ ஆகும்.", opts: ["AB, O", "O, AB", "A, B", "B, A"], ans: 1, exp: "O இரத்தவகை பொதுக்கொடையாளராகவும், AB இரத்தவகை பொதுப்பெறுநராகவும் உள்ளது." },
+      { ch: 4, q: "ZW - ZZ வகை பால்நிர்ணயம் எதில் காணப்படுகிறது?", opts: ["மீன்கள்", "ஊர்வன", "பறவைகள்", "மேற்கண்ட அனைத்தும்"], ans: 3, exp: "மீன்கள், ஊர்வன மற்றும் பறவைகள் ஆகிய அனைத்திலும் ZW - ZZ வகை பால்நிர்ணயம் காணப்படுகிறது." },
+      { ch: 4, q: "இணை ஓங்குத்தன்மை இரத்தவகை எது?", opts: ["A", "AB", "B", "O"], ans: 1, exp: "AB இரத்த வகையில் I^A மற்றும் I^B ஆகிய இரண்டும் சமமாக வெளிப்படுவதால் இது இணை ஓங்குத்தன்மை ஆகும்." },
+      { ch: 4, q: "ZW - ZZ வகை பால்நிர்ணயத்தில் கீழ்க்கண்டவைகளில் தவறானது எது?", opts: ["பறவை மற்றும் சில ஊர்வனவற்றில் காணப்படுகிறது", "பெண்கள் ஒத்தயினச்செல்லை மற்றும் ஆண்கள் வேறுபட்ட இனச்செல்லையும் கொண்டுள்ளனர்", "ஆண்கள் ஒத்தயினச்செல்லை உற்பத்தி செய்கின்றனர்", "இவை ஜிப்சி அந்தி பூச்சியில் காணப்படுகின்றன"], ans: 1, exp: "ZW - ZZ முறையில் பெண்கள் வேறுபட்ட இனச்செல்லையும் (ZW), ஆண்கள் ஒத்த இனச்செல்லையும் (ZZ) உற்பத்தி செய்கின்றனர்." },
+
+      // Chapter 5: மூலக்கூறு மரபியல் (13)
+      { ch: 5, q: "ஹெர்ஷே மற்றும் சேஸ் ஆகியோர் பாக்டீரியோஃபேஜில் செய்த ஆய்வு எதனைக் காட்டுகிறது?", opts: ["புரதம் பாக்டீரிய செல்லுக்குள் நுழைகிறது", "டி.என்.ஏ. ஒரு மரபுப்பொருள்", "டி.என்.ஏவில் கதிரியக்கத் தன்மையுடைய கந்தகம் உள்ளது", "வைரஸ்கள் உருமாற்றம் அடையும்"], ans: 1, exp: "32P குறியிடப்பட்ட டி.என்.ஏ மட்டுமே பாக்டீரியாவிற்குள் சென்றதால் டி.என்.ஏ.வே மரபுப்பொருள் என நிரூபிக்கப்பட்டது." },
+      { ch: 5, q: "டி.என்.ஏ மற்றும் RNA வில் ஒற்றுமை காணப்படுவது:", opts: ["தையமின் என்ற நைட்ரஜன் காரத்தினைக் கொண்டிருத்தல்", "ஓரிழை உடைய சுருண்ட வடிவம்", "சர்க்கரை, நைட்ரஜன் காரங்கள் மற்றும் பாஸ்பேட் ஆகியவை உடைய நியூக்ளியோடைடுகள்", "பீனைல் அலனைன் எனும் அமினோ அமிலத்தில் உள்ள ஒத்தவரிசையில் அமைந்த நியூக்ளியோடைடுகள்"], ans: 2, exp: "இரண்டுமே சர்க்கரை, நைட்ரஜன் காரம் மற்றும் பாஸ்பேட் தொகுதிகளைக் கொண்ட நியூக்ளியோடைடுகளால் ஆனவை." },
+      { ch: 5, q: "தூது RNA (mRNA) மூலக்கூறு எம்முறையில் உருவாக்கப்படுகிறது?", opts: ["இரட்டிப்பாதல்", "படியெடுத்தல்", "நகலாக்கம்", "மொழிபெயர்த்தல்"], ans: 1, exp: "டி.என்.ஏ வார்ப்பிலிருந்து தூது RNA உருவாகும் செயல்முறை 'படியெடுத்தல்' (Transcription) ஆகும்." },
+      { ch: 5, q: "மனித மரபணுத் தொகுதியில் உள்ள மொத்த நைட்ரஜன் காரங்களின் எண்ணிக்கை சுமார்:", opts: ["3.5 மில்லியன்", "35000", "35 மில்லியன்", "3.1 பில்லியன்"], ans: 3, exp: "மனித மரபணுத் தொகுதியில் சுமார் 3.1 பில்லியன் (3 × 10^9) கார இணைகள் உள்ளன." },
+      { ch: 5, q: "15N ஊடகத்தில் வளர்க்கப்படும் எ.கோலை 14N ஊடகத்திற்கு மாற்றப்பட்டு இரண்டு தலைமுறைகள் பெருக்கமடைய அனுமதிக்கப்படுகிறது. இச்செல்களிலிருந்து பிரித்தெடுக்கப்படும் டி.என்.ஏ சீசியம் குளோரைடு அடர்வு வாட்டத்தில் நுண் மைய விலக்கு செய்யப்படுகிறது. இச்சோதனையில் டி.என்.ஏவின் எவ்வகை அடர்வுப் பரவலை நீ எதிர்பார்க்கலாம்?", opts: ["ஒரு உயர் மற்றும் ஒரு குறை அடர்வுக் கற்றை", "ஒரு நடுத்தர அடர்வுக் கற்றை", "ஒரு உயர் மற்றும் நடுத்தர அடர்வுக் கற்றை", "ஒரு குறை மற்றும் ஒரு நடுத்தர அடர்வுக் கற்றை"], ans: 3, exp: "இரண்டு தலைமுறைகளுக்குப் பிறகு 50% குறை அடர்வு (14N-14N) மற்றும் 50% நடுத்தர அடர்வு (15N-14N) கற்றைகள் கிடைக்கும்." },
+      { ch: 5, q: "தொடக்க மற்றும் பின்தங்கும் டி.என்.ஏ இழைகள் உருவாக்கத்தில் உள்ள வேறுபாடு என்ன?", opts: ["டி.என்.ஏ மூலக்கூறின் 5' முனையில் மட்டுமே இரட்டிப்படைதல் தோன்றும்", "டி.என்.ஏ லைகேஸ் நொதி 3' → 5' திசையிலேயே செயல்படும்", "டி.என்.ஏ பாலிமரேஸ் நொதி, வளர்ந்து வரும் இழையின் 3' முனைப் பகுதியில் மட்டுமே புதிய நியூக்ளியோடைடுகளை இணைக்கும்", "ஹெலிகேஸ் நொதிகள் மற்றும் ஒற்றை இழை இணைப்புப் புரதம் ஆகியவை 5' முனையிலேயே செயல்படும்"], ans: 2, exp: "டி.என்.ஏ பாலிமரேஸ் 5' → 3' திசையில் மட்டுமே புதிய நியூக்ளியோடைடுகளை இணைப்பதால் பின்தங்கும் இழை துண்டுகளாக உருவாகிறது." },
+      { ch: 5, q: "புரதச் சேர்க்கை நிகழ்ச்சி மைய செயல்திட்டத்தின் சரியான வரிசையைக் கண்டறிக:", opts: ["படியெடுத்தல், மொழிபெயர்த்தல், இரட்டிப்பாதல்", "படியெடுத்தல், இரட்டிப்பாதல், மொழிபெயர்த்தல்", "நகலாக்கம், மொழிபெயர்த்தல், படியெடுத்தல்", "இரட்டிப்பாதல், படியெடுத்தல், மொழிபெயர்த்தல்"], ans: 3, exp: "மையக் கருத்து (Central Dogma): டி.என்.ஏ இரட்டிப்பாதல் → படியெடுத்தல் (mRNA) → மொழிபெயர்த்தல் (புரதம்)." },
+      { ch: 5, q: "டி.என்.ஏ இரட்டிப்பாதல் குறித்த கீழ்க்கண்ட எந்தக் கருத்து தவறானது?", opts: ["ஹைட்ரஜன் பிணைப்பு உடைவதால் டி.என்.ஏ மூலக்கூறு பிரிவடைகிறது", "ஒவ்வொரு நைட்ரஜன் காரமும் அதே போல் உள்ள மற்றொரு காரத்துடன் இணைவதால் இரட்டிப்பாதல் நடைபெறுகிறது", "பாதி பழையன காத்தல் முறை இரட்டிப்பாதலால் புதிய டி.என்.ஏ இழையில் ஒரு பழைய இழை பாதுகாக்கப்படுகிறது", "நிரப்புக் கூறு கார இணைகள் ஹைட்ரஜன் பிணைப்பினால் இணைக்கப்பட்டுள்ளன"], ans: 1, exp: "ஒவ்வொரு காரமும் அதன் நிரப்புக் காரத்துடன் (A-T, G-C) இணைகிறதே தவிர அதே காரத்துடன் அல்ல." },
+      { ch: 5, q: "புரோகேரியோட்டுகளில் நடைபெறும் டி.என்.ஏ இரட்டிப்பாதல் குறித்த எந்த வாக்கியம் தவறானது?", opts: ["டி.என்.ஏ இரட்டிப்பாதல் ஒற்றை மூலத்திலிருந்து துவங்கும்", "டி.என்.ஏ இரட்டிப்பாதல் அதன் மூலத்திலிருந்து இரு திசைகளில் நிகழும்", "ஒரு நிமிடத்திற்கு 1 மில்லியன் கார இணைகள் என்ற வீதத்தில் இரட்டிப்பாதல் நிகழ்கிறது", "ஏராளமான பாக்டீரிய குரோமோசோம்களில், ஒவ்வொன்றிலும் இரட்டிப்பாதல் ஒரே சமயத்தில் நிகழ்கிறது"], ans: 3, exp: "புரோகேரியோட்டுகளில் பொதுவாக ஒரே ஒரு வட்ட குரோமோசோம் மட்டுமே உள்ளது." },
+      { ch: 5, q: "முதன்முதலில் பொருள் கண்டறியப்பட்ட 'கோடான்' ____ ஆகும். இது _____ அமினோ அமிலத்திற்கான குறியீடு ஆகும்.", opts: ["AAA, புரோலைன்", "GGG, அலனைன்", "UUU, ஃபினைல் அலனைன்", "TTT, அர்ஜினைன்"], ans: 2, exp: "நிரன்பெர்க் மற்றும் மத்தேயி ஆகியோர் UUU என்பது ஃபினைல் அலனைன் அமினோ அமிலத்திற்கான குறியீடு எனக் கண்டறிந்தனர்." },
+      { ch: 5, q: "மெசல்சன் மற்றும் ஸ்டால் சோதனை நிரூபிப்பது:", opts: ["கடத்துகை மாற்றம் (Transduction)", "தோற்றமாற்றம் (Transformation)", "டி.என்.ஏ ஒரு மரபுப்பொருள்", "பாதி பழையன காத்தல் முறை டி.என்.ஏ இரட்டிப்பாதல்"], ans: 3, exp: "15N மற்றும் 14N ஐசோடோப்புகளைக் கொண்டு பாதி பழையன காத்தல் முறை (Semi-conservative) இரட்டிப்பாதலை நிரூபித்தனர்." },
+      { ch: 5, q: "ஒரு ஒபரான் என்பது:", opts: ["மரபணு வெளிப்பாட்டைத் தடைசெய்யும் புரதம்", "மரபணு வெளிப்பாட்டைத் தூண்டும் புரதம்", "தொடர்புடைய செயல்களை உடைய அமைப்பு மரபணுக்களின் தொகுப்பு", "பிற மரபணுக்களின் வெளிப்பாட்டைத் தூண்டும் அல்லது தடைசெய்யும் மரபணு"], ans: 2, exp: "ஒரு ஒபரான் என்பது ஒருங்கிணைந்து செயல்படும் அமைப்பு மற்றும் கட்டுப்பாட்டு மரபணுக்களின் தொகுப்பாகும்." },
+      { ch: 5, q: "வளர்ப்பு ஊடகத்தில் லாக்டோஸ் இருப்பது எதைக் காட்டுகிறது?", opts: ["லாக் y, லாக் Z, லாக் a மரபணுக்கள் படியெடுத்தல் நடைபெறுதல்", "அடக்கி மரபணு, இயக்கி மரபணுவுடன் இணைய முடியாத நிலை", "அடக்கி மரபணு இயக்கி மரபணுவுடன் இணையும் நிலை", "'அ' மற்றும் 'ஆ' ஆகிய இரண்டும் சரி"], ans: 3, exp: "லாக்டோஸ் தூண்டியாகச் செயல்பட்டு அடக்கிப் புரதத்தைச் செயலிழக்கச் செய்வதால் Z, y, a மரபணுக்கள் படியெடுக்கப்படுகின்றன." },
+
+      // Chapter 6: பரிணாமம் (16)
+      { ch: 6, q: "பூமியில் முதல் உயிரினங்கள் தோன்றியது:", opts: ["காற்றில்", "நிலத்தில்", "நீரில்", "மலைப்பகுதியில்"], ans: 2, exp: "பூமியில் முதல் உயிரினங்கள் கடல் நீரிலேயே தோன்றின." },
+      { ch: 6, q: "'இயற்கைத் தேர்வு வழி சிற்றினத் தோற்றம்' என்ற நூலை வெளியிட்டவர்:", opts: ["சார்லஸ் டார்வின்", "லாமார்க்", "வீஸ்மான்", "ஹியூகோ டி விரிஸ்"], ans: 0, exp: "1859இல் சார்லஸ் டார்வின் இந்நூலை வெளியிட்டார்." },
+      { ch: 6, q: "கீழ்க்கண்டவற்றில் எது ஹியூகோ டி விரிஸின் பங்களிப்பு?", opts: ["திடீர் மாற்றத் தேர்வுக் கோட்பாடு", "இயற்கைத் தேர்வுக் கோட்பாடு", "முயன்று பெற்ற பண்பு மரபுப் பண்பாதல் கோட்பாடு", "வளர்கரு பிளாசக் கோட்பாடு"], ans: 0, exp: "ஹியூகோ டி விரிஸ் அந்திமந்தாரையில் ஆய்வு செய்து திடீர் மாற்றக் கோட்பாட்டை வெளியிட்டார்." },
+      { ch: 6, q: "பறவைகள் மற்றும் வண்ணத்துப் பூச்சிகளின் இறக்கைகள் கீழ்க்கண்ட எதற்கு எடுத்துக்காட்டுகளாகும்?", opts: ["பரவல் முறை தகவமைப்பு", "குவி பரிணாமம்", "விரி பரிணாமம்", "மாறுபாடுகள்"], ans: 1, exp: "அமைப்பில் வேறுபட்டு ஒரே செயலைச் செய்யும் செயலொத்த உறுப்புகள் குவி பரிணாமத்திற்கு எடுத்துக்காட்டாகும்." },
+      { ch: 6, q: "'தொழிற்சாலை மெலானினாக்கம்' என்ற நிகழ்வு கீழ்க்கண்ட எதனை விளக்குகிறது?", opts: ["இயற்கைத் தேர்வு", "தூண்டப்பட்ட திடீர் மாற்றம்", "இனப்பெருக்கத் தனிமைப்படுத்தல்", "புவியியல் தனிமைப்படுத்துதல்"], ans: 0, exp: "பிஸ்டன் பெட்டுலேரியா அந்திப்பூச்சிகளில் ஏற்பட்ட தொழிற்சாலை மெலானினாக்கம் இயற்கைத் தேர்வுக்குச் சிறந்த எடுத்துக்காட்டாகும்." },
+      { ch: 6, q: "டார்வினின் குருவிகள் கீழ்க்கண்ட எதற்கு எடுத்துக்காட்டுகள் ஆகும்?", opts: ["இணைப்பு உயிரிகள்", "பருவ கால வலசை போதல்", "தகவமைப்பு பரவல்", "ஒட்டுண்ணி வாழ்க்கை முறை"], ans: 2, exp: "காலபாகஸ் தீவுகளின் டார்வின் குருவிகள் தகவமைப்புப் பரவலுக்கு (Adaptive radiation) எடுத்துக்காட்டாகும்." },
+      { ch: 6, q: "வளர்கரு பிளாசக் (Germplasm) கோட்பாட்டைக் கூறியவர் யார்?", opts: ["டார்வின்", "ஆகஸ்ட் வீஸ்மேன்", "லாமார்க்", "ஆல்ஃப்ரட் வாலாஸ்"], ans: 1, exp: "ஆகஸ்ட் வீஸ்மேன் வளர்கரு பிளாசக் கோட்பாட்டை முன்வைத்தார்." },
+      { ch: 6, q: "புதைவடிவங்களின் வயதைத் தீர்மானிக்க உதவுவது:", opts: ["மின்னணு நுண்ணோக்கி", "புதைபடிவங்களின் எடை", "கார்பன் முறை வயது கண்டறிதல்", "படிவங்களின் எலும்புகளை ஆராய்தல்"], ans: 2, exp: "கதிரியக்க கார்பன் (C-14) முறை புதைபடிவங்களின் வயதைக் கண்டறிய உதவுகிறது." },
+      { ch: 6, q: "புதைவடிவங்கள் பொதுவாக எங்கே காணப்படுகிறது?", opts: ["வெப்பப் பாறைகள்", "உருமாறும் பாறைகள்", "எரிமலைப் பாறைகள்", "படிவுப் பாறைகள்"], ans: 3, exp: "புதைவடிவங்கள் அடுக்கடுக்காகப் படியும் படிவுப் பாறைகளில் காணப்படுகின்றன." },
+      { ch: 6, q: "ஒரு உயிரினத்தின் பரிணாம வரலாறு எவ்வாறு அழைக்கப்படும்?", opts: ["மூதாதைத் தன்மை", "ஆன்ட்டோஜெனி", "பைலோஜெனி (இன வரலாறு)", "தொல்லுயிரியல்"], ans: 2, exp: "ஒரு உயிரினத்தின் பரிணாம வரலாறு 'பைலோஜெனி' (Phylogeny) எனப்படும்." },
+      { ch: 6, q: "ஊர்வன இனத்தின் பொற்காலம்:", opts: ["மீசோசோயிக் பெருங்காலம்", "சீனோசோயிக் பெருங்காலம்", "பேலியோசோயிக் பெருங்காலம்", "புரோட்டிரோசோயிக் பெருங்காலம்"], ans: 0, exp: "டைனோசர்கள் போன்ற ஊர்வன ஆட்சி செய்த மீசோசோயிக் பெருங்காலம் ஊர்வனவற்றின் பொற்காலம் எனப்படுகிறது." },
+      { ch: 6, q: "எந்தக் காலம் 'மீன்களின் காலம்' என அழைக்கப்படுகிறது?", opts: ["பெர்மியன்", "டிரையாசிக்", "டிவோனியன்", "ஆர்டோவிசியன்"], ans: 2, exp: "டிவோனியன் காலத்தில் மீன்கள் பெருமளவில் தோன்றி வளர்ந்ததால் அது 'மீன்களின் காலம்' எனப்படுகிறது." },
+      { ch: 6, q: "நவீன மனித இனம் எந்த காலத்தைச் சேர்ந்தது?", opts: ["குவார்டெர்னரி", "கிரட்டேஷியஸ்", "சைலுரியன்", "கேம்பிரியன்"], ans: 0, exp: "நவீன மனித இனம் (ஹோமோ சேப்பியன்ஸ்) குவார்டெர்னரி காலத்தைச் சேர்ந்தது." },
+      { ch: 6, q: "நியாண்டர்தால் மனிதனின் மூளை அளவு:", opts: ["650-800 க.செ.மீ", "1200 க.செ.மீ", "900 க.செ.மீ", "1400 க.செ.மீ"], ans: 3, exp: "நியாண்டர்தால் மனிதனின் மூளை அளவு சுமார் 1400 க.செ.மீ ஆகும்." },
+      { ch: 6, q: "டார்வினின் கூற்றுப்படி, கரிம பரிணாமத்திற்கான காரணம்:", opts: ["சிற்றினங்களுக்கு இடையே உள்ள போராட்டம்", "ஒரே சிற்றினத்திற்குள் போராட்டம்", "நெருங்கிய தொடர்புடைய சிற்றினங்களுக்குள் போட்டி", "இடையூறு செய்யும் சிற்றினம் காரணமாக உணவு உண்ணும் திறன் குறைதல்"], ans: 2, exp: "டார்வினின் கூற்றுப்படி நெருங்கிய தொடர்புடைய சிற்றினங்களுக்கு இடையேயான போட்டியே கரிமப் பரிணாமத்திற்குக் காரணமாகும்." },
+      { ch: 6, q: "ஒரு இனக்கூட்டம் ஹார்டி வீன்பெர்க் சமநிலையில் எப்போது இருக்காது?", opts: ["உயிரினங்கள் தேர்வு செய்து கலவியில் ஈடுபடும்போது", "திடீர் மாற்றம் இல்லாத நிலையில்", "வலசை போதல் இல்லாத நிலையில்", "இனக்கூட்டத்தின் அளவு பெரிதாக இருந்தால்"], ans: 0, exp: "உயிரினங்கள் சீரற்ற கலவிக்குப் பதிலாகத் தேர்வு செய்து கலவியில் ஈடுபட்டால் ஹார்டி-வீன்பெர்க் சமநிலை மாறும்." },
+
+      // Chapter 7: மனித நலன் மற்றும் நோய்கள் (8)
+      { ch: 7, q: "30 வயதுடைய பெண்ணிற்கு 14 மணி நேரமாக இரத்தம் கலந்த வயிற்றுப்போக்கு தொடர்ந்து வெளியேறுகிறது. கீழ்க்கண்ட எந்த உயிரி இந்த கேட்டினை ஏற்படுத்தும்?", opts: ["ஸ்ட்ரெப்டோகாக்கஸ் பயோஜென்ஸ்", "கிளாஸ்டிரிடியம் டிஃபிசைல்", "ஷிஜெல்லா டிஸ்சென்ட்ரியே", "சால்மோனெல்லா என்ட்ரைடிடிஸ்"], ans: 2, exp: "ஷிஜெல்லா டிஸ்சென்ட்ரியே பாக்டீரியா சீதபேதியை (Bacillary dysentery) ஏற்படுத்துகிறது." },
+      { ch: 7, q: "பிளாஸ்மோடியத்தின் புறச்சிவப்பணு சைஷோகோனி நடைபெறும் இடம்:", opts: ["இரத்த சிவப்பணு", "லியூக்கோசைட்டுகள்", "இரைப்பை", "கல்லீரல்"], ans: 3, exp: "மலேரியா ஒட்டுண்ணியின் புறச்சிவப்பணு சைஷோகோனி மனிதனின் கல்லீரல் செல்களில் நடைபெறுகிறது." },
+      { ch: 7, q: "பி.வைவாக்ஸின் ஸ்போரோசோயிட்டுகள் ______-ல் உருவாக்கப்பட்டது.", opts: ["கேமிட்டோசைட்டுகள் (இனச்செல்கள்)", "ஸ்போரோபிளாஸ்டுகள்", "ஊசிஸ்டுகள்", "ஸ்போர்கள்"], ans: 2, exp: "பெண் அனாபிலஸ் கொசுவின் குடலில் உள்ள ஊசிஸ்டுகளில் ஸ்போரோசோயிட்டுகள் உருவாகின்றன." },
+      { ch: 7, q: "ஆம்ஃபிடமைன்கள் மத்திய நரம்பு மண்டலத்தை (CNS) கிளர்வூட்டுபவையாகும். அதே போல் பார்பிடுரேட்டுகள் ______ ஆகும்.", opts: ["மைய நரம்பு மண்டல கிளர்வூட்டி", "மன மருட்சி ஏற்படுத்துபவை", "'அ' மற்றும் 'ஆ' இரண்டும்", "மைய நரம்பு மண்டல சோர்வூட்டி"], ans: 3, exp: "பார்பிடுரேட்டுகள் மைய நரம்பு மண்டலத்தின் செயல்பாட்டைக் குறைக்கும் சோர்வூட்டிகள் (Depressants) ஆகும்." },
+      { ch: 7, q: "சரியாக பொருந்திய இணையைத் தேர்ந்தெடு:", opts: ["ஆம்ஃபிடமைன்கள் - கிளர்வூட்டி", "லைசர்ஜிக் அமிலம் டைஎத்திலமைடு - போதை மருந்து", "ஹெராயின் - உளவியல் மருந்து", "பென்சோடைஅசபைன் - வலி நீக்கி"], ans: 0, exp: "ஆம்ஃபிடமைன்கள் மைய நரம்பு மண்டலக் கிளர்வூட்டியாகச் செயல்படுகின்றன." },
+      { ch: 7, q: "மனிதனில் சேற்றுப்புண்ணை ஏற்படுத்துவது:", opts: ["பாக்டீரியா", "பூஞ்சை", "வைரஸ்", "புரோட்டோசோவா"], ans: 1, exp: "சேற்றுப்புண் (Athlete's foot) டீனியா பெடிஸ் போன்ற பூஞ்சைகளால் ஏற்படுகிறது." },
+      { ch: 7, q: "______ அதிகமாக எடுத்துக்கொள்வது கல்லீரல் அழற்சி நோயை ஏற்படுத்துகிறது.", opts: ["அபின்", "மது", "புகையிலை", "கோகெய்ன்"], ans: 1, exp: "அதிகப்படியான மது அருந்துதல் கல்லீரல் அழற்சி மற்றும் கல்லீரல் சிதைவை (Cirrhosis) ஏற்படுத்துகிறது." },
+      { ch: 7, q: "மலேரியா ஒட்டுண்ணியின் ஸ்போரோசோயிட் ______-ல் காணப்படுகிறது.", opts: ["நோய்த்தொற்றிய பெண் அனாபிலஸ் கொசுவின் உமிழ்நீர்", "மலேரியாவால் பாதிக்கப்பட்ட மனித இரத்த சிவப்பணுக்கள்", "நோய்த்தொற்றிய மனிதர்களின் மண்ணீரல்", "பெண் அனாபிலஸ் கொசுவின் குடல்"], ans: 0, exp: "தொற்றுடைய பெண் அனாபிலஸ் கொசுவின் உமிழ்நீரில் ஸ்போரோசோயிட்டுகள் காணப்படுகின்றன." },
+
+      // Chapter 8: நோய்த்தடைக்காப்பியல் (5)
+      { ch: 8, q: "பாரடோப் என்பது:", opts: ["மாறுபடும் பகுதிகளில் உள்ள எதிர்ப்பொருள் இணையும் பகுதி", "கனமான பகுதிகளில் உள்ள எதிர்ப்பொருள் இணையும் பகுதி", "மாறுபடும் பகுதிகளில் உள்ள எதிர்ப்பொருள் தூண்டிகள் இணையும் பகுதி", "கனமான பகுதிகளில் உள்ள எதிர்ப்பொருள் தூண்டிகள் இணையும் பகுதி"], ans: 2, exp: "எதிர்ப்பொருளின் மாறுபடும் பகுதியில் எதிர்ப்பொருள் தூண்டி (Antigen) இணையும் பகுதி பாரடோப் எனப்படும்." },
+      { ch: 8, q: "ஒவ்வாமையில் தொடர்புடையது:", opts: ["IgE", "IgG", "IgA", "IgM"], ans: 0, exp: "ஒவ்வாமை (Allergy) வினைகளில் IgE எதிர்ப்பொருள் முக்கியப் பங்கு வகிக்கிறது." },
+      { ch: 8, q: "வெவ்வேறு பகுதிகளுக்குப் புற்றுநோய் செல்கள் பரவுதல் ______ என அழைக்கப்படுகிறது.", opts: ["வேற்றிடப் பரவல்", "ஆன்கோஜீன்கள்", "புரோட்டோ - ஆன்கோஜீன்கள்", "மாலிக்னன்ட் நியோப்ளாசம்"], ans: 0, exp: "புற்றுநோய் செல்கள் உடலின் பிற பகுதிகளுக்குப் பரவுதல் 'வேற்றிடப் பரவல்' (Metastasis) எனப்படும்." },
+      { ch: 8, q: "எய்ட்ஸ் வைரஸில் காணப்படுவது:", opts: ["ஒற்றை இழை ஆர்.என்.ஏ", "இரட்டை இழை ஆர்.என்.ஏ", "ஒற்றை இழை டி.என்.ஏ", "இரட்டை இழை டி.என்.ஏ"], ans: 0, exp: "HIV ஒரு ரெட்ரோ வைரஸ்; இதில் இரு ஒத்த ஒற்றை இழை ஆர்.என்.ஏ (ssRNA) மூலக்கூறுகள் உள்ளன." },
+      { ch: 8, q: "எதிர்ப்பொருள்களை அதிக அளவு உற்பத்தி செய்து வெளியிடும் B செல் வகை யாது?", opts: ["நினைவாற்றல் செல்கள்", "பேசோபில்கள்", "பிளாஸ்மா செல்கள்", "கொல்லி செல்கள்"], ans: 2, exp: "தூண்டப்பட்ட B செல்கள் பிளாஸ்மா செல்களாக மாறி அதிக அளவு எதிர்ப்பொருட்களைச் சுரக்கின்றன." },
+
+      // Chapter 9: மனித நலனில் நுண்ணுயிரிகள் (10)
+      { ch: 9, q: "கீழ்க்கண்டவற்றுள் எந்த நுண்ணுயிரி, தொழிற்சாலைகளில் சிட்ரிக் அமில உற்பத்திக்குப் பயன்படுகின்றது?", opts: ["லாக்டோபேசில்லஸ் பல்காரிகஸ்", "பெனிசிலியம் சிற்றினம்", "அஸ்பர்ஜில்லஸ் நைஜர்", "ரைசோபஸ் நைக்ரிகன்ஸ்"], ans: 2, exp: "அஸ்பர்ஜில்லஸ் நைஜர் என்ற பூஞ்சை தொழிற்சாலைகளில் சிட்ரிக் அமில உற்பத்திக்குப் பயன்படுகிறது." },
+      { ch: 9, q: "கீழ்க்கண்டவற்றுள் எந்த இணை அவற்றால் உருவாக்கப்படும் பொருட்களுடன் சரியாகப் பொருந்தியுள்ளது?", opts: ["அசட்டோபாக்டர் அசெட்டி - உயிர் எதிர்ப்பொருள்", "மெத்தனோபாக்டீரியம் - லாக்டிக் அமிலம்", "பெனிசிலியம் நொடேட்டம் - அசிட்டிக் அமிலம்", "சக்காரோமைசெஸ் செரிவிசியே - எத்தனால்"], ans: 3, exp: "சக்காரோமைசெஸ் செரிவிசியே (புரூயரின் ஈஸ்ட்) நொதித்தல் மூலம் எத்தனால் உற்பத்தி செய்கிறது." },
+      { ch: 9, q: "வடிசாலைகளில் எத்தனால் உற்பத்திக்குப் பயன்படும் பொதுவான தளப்பொருள்:", opts: ["சோயா மாவு", "நிலக்கடலை", "கரும்பாலைக் கழிவுகள்", "சோள உணவு"], ans: 2, exp: "சர்க்கரை ஆலைகளிலிருந்து கிடைக்கும் கரும்பாலைக் கழிவுகள் (Molasses) எத்தனால் உற்பத்திக்குப் பயன்படுகின்றன." },
+      { ch: 9, q: "பேசில்லஸ் துரிஞ்சியன்சிஸ் பாக்டீரியாவிலிருந்து பெறப்படும் கிரைடாக்சின் என்ற நச்சு எதற்கு எதிராகச் செயல்படுகிறது?", opts: ["கொசுக்கள்", "ஈக்கள்", "நெமட்டோடுகள் (நாற்புழுக்கள்)", "காய்ப் புழுக்கள்"], ans: 3, exp: "கிரைடாக்சின் பருத்தி போன்ற பயிர்களைத் தாக்கும் காய்ப்புழுக்களுக்கு எதிராகச் செயல்படுகிறது." },
+      { ch: 9, q: "சைக்ளோஸ்போரின் - A என்ற நோய்த்தடுப்பாற்றல் ஒடுக்கு மருந்து எதிலிருந்து உற்பத்தி செய்யப்படுகின்றது?", opts: ["அஸ்பர்ஜில்லஸ் நைஜர்", "மனாஸ்கஸ் பர்பூரியஸ்", "பெனிசிலியம் நொடேட்டம்", "டிரைகோடெர்மா பாலிஸ்போரம்"], ans: 3, exp: "டிரைகோடெர்மா பாலிஸ்போரம் எனும் பூஞ்சையிலிருந்து சைக்ளோஸ்போரின்-A பெறப்படுகிறது." },
+      { ch: 9, q: "கீழ்க்கண்டவற்றுள் எந்த பாக்டீரியா பெருமளவில் உயிரிய-தீங்குயிர் கொல்லியாகப் பயன்படுகின்றது?", opts: ["பேசில்லஸ் துரிஞ்சியன்சிஸ்", "பேசில்லஸ் சப்டிலிஸ்", "லாக்டோபேசில்லஸ் அசிடோபிலஸ்", "ஸ்ட்ரெப்டோகாக்கஸ் லாக்டிஸ்"], ans: 0, exp: "பேசில்லஸ் துரிஞ்சியன்சிஸ் (Bt) பூச்சிகளைக் கட்டுப்படுத்தும் உயிரிய-தீங்குயிர் கொல்லியாகப் பயன்படுகிறது." },
+      { ch: 9, q: "கீழ்க்கண்டவற்றுள் எது நைட்ரஜன் நிலைப்படுத்துதலில் பங்கேற்பதில்லை?", opts: ["சூடோமோனாஸ்", "அசோட்டோபாக்டர்", "அனபீனா", "நாஸ்டாக்"], ans: 0, exp: "சூடோமோனாஸ் நைட்ரஜன் நீக்கம் (Denitrification) செய்கிறது; நிலைப்படுத்துவதில்லை." },
+      { ch: 9, q: "கார்பன் டை ஆக்ஸைடை வெளியிடாத நிகழ்வினைத் தேர்ந்தெடு:", opts: ["ஆல்கஹாலிக் நொதித்தல்", "லாக்டேட் நொதித்தல்", "விலங்குகளில் நடைபெறும் காற்றுச் சுவாசம்", "தாவரங்களில் நடைபெறும் காற்றுச் சுவாசம்"], ans: 1, exp: "லாக்டிக் அமில நொதித்தலில் பைருவேட் நேரடியாக லாக்டேட்டாக மாறுவதால் CO2 வெளியிடப்படுவதில்லை." },
+      { ch: 9, q: "கழிவு நீரை உயிரிய சுத்திகரிப்பு செய்வதன் நோக்கம்:", opts: ["உயிரிய ஆக்சிஜன் தேவையைக் குறைத்தல்", "உயிரிய ஆக்சிஜன் தேவையை அதிகரித்தல்", "படிவாதலைக் குறைத்தல்", "படிவாதலை அதிகரித்தல்"], ans: 0, exp: "உயிரிய சுத்திகரிப்பு கரிமப் பொருட்களைச் சிதைத்து நீரின் உயிரிய ஆக்சிஜன் தேவையை (BOD) குறைக்கிறது." },
+      { ch: 9, q: "காற்றற்ற கசடு செரிப்பானில் உற்பத்தி செய்யப்படும் வாயுக்கள்:", opts: ["மீத்தேன், ஆக்சிஜன் மற்றும் ஹைட்ரஜன் சல்பைடு", "ஹைட்ரஜன் சல்பைடு, மீத்தேன் மற்றும் சல்பர் டை ஆக்சைடு", "ஹைட்ரஜன் சல்பைடு, நைட்ரஜன் மற்றும் மீத்தேன்", "மீத்தேன், ஹைட்ரஜன் சல்பைடு மற்றும் கார்பன் டை ஆக்சைடு"], ans: 3, exp: "காற்றற்ற கசடு செரிப்பானில் மீத்தேன், ஹைட்ரஜன் சல்பைடு மற்றும் கார்பன் டை ஆக்சைடு கொண்ட உயிரி வாயு உருவாகிறது." },
+
+      // Chapter 10: உயிரி தொழில்நுட்பவியலின் பயன்பாடுகள் (10)
+      { ch: 10, q: "முதன் முதலில் மருத்துவ மரபணு சிகிச்சை மூலம் நிவர்த்தி செய்யப்பட்ட நோய்:", opts: ["AIDS", "புற்றுநோய்", "நீர்மத் திசு அழற்சி", "SCID"], ans: 3, exp: "1990இல் ADA குறைபாட்டால் ஏற்பட்ட SCID நோய்க்கு முதன்முதலில் மரபணு சிகிச்சை அளிக்கப்பட்டது." },
+      { ch: 10, q: "டாலி எனும் செம்மறி ஆடு உருவாக்கப்பட்ட தொழில்நுட்பம்:", opts: ["ஜீன் மாற்றியமைப்பு நகலாக்கம்", "இனச்செல்கள் உதவியின்றி நகலாக்கம்", "உடல் செல்கள் திசு வளர்ப்பு நகலாக்கம்", "உட்கரு மாற்றியமைப்பு நகலாக்கம்"], ans: 3, exp: "உடற்செல்லின் உட்கருவைக் கருநீக்கப்பட்ட அண்டத்திற்குள் செலுத்தும் உட்கரு மாற்று நகலாக்கம் மூலம் டாலி உருவாக்கப்பட்டது." },
+      { ch: 10, q: "அடினோசின் டிஅமினேஸ் குறைபாடு எனும் மரபியல் கோளாறுக்கான நிரந்தரத் தீர்வு:", opts: ["நொதி இடமாற்ற சிகிச்சை", "ADA cDNA கொண்ட மரபுப் பொறியியல் மாற்றிய லிம்போசைட்களை கால இடைவெளியில் உட்செலுத்துதல்", "அடினோசின் டி அமினேஸ் தூண்டிகளை அளித்தல்", "ஆரம்ப கால கரு வளர்ச்சியின் போதே ADA உற்பத்தி செய்யும் எலும்பு மஜ்ஜை செல்களை கருவினுள் நுழைத்தல்"], ans: 3, exp: "ஆரம்ப கால கரு வளர்ச்சியின் போதே ADA மரபணு கொண்ட எலும்பு மஜ்ஜை செல்களைச் செலுத்துவது நிரந்தரத் தீர்வாகும்." },
+      { ch: 10, q: "இன்சுலின் இரு சங்கிலிகளிலும் எத்தனை அமினோ அமிலங்கள் அமைந்துள்ளன?", opts: ["A சங்கிலியில் 12 மற்றும் B சங்கிலியில் 13 அமினோ அமிலங்கள்", "A சங்கிலியில் 21 மற்றும் B சங்கிலியில் 30 அமினோ அமிலங்கள்", "A சங்கிலியில் 20 மற்றும் B சங்கிலியில் 30 அமினோ அமிலங்கள்", "A சங்கிலியில் 12 மற்றும் B சங்கிலியில் 20 அமினோ அமிலங்கள்"], ans: 1, exp: "மனித இன்சுலினில் A சங்கிலியில் 21 மற்றும் B சங்கிலியில் 30 அமினோ அமிலங்கள் (மொத்தம் 51) உள்ளன." },
+      { ch: 10, q: "பாலிமரேஸ் சங்கிலி வினை (PCR) வெப்பநிலை மாறுபாட்டால் 3 தனித்தனி நிலைகளில் தொடர்கின்றது. அதன் வரிசை:", opts: ["இயல்பு திரிபு, இணைப்பு இழைபதப்படுத்துதல், உற்பத்தி", "உற்பத்தி, இணைப்பு, இயல்புதிரிபு", "இணைப்பு, உற்பத்தி, இயல்புதிரிபு", "செயலிழப்பு, இயல்புதிரிபு, இணைப்பு"], ans: 0, exp: "PCR-இன் மூன்று படிநிலைகள்: 1. இயல்பு திரிபு (Denaturation), 2. இணைப்பு/பதப்படுத்துதல் (Annealing), 3. உற்பத்தி/நீட்சி (Extension)." },
+      { ch: 10, q: "கீழ்வருவனவற்றுள் எது PCR-ல் பயன்படும் டி.என்.ஏ. பாலிமரேஸ் பயன்பாடு பற்றிய உண்மையான கூற்றாகும்?", opts: ["உள்நுழைத்த டி.என்.ஏ வை பெற்றுக் கொள்ளும் செல்லில் ஒட்டுவதற்கு உதவுகின்றது", "இது தேர்வு செய்யும் குறியாளராகச் செயல்படுகின்றது", "இது வைரஸில் இருந்து பிரிக்கப்படுகின்றது", "உயர் வெப்பநிலையிலும் செயல்படுகின்றது"], ans: 3, exp: "Taq டி.என்.ஏ பாலிமரேஸ் தெர்மஸ் அக்குவாட்டிக்கஸ் பாக்டீரியாவிலிருந்து பெறப்படுவதால் உயர் வெப்பநிலையிலும் (75°C–95°C) செயலாற்றுகிறது." },
+      { ch: 10, q: "ELISA முதன்மையாக இதற்குப் பயன்படுகின்றது:", opts: ["திடீர் மாற்றங்களைக் கண்டறிய", "நோய்க்கிருமிகளைக் கண்டறிய", "விரும்பத்தக்க பண்புகளையுடைய விலங்குகளைத் தேர்வு செய்ய", "விரும்பத்தக்க பண்புகளையுடைய தாவரங்களைத் தேர்வு செய்ய"], ans: 1, exp: "ELISA எதிர்ப்பொருள் தூண்டி – எதிர்ப்பொருள் வினையின் அடிப்படையில் நோய்க்கிருமிகளைக் கண்டறியப் பயன்படுகிறது." },
+      { ch: 10, q: "மரபணு மாற்றப்பட்ட விலங்குகள் இதனைக் கொண்டுள்ளது:", opts: ["சில செல்களில் அயல் டி.என்.ஏ", "அனைத்து செல்களிலும் அயல் டி.என்.ஏ", "சில செல்களில் அயல் ஆர்.என்.ஏ", "அனைத்து செல்களிலும் அயல் ஆர்.என்.ஏ"], ans: 1, exp: "மரபணு மாற்றப்பட்ட விலங்குகளின் அனைத்து உடல் மற்றும் இனச்செல்களிலும் அயல் டி.என்.ஏ காணப்படும்." },
+      { ch: 10, q: "மறுசேர்க்கை காரணி VIII சீனா ஆம்ஸ்டரின் ______ செல்களில் இருந்து உருவாக்கப்பட்டன.", opts: ["கல்லீரல் செல்கள்", "அண்டக செல்கள்", "இரத்த செல்கள்", "மூளை செல்கள்"], ans: 1, exp: "சீன ஹாம்ஸ்டரின் அண்டகச் செல்களிலிருந்து (CHO cells) மறுசேர்க்கை காரணி VIII உற்பத்தி செய்யப்படுகிறது." },
+      { ch: 10, q: "தடுப்பூசியில் முழுநோயூக்கி உயிரிக்கு மாற்றாக நோயூக்கி உயிரியின் பகுதிகள் பயன்படுத்தப்படுவது இவ்வாறு அழைக்கப்படும்:", opts: ["துணையலகு மறுசேர்க்கை தடுப்பூசிகள்", "வலுகுறைக்கப்பட்ட மறுசேர்க்கை தடுப்பூசிகள்", "டி.என்.ஏ தடுப்பூசிகள்", "வழக்கமான தடுப்பூசிகள்"], ans: 0, exp: "நோயூக்கியின் குறிப்பிட்ட புரதம் அல்லது பெப்டைடு பகுதியை மட்டும் கொண்டு தயாரிக்கப்படும் தடுப்பூசி 'துணையலகு மறுசேர்க்கை தடுப்பூசி' ஆகும்." },
+
+      // Chapter 11: உயிரினங்கள் மற்றும் இனக்கூட்டம் (11)
+      { ch: 11, q: "ஒரு குறிப்பிட்ட இடத்தில் வாழும் அனைத்து இனக்கூட்டமும் இவ்வாறு வரையறுக்கப்படுகிறது:", opts: ["உயிர்த் தொகை", "சூழல் மண்டலம்", "எல்லை", "உயிர் காரணிகள்"], ans: 0, exp: "ஒரு குறிப்பிட்ட புவியியல் பகுதியில் வாழும் தாவர மற்றும் விலங்கு இனக்கூட்டங்களின் தொகுப்பு உயிர்த்தொகை (Biome) எனப்படும்." },
+      { ch: 11, q: "வெப்பநிலையில் ஏற்படும் மாறுபாடுகளைத் தாங்கி வாழும் விலங்குகள் ______ என அழைக்கப்படும்.", opts: ["எக்டோதெர்ம்கள்", "மிகைவெப்ப வேறுபாட்டு உயிரிகள்", "எண்டோதெர்ம்கள்", "ஸ்டீனோதெர்ம்கள்"], ans: 1, exp: "அதிக வெப்பநிலை மாறுபாடுகளைத் தாங்கி வாழும் உயிரிகள் மிகைவெப்ப வேறுபாட்டு உயிரிகள் (Eurytherms) எனப்படும்." },
+      { ch: 11, q: "இயற்கையில் ஒரு உயிரினம் மற்றொரு உயிரினத்திலிருந்து நன்மை பெறும் உயிரினச் சார்பு:", opts: ["வேட்டையாடும் வாழ்க்கை", "ஒன்றுக்கொன்று உதவும் வாழ்க்கை", "கேடு செய்யும் வாழ்க்கை", "உதவி பெறும் வாழ்க்கை"], ans: 3, exp: "ஒரு உயிரினம் நன்மை பெறவும் மற்றொன்று நன்மையோ தீமையோ அடையாமலும் இருப்பது உதவி பெறும் வாழ்க்கை (Commensalism) ஆகும்." },
+      { ch: 11, q: "வேட்டையாடுதல் மற்றும் ஒட்டுண்ணி வாழ்க்கை முறை எந்த வகை உயிரினச் சார்பு?", opts: ["(+, +)", "(+, 0)", "(-, -)", "(+, -)"], ans: 3, exp: "வேட்டையாடுதல் மற்றும் ஒட்டுண்ணி வாழ்க்கையில் ஒரு உயிரி நன்மையும் (+), மற்றொரு உயிரி தீமையும் (-) அடைகிறது." },
+      { ch: 11, q: "சிற்றினங்களுக்கிடையே போட்டி காரணமாக ஏற்படுவது:", opts: ["உயிரின மறைவு", "திடீர்மாற்றம்", "தொந்தரவு வாழ்க்கை", "கூட்டுயிரி வாழ்க்கை"], ans: 0, exp: "வளங்களுக்கான போட்டி அதிகரிக்கும்போது வலுவற்ற சிற்றினம் அழியும் (உயிரின மறைவு)." },
+      { ch: 11, q: "கீழ்க்கண்டவற்றுள் r - சிற்றினத்துக்கு உதாரணம்:", opts: ["மனிதன்", "பூச்சிகள்", "காண்டாமிருகம்", "திமிங்கலம்"], ans: 1, exp: "பூச்சிகள் சிறிய உருவமும் அதிக எண்ணிக்கையிலான சந்ததிகளையும் உருவாக்கும் r-தேர்வு செய்யப்பட்ட சிற்றினமாகும்." },
+      { ch: 11, q: "பொருத்துக:\nஅ. பகிர்ந்து வாழும் வாழ்க்கை — 1. சிங்கம் மற்றும் மான்\nஆ. உதவி பெறும் வாழ்க்கை — 2. உருளைப் புழு மற்றும் மனிதன்\nஇ. ஒட்டுண்ணி வாழ்க்கை — 3. பறவைகளும் அணில்களும் உணவிற்குப் போட்டியிடுதல்\nஈ. போட்டி வாழ்க்கை — 4. கடல் அனிமோன் மற்றும் துறவி நண்டு\nஉ. கொன்றுண்ணி வாழ்க்கை — 5. பறவைகளும் பாலூட்டிகளும் விதை பரவுதலுக்கு உதவுதல்", opts: ["அ-4, ஆ-5, இ-2, ஈ-3, உ-1", "அ-3, ஆ-1, இ-4, ஈ-2, உ-5", "அ-2, ஆ-3, இ-1, ஈ-5, உ-4", "அ-5, ஆ-4, இ-2, ஈ-3, உ-1"], ans: 0, exp: "கடல் அனிமோன்-துறவி நண்டு (பகிர்ந்து வாழ்தல்), விதை பரவுதல் (உதவி பெறுதல்), உருளைப்புழு (ஒட்டுண்ணி), பறவை-அணில் (போட்டி), சிங்கம்-மான் (கொன்றுண்ணி)." },
+      { ch: 11, q: "உறிஞ்சு மீனுக்கும் சுறா மீனுக்கும் உள்ள தொடர்பு:", opts: ["போட்டி", "உதவி பெறும் வாழ்க்கை", "வேட்டையாடும் வாழ்க்கை", "ஒட்டுண்ணி வாழ்க்கை"], ans: 1, exp: "உறிஞ்சு மீன் சுறாவின் உடலில் ஒட்டிப் பயணித்துப் பாதுகாப்பு மற்றும் உணவு பெறுகிறது; சுறாவிற்குப் பாதிப்பில்லை." },
+      { ch: 11, q: "கீழ்க்கண்டவற்றுள் r-வகை தேர்வு செய்யப்பட்ட சிற்றினம் குறித்த சரியான கருத்து:", opts: ["அதிக எண்ணிக்கையில் சந்ததிகள் மற்றும் சிறிய உருவம்", "அதிக எண்ணிக்கையில் சந்ததிகள் மற்றும் பெரிய உருவம்", "குறைவான எண்ணிக்கையில் சந்ததிகள் மற்றும் சிறிய உருவம்", "குறைவான எண்ணிக்கையில் சந்ததிகள் மற்றும் பெரிய உருவம்"], ans: 0, exp: "r-வகைச் சிற்றினங்கள் சிறிய உருவமும், குறுகிய வாழ்நாளில் அதிக சந்ததிகளையும் உருவாக்கும் பண்புடையவை." },
+      { ch: 11, q: "நன்னீரிலிருந்து கடல் நீருக்கு நகரும் விலங்கினங்கள் எவ்வாறு அழைக்கப்படுகின்றன?", opts: ["ஸ்டீனோதெர்மல்", "யூரிதெர்மல்", "கட்டாட்ராமஸ்", "அனாட்ராமஸ்"], ans: 2, exp: "நன்னீரிலிருந்து கடல் நீருக்கு இனப்பெருக்கத்திற்காக வலசை போகும் மீன்கள் (எ.கா. விலாங்கு) கட்டாட்ராமஸ் எனப்படும்." },
+      { ch: 11, q: "சில இயற்பிய செயல்பாடுகள் மூலம் தன்நிலை பேணும் விலங்குகள்:", opts: ["ஒத்தமைவான்கள் எனப்படுகின்றன", "ஒழுங்கமைவான்கள் எனப்படுகின்றன", "வலசைபோகின்றன", "செயலற்ற நிலையில் உள்ளன"], ans: 1, exp: "உடல் வெப்பநிலை மற்றும் சவ்வூடுபரவல் சமநிலையைத் தாமாகவே சீராகப் பராமரிப்பவை ஒழுங்கமைவான்கள் (Regulators) ஆகும்." },
+
+      // Chapter 12: உயிரிய பல்வகைத்தன்மை மற்றும் அதன் பாதுகாப்பு (9)
+      { ch: 12, q: "பின்வரும் மண்டலங்களில் அதிகபட்ச பல்வகைத் தன்மை கொண்ட பகுதி எது?", opts: ["குளிர் பாலைவனம்", "வெப்ப மண்டல காடுகள்", "மிதவெப்ப மழைக்காடுகள்", "சதுப்பு நிலங்கள்"], ans: 1, exp: "நிலநடுக்கோட்டை ஒட்டிய வெப்ப மண்டலக் காடுகள் பூமியில் அதிகபட்ச உயிரியப் பல்வகைத்தன்மையைக் கொண்டுள்ளன." },
+      { ch: 12, q: "இயற்கையான வாழிடங்களினுள் உயிரிய பல்வகைத்தன்மை பாதுகாப்பு என்பது:", opts: ["சூழல் உள் பாதுகாப்பு", "சூழல்வெளி பாதுகாப்பு", "உடலுள் பாதுகாப்பு", "உடல்வெளி பாதுகாப்பு"], ans: 0, exp: "உயிரினங்களை அவற்றின் இயற்கையான வாழிடங்களிலேயே பாதுகாப்பது 'சூழல் உள் பாதுகாப்பு' (In-situ conservation) ஆகும்." },
+      { ch: 12, q: "பின்வருவனவற்றில் எது சூழல் உள் பாதுகாப்பு வகையைச் சார்ந்தது அல்ல?", opts: ["புகலிடங்கள்", "தேசிய பூங்காக்கள்", "விலங்கியல் பூங்காக்கள்", "உயிர்கோள காப்பிடம்"], ans: 2, exp: "விலங்கியல் பூங்காக்கள் (Zoos) சூழல் வெளி பாதுகாப்பு (Ex-situ conservation) வகையைச் சார்ந்தவை." },
+      { ch: 12, q: "பின்வருவனவற்றுள் இந்தியாவில் மிகை உள்ளூர் உயிரினப்பகுதி (Biodiversity Hotspot) எது?", opts: ["மேற்கு தொடர்ச்சி மலை", "இந்திய கங்கை சமவெளி", "கிழக்கு இமயமலை தொடர்", "'அ' மற்றும் 'இ'"], ans: 3, exp: "மேற்குத் தொடர்ச்சி மலை மற்றும் கிழக்கு இமயமலைத் தொடர் இரண்டும் இந்தியாவின் மிகை உள்ளூர் உயிரினப்பகுதிகளாகும்." },
+      { ch: 12, q: "உயிரினங்களின் சிவப்பு பட்டியலை (Red List) வெளியிட்டுள்ள நிறுவனம்:", opts: ["WWF", "IUCN", "ZSI", "UNEP"], ans: 1, exp: "அழிவின் விளிம்பிலுள்ள உயிரினங்களின் சிவப்புப் பட்டியலை IUCN (International Union for Conservation of Nature) வெளியிடுகிறது." },
+      { ch: 12, q: "உயிரியப் பல்வகைத்தன்மை (Biodiversity) என்ற வார்த்தையை அறிமுகப்படுத்தியவர் யார்?", opts: ["எட்வேர்டு வில்சன்", "வால்டர் ரோசன்", "நார்மன் மியர்ஸ்", "ஆலிஸ் நார்மன்"], ans: 1, exp: "1985இல் வால்டர் ரோசன் 'உயிரியப் பல்வகைத்தன்மை' என்ற சொல்லை அறிமுகப்படுத்தினார்." },
+      { ch: 12, q: "பின்வரும் பகுதிகளில் எது 'பூமிக்கோளின் நுரையீரல்' என அறியப்படுகிறது?", opts: ["இலையுதிர் காடுகள்", "வடகிழக்கு இந்தியாவின் மழைக்காடுகள்", "ஊசியிலைக் காடுகள்", "அமேசான் காடுகள்"], ans: 3, exp: "பூமியின் வளிமண்டல ஆக்சிஜனில் பெரும்பங்கை வெளிவிடுவதால் அமேசான் மழைக்காடுகள் பூமியின் நுரையீரல் எனப்படுகின்றன." },
+      { ch: 12, q: "வாழிட சீரழிவினால் மிகக் கடுமையான பாதிப்புகளுக்கு உள்ளாகி அழியும் நிலையில் உள்ள விலங்கினம் எது?", opts: ["பாலூட்டிகள்", "பறவைகள்", "இருவாழ்விகள்", "முட்தோலிகள்"], ans: 2, exp: "நீர் மற்றும் நிலம் ஆகிய இரு வாழிடங்களையும் சார்ந்துள்ள இருவாழ்விகள் (Amphibians) வாழிடச் சீரழிவால் அதிகம் பாதிக்கப்படுகின்றன." },
+      { ch: 12, q: "கூற்று: வெப்ப மண்டலப் பகுதிகளில் நிலவும் சுற்றுச்சூழல் தன்மைகள் உயிரினங்களின் சிற்றினமாக்கல் மற்றும் பல்வகைத்தன்மைக்குச் சாதகமாக உள்ளன.\nகாரணம்: பருவகாலம், தட்பவெப்பநிலை, ஈரப்பதம், ஒளிக்காலம் ஏறக்குறைய நிலையாகவும் உகந்ததாகவும் உள்ளது.", opts: ["காரணம் மற்றும் கூற்று இரண்டும் சரி, காரணம் கூற்றை சரியாக விளக்குகிறது", "காரணம் மற்றும் கூற்று சரி, காரணம் கூற்றை சரியாக விளக்கவில்லை", "கூற்று சரி, காரணம் தவறு", "கூற்று மற்றும் காரணம் இரண்டும் தவறு"], ans: 0, exp: "வெப்ப மண்டலத்தின் நிலையான தட்பவெப்பநிலையும் சூழலும் உயிரினப் பல்வகைத்தன்மை செழிக்க முக்கியக் காரணமாகும்." }
+    ];
+
+    const STORAGE_KEY = "tn12_bio_zoology_best";
+
+    const state = {
+      selectedChapter: "all",
+      selectedCount: "all",
+      mode: "practice",
+      shuffle: false,
+      questions: [],
+      currentIndex: 0,
+      answers: {},
+      flagged: new Set(),
+      timerSeconds: 0,
+      elapsedSeconds: 0,
+      timerInterval: null,
+      reviewFilter: "all"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function loadBestScore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveBestScore(score, total) {
+      const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+      const existing = loadBestScore();
+      if (!existing || pct > existing.pct || (pct === existing.pct && total > existing.total)) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ score, total, pct }));
+        } catch (e) {
+          // Ignore storage quota / sandbox restrictions
+        }
+        renderBestScore();
+        return true;
+      }
+      return false;
+    }
+
+    function renderBestScore() {
+      const best = loadBestScore();
+      const text = best ? `${best.score}/${best.total} (${best.pct}%)` : "—";
+      $("bestScoreText").textContent = text;
+      $("mobileBestScoreText").textContent = text;
+    }
+
+    function getFilteredPool(chapterId) {
+      if (chapterId === "all") return QUESTIONS.slice();
+      return QUESTIONS.filter((q) => q.ch === Number(chapterId));
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, "0");
+      const s = (sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function renderHome() {
+      $("totalBankCount").textContent = String(QUESTIONS.length);
+      renderBestScore();
+
+      const grid = $("chapterGrid");
+      const allSelected = state.selectedChapter === "all";
+      let html = `
+        <button type="button" data-ch="all" class="ch-btn text-left p-3 rounded-xl border transition ${
+          allSelected
+            ? "bg-indigo-700 text-white border-indigo-700 shadow-sm"
+            : "bg-white hover:bg-indigo-50/60 text-slate-800 border-slate-200"
+        }">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold">அனைத்து அத்தியாயங்களும்</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full ${
+              allSelected ? "bg-white/20 text-white" : "bg-indigo-50 text-indigo-700"
+            }">${QUESTIONS.length}</span>
+          </div>
+        </button>
+      `;
+
+      for (const ch of CHAPTERS) {
+        const count = QUESTIONS.filter((q) => q.ch === ch.id).length;
+        const active = Number(state.selectedChapter) === ch.id;
+        html += `
+          <button type="button" data-ch="${ch.id}" class="ch-btn text-left p-3 rounded-xl border transition ${
+            active
+              ? "bg-indigo-700 text-white border-indigo-700 shadow-sm"
+              : "bg-white hover:bg-indigo-50/60 text-slate-800 border-slate-200"
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-semibold leading-snug">${ch.name}</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full shrink-0 ${
+                active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-700"
+              }">${count}</span>
+            </div>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+
+      const poolCount = getFilteredPool(state.selectedChapter).length;
+      $("selectedChapterCountBadge").textContent = `${poolCount} வினாக்கள்`;
+
+      document.querySelectorAll(".count-btn").forEach((btn) => {
+        const val = btn.getAttribute("data-count");
+        const active = state.selectedCount === val;
+        btn.className = `count-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition ${
+          active
+            ? "bg-indigo-700 text-white border-indigo-700"
+            : "bg-white hover:bg-slate-50 text-slate-700 border-slate-200"
+        }`;
+      });
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        const val = btn.getAttribute("data-mode");
+        const active = state.mode === val;
+        btn.className = `mode-btn text-left px-3.5 py-2.5 rounded-xl border transition ${
+          active
+            ? "bg-indigo-700 text-white border-indigo-700 shadow-sm"
+            : "bg-white hover:bg-slate-50 text-slate-800 border-slate-200"
+        }`;
+      });
+
+      $("shuffleToggle").checked = state.shuffle;
+    }
+
+    function showView(viewName) {
+      $("homeView").classList.toggle("hidden", viewName !== "home");
+      $("quizView").classList.toggle("hidden", viewName !== "quiz");
+      $("resultsView").classList.toggle("hidden", viewName !== "results");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function startQuiz(customQuestions = null) {
+      stopTimer();
+      let pool = customQuestions ? customQuestions.slice() : getFilteredPool(state.selectedChapter);
+      if (state.shuffle && !customQuestions) {
+        pool = shuffleArray(pool);
+      }
+      if (!customQuestions && state.selectedCount !== "all") {
+        const limit = Number(state.selectedCount);
+        pool = pool.slice(0, Math.min(limit, pool.length));
+      }
+
+      state.questions = pool;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flagged = new Set();
+      state.elapsedSeconds = 0;
+      state.timerSeconds = state.mode === "exam" ? pool.length * 60 : 0;
+
+      state.timerInterval = setInterval(() => {
+        state.elapsedSeconds += 1;
+        if (state.mode === "exam") {
+          state.timerSeconds = Math.max(0, state.timerSeconds - 1);
+          updateLiveStat();
+          if (state.timerSeconds <= 0) {
+            finishQuiz();
+          }
+        }
+      }, 1000);
+
+      showView("quiz");
+      renderQuiz();
+    }
+
+    function getPracticeScore() {
+      let score = 0;
+      state.questions.forEach((q, idx) => {
+        if (state.answers[idx] === q.ans) score += 1;
+      });
+      return score;
+    }
+
+    function updateLiveStat() {
+      const badge = $("liveStatBadge");
+      if (state.mode === "exam") {
+        badge.textContent = `⏱️ நேரம்: ${formatTime(state.timerSeconds)}`;
+        badge.className = `text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl ${
+          state.timerSeconds <= 60 ? "bg-rose-100 text-rose-800" : "bg-indigo-50 text-indigo-800"
+        }`;
+      } else {
+        const score = getPracticeScore();
+        const attempted = Object.keys(state.answers).length;
+        badge.textContent = `மதிப்பெண்: ${score} / ${attempted}`;
+        badge.className = "text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800";
+      }
+    }
+
+    function renderQuiz() {
+      const idx = state.currentIndex;
+      const q = state.questions[idx];
+      const total = state.questions.length;
+      const chObj = CHAPTERS.find((c) => c.id === q.ch);
+
+      $("quizProgressText").textContent = `வினா ${idx + 1} / ${total}`;
+      $("quizChapterTag").textContent = chObj ? chObj.name : `அத்தியாயம் ${q.ch}`;
+      $("progressBar").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+      $("questionText").textContent = `${idx + 1}. ${q.q}`;
+
+      const isFlagged = state.flagged.has(idx);
+      const markBtn = $("markReviewBtn");
+      markBtn.className = `shrink-0 px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${
+        isFlagged
+          ? "bg-amber-100 text-amber-800 border-amber-300"
+          : "bg-white hover:bg-slate-50 text-slate-600 border-slate-200"
+      }`;
+      markBtn.textContent = isFlagged ? "🔖 குறிக்கப்பட்டது" : "🔖 குறி";
+
+      const chosen = state.answers[idx];
+      const hasAnswered = chosen !== undefined;
+      const showFeedback = state.mode === "practice" && hasAnswered;
+
+      const optionsHtml = q.opts
+        .map((opt, optIdx) => {
+          let btnClass = "bg-white hover:bg-indigo-50/60 border-slate-200 text-slate-800";
+          let badgeClass = "bg-slate-100 text-slate-700";
+
+          if (showFeedback) {
+            if (optIdx === q.ans) {
+              btnClass = "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold";
+              badgeClass = "bg-emerald-600 text-white";
+            } else if (optIdx === chosen) {
+              btnClass = "bg-rose-50 border-rose-400 text-rose-950";
+              badgeClass = "bg-rose-600 text-white";
+            } else {
+              btnClass = "bg-white border-slate-200 text-slate-500 opacity-80";
+            }
+          } else if (chosen === optIdx) {
+            btnClass = "bg-indigo-50 border-indigo-600 text-indigo-950 font-semibold";
+            badgeClass = "bg-indigo-700 text-white";
+          }
+
+          return `
+            <button type="button" data-opt="${optIdx}" class="opt-btn w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${btnClass}">
+              <span class="tamil-opt-badge rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${badgeClass}">${OPT_LABELS[optIdx]}</span>
+              <span class="text-sm sm:text-base leading-relaxed">${opt}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      $("optionsList").innerHTML = optionsHtml;
+
+      const fbBox = $("feedbackBox");
+      if (showFeedback) {
+        const isCorrect = chosen === q.ans;
+        fbBox.classList.remove("hidden");
+        fbBox.className = `rounded-xl p-4 border text-sm ${
+          isCorrect
+            ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+            : "bg-rose-50 border-rose-200 text-rose-900"
+        }`;
+        $("feedbackTitle").textContent = isCorrect
+          ? "✅ சரியான விடை!"
+          : `❌ தவறான விடை — சரியான விடை: ${OPT_LABELS[q.ans]}) ${q.opts[q.ans]}`;
+        $("feedbackExp").textContent = q.exp;
+      } else {
+        fbBox.classList.add("hidden");
+      }
+
+      $("prevBtn").disabled = idx === 0;
+      $("nextBtn").textContent = idx === total - 1 ? "சமர்ப்பி ✓" : "அடுத்தது →";
+
+      updateLiveStat();
+      renderPalette();
+    }
+
+    function renderPalette() {
+      const total = state.questions.length;
+      const answeredCount = Object.keys(state.answers).length;
+      $("answeredCountText").textContent = `${answeredCount} / ${total}`;
+
+      const html = state.questions
+        .map((_, idx) => {
+          const isCurrent = idx === state.currentIndex;
+          const isAnswered = state.answers[idx] !== undefined;
+          const isFlagged = state.flagged.has(idx);
+
+          let cls = "bg-slate-100 text-slate-700 hover:bg-slate-200";
+          if (isFlagged) cls = "bg-amber-400 text-slate-900 font-bold";
+          else if (isAnswered) cls = "bg-emerald-500 text-white font-bold";
+          if (isCurrent) cls += " ring-2 ring-indigo-700 ring-offset-1";
+
+          return `<button type="button" data-pal="${idx}" class="pal-btn h-8 rounded-lg text-xs transition ${cls}">${idx + 1}</button>`;
+        })
+        .join("");
+
+      $("questionPalette").innerHTML = html;
+    }
+
+    function selectOption(optIdx) {
+      const idx = state.currentIndex;
+      if (state.mode === "practice" && state.answers[idx] !== undefined) return;
+      state.answers[idx] = optIdx;
+      renderQuiz();
+    }
+
+    function requestSubmitConfirmation() {
+      const total = state.questions.length;
+      const answered = Object.keys(state.answers).length;
+      const unanswered = total - answered;
+      $("modalTitle").textContent = "தேர்வைச் சமர்ப்பிக்கவா?";
+      $("modalBody").textContent =
+        unanswered > 0
+          ? `நீங்கள் ${total} வினாக்களில் ${answered} வினாக்களுக்குப் பதிலளித்துள்ளீர்கள். இன்னும் ${unanswered} வினாக்கள் பதிலளிக்கப்படாமல் உள்ளன. இப்போது சமர்ப்பிக்கவா?`
+          : `அனைத்து ${total} வினாக்களுக்கும் பதிலளித்துவிட்டீர்கள். தேர்வைச் சமர்ப்பித்து மதிப்பெண்ணைப் பார்க்கவா?`;
+      $("confirmModal").classList.remove("hidden");
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      $("confirmModal").classList.add("hidden");
+      showView("results");
+      renderResults();
+    }
+
+    function renderResults() {
+      const total = state.questions.length;
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+
+      const chStats = {};
+      state.questions.forEach((q, idx) => {
+        if (!chStats[q.ch]) chStats[q.ch] = { correct: 0, total: 0 };
+        chStats[q.ch].total += 1;
+        const chosen = state.answers[idx];
+        if (chosen === undefined) {
+          skipped += 1;
+        } else if (chosen === q.ans) {
+          correct += 1;
+          chStats[q.ch].correct += 1;
+        } else {
+          wrong += 1;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const isNewBest = saveBestScore(correct, total);
+
+      $("finalScoreText").textContent = `${correct} / ${total}`;
+      $("finalPercentText").textContent = `${pct}%`;
+      $("finalTimeText").textContent = formatTime(state.elapsedSeconds);
+      $("finalSplitText").textContent = `${correct} / ${wrong} / ${skipped}`;
+      $("newBestBanner").classList.toggle("hidden", !isNewBest);
+
+      const gradeBadge = $("resultGradeBadge");
+      if (pct >= 85) {
+        gradeBadge.textContent = "🌟 சிறப்பு (Excellent)";
+        gradeBadge.className = "inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-emerald-100 text-emerald-800";
+      } else if (pct >= 60) {
+        gradeBadge.textContent = "👍 நன்று (Good)";
+        gradeBadge.className = "inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-indigo-100 text-indigo-800";
+      } else {
+        gradeBadge.textContent = "📚 மேலும் பயிற்சி தேவை";
+        gradeBadge.className = "inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-amber-100 text-amber-800";
+      }
+
+      $("retryWrongBtn").disabled = wrong === 0;
+
+      // Chapter breakdown
+      const bdHtml = Object.keys(chStats)
+        .map(Number)
+        .sort((a, b) => a - b)
+        .map((chId) => {
+          const st = chStats[chId];
+          const chName = CHAPTERS.find((c) => c.id === chId)?.name || `அத்தியாயம் ${chId}`;
+          const cPct = Math.round((st.correct / st.total) * 100);
+          return `
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
+              <div class="text-xs font-bold text-slate-700 mb-1">${chName}</div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="font-bold text-indigo-700">${st.correct} / ${st.total}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-white border border-slate-200">${cPct}%</span>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+      $("chapterBreakdownGrid").innerHTML = bdHtml;
+
+      state.reviewFilter = "all";
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        const f = btn.getAttribute("data-filter");
+        const active = state.reviewFilter === f;
+        btn.className = `filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+          active
+            ? "bg-indigo-700 text-white border-indigo-700"
+            : "bg-white hover:bg-slate-50 text-slate-700 border-slate-200"
+        }`;
+      });
+
+      const items = state.questions
+        .map((q, idx) => ({ q, idx, chosen: state.answers[idx] }))
+        .filter(({ q, chosen }) => {
+          if (state.reviewFilter === "correct") return chosen === q.ans;
+          if (state.reviewFilter === "wrong") return chosen !== undefined && chosen !== q.ans;
+          if (state.reviewFilter === "skipped") return chosen === undefined;
+          return true;
+        });
+
+      if (items.length === 0) {
+        $("reviewList").innerHTML = `<div class="text-sm text-slate-500 py-6 text-center">இந்தப் பிரிவில் வினாக்கள் எதுவும் இல்லை.</div>`;
+        return;
+      }
+
+      $("reviewList").innerHTML = items
+        .map(({ q, idx, chosen }) => {
+          const isCorrect = chosen === q.ans;
+          const isSkipped = chosen === undefined;
+          const borderCls = isSkipped
+            ? "border-slate-200 bg-slate-50/50"
+            : isCorrect
+            ? "border-emerald-200 bg-emerald-50/40"
+            : "border-rose-200 bg-rose-50/40";
+          const statusTag = isSkipped
+            ? `<span class="text-xs font-bold text-slate-600 bg-slate-200 px-2 py-0.5 rounded-full">பதிலளிக்காதது</span>`
+            : isCorrect
+            ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">சரி</span>`
+            : `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">தவறு</span>`;
+
+          return `
+            <div class="p-4 rounded-xl border ${borderCls} space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="text-sm font-bold text-slate-900 whitespace-pre-line">${idx + 1}. ${q.q}</div>
+                <div class="shrink-0">${statusTag}</div>
+              </div>
+              <div class="text-xs sm:text-sm space-y-1">
+                ${
+                  !isSkipped && !isCorrect
+                    ? `<div class="text-rose-700">உங்கள் விடை: <strong>${OPT_LABELS[chosen]}) ${q.opts[chosen]}</strong></div>`
+                    : ""
+                }
+                <div class="text-emerald-800">சரியான விடை: <strong>${OPT_LABELS[q.ans]}) ${q.opts[q.ans]}</strong></div>
+                <div class="text-slate-600 pt-1">${q.exp}</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // Event Listeners
+    $("chapterGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".ch-btn");
+      if (!btn) return;
+      state.selectedChapter = btn.getAttribute("data-ch");
+      renderHome();
+    });
+
+    $("countSelector").addEventListener("click", (e) => {
+      const btn = e.target.closest(".count-btn");
+      if (!btn) return;
+      state.selectedCount = btn.getAttribute("data-count");
+      renderHome();
+    });
+
+    $("modeSelector").addEventListener("click", (e) => {
+      const btn = e.target.closest(".mode-btn");
+      if (!btn) return;
+      state.mode = btn.getAttribute("data-mode");
+      renderHome();
+    });
+
+    $("shuffleToggle").addEventListener("change", (e) => {
+      state.shuffle = e.target.checked;
+    });
+
+    $("startQuizBtn").addEventListener("click", () => startQuiz());
+
+    $("optionsList").addEventListener("click", (e) => {
+      const btn = e.target.closest(".opt-btn");
+      if (!btn) return;
+      selectOption(Number(btn.getAttribute("data-opt")));
+    });
+
+    $("questionPalette").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pal-btn");
+      if (!btn) return;
+      state.currentIndex = Number(btn.getAttribute("data-pal"));
+      renderQuiz();
+    });
+
+    $("markReviewBtn").addEventListener("click", () => {
+      const idx = state.currentIndex;
+      if (state.flagged.has(idx)) state.flagged.delete(idx);
+      else state.flagged.add(idx);
+      renderQuiz();
+    });
+
+    $("prevBtn").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuiz();
+      }
+    });
+
+    $("nextBtn").addEventListener("click", () => {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex += 1;
+        renderQuiz();
+      } else {
+        requestSubmitConfirmation();
+      }
+    });
+
+    $("finishEarlyBtn").addEventListener("click", requestSubmitConfirmation);
+    $("modalCancelBtn").addEventListener("click", () => $("confirmModal").classList.add("hidden"));
+    $("modalConfirmBtn").addEventListener("click", finishQuiz);
+
+    $("reviewFilterBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      state.reviewFilter = btn.getAttribute("data-filter");
+      renderReviewList();
+    });
+
+    $("retryWrongBtn").addEventListener("click", () => {
+      const wrongQs = state.questions.filter((q, idx) => state.answers[idx] !== undefined && state.answers[idx] !== q.ans);
+      if (wrongQs.length > 0) startQuiz(wrongQs);
+    });
+
+    $("restartSameBtn").addEventListener("click", () => startQuiz());
+    $("backHomeBtn").addEventListener("click", () => {
+      showView("home");
+      renderHome();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ($("quizView").classList.contains("hidden")) return;
+      if (!$("confirmModal").classList.contains("hidden")) return;
+      if (e.key >= "1" && e.key <= "4") {
+        selectOption(Number(e.key) - 1);
+      } else if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuiz();
+      } else if (e.key === "ArrowRight") {
+        if (state.currentIndex < state.questions.length - 1) {
+          state.currentIndex += 1;
+          renderQuiz();
+        }
+      }
+    });
+
+    // Init
+    renderHome();
+  </script>
+</body>
+</html>
