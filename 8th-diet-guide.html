@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 ஆம் வகுப்பு – ஊட்டச்சத்து வழிகாட்டி</title>
+<style>
+:root{--bg:#f1f8f3;--card:#fff;--ink:#1d2b23;--mute:#5a6b61;--g:#1f7a4d;--g2:#dff1e6;--y:#f2b705;--r:#c0392b;--r2:#fdeaea;--b:#2b6cb0;--line:#cfe3d6}
+@media(prefers-color-scheme:dark){:root{--bg:#101a15;--card:#18261f;--ink:#e7f2ea;--mute:#9fb5a7;--g:#5fd08f;--g2:#1f3a2b;--y:#f2c94c;--r:#ff8a7a;--r2:#3a1f1c;--b:#7fb6ee;--line:#2b4437}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Tamil","Latha","Nirmala UI",system-ui,sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+header{background:var(--g);color:#fff;border-radius:16px;padding:20px 18px;margin-bottom:14px}
+header h1{margin:0 0 4px;font-size:1.5rem}
+header p{margin:0;opacity:.92}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{flex:0 0 auto;border:1.5px solid var(--g);background:var(--card);color:var(--g);padding:8px 14px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+nav button.on{background:var(--g);color:#fff}
+nav button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+h2{font-size:1.2rem;margin:6px 0 10px;color:var(--g)}
+h3{font-size:1.02rem;margin:0 0 4px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form label{display:block;font-size:.88rem;color:var(--mute);font-weight:600}
+.form input,.form select{width:100%;padding:10px;font:inherit;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.go{grid-column:1/-1;background:var(--y);color:#222;border:0;padding:12px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+#res{display:none}
+.big{font-size:2rem;font-weight:800;color:var(--g)}
+.tag{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700;font-size:.9rem}
+.ok{background:var(--g2);color:var(--g)}.warn{background:#fff3cd;color:#7a5b00}.bad{background:var(--r2);color:var(--r)}
+@media(prefers-color-scheme:dark){.warn{background:#3d3512;color:#f2c94c}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.mini{background:var(--g2);border-radius:10px;padding:10px 12px}
+.mini b{display:block;color:var(--g)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.note{font-size:.85rem;color:var(--mute)}
+ul{margin:4px 0 0;padding-left:20px}
+.avoid{border-left:5px solid var(--r)}
+.avoid h3{color:var(--r)}
+.good{border-left:5px solid var(--g)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🥗 ஆரோக்கிய உணவு வழிகாட்டி</h1>
+<p>8 ஆம் வகுப்பு மாணவர்களுக்கு (வயது 12–14) – வளரும் பருவத்தின் உணவு</p>
+</header>
+
+<nav id="tabs">
+<button class="on" data-t="t1">என் உடல் நிலை</button>
+<button data-t="t2">சத்துக்கள்</button>
+<button data-t="t3">ஆண் / பெண்</button>
+<button data-t="t4">தினசரி உணவு</button>
+<button data-t="t5">தவிர்க்க வேண்டியவை</button>
+</nav>
+
+<section id="t1" class="on">
+<div class="card">
+<h2>உன் BMI-ஐ அறிந்து கொள்</h2>
+<div class="form">
+<div><label for="g">பாலினம்</label><select id="g"><option value="b">ஆண்</option><option value="f">பெண்</option></select></div>
+<div><label for="a">வயது</label><select id="a"><option>12</option><option selected>13</option><option>14</option></select></div>
+<div><label for="w">எடை (கிலோ)</label><input id="w" type="number" min="15" max="120" step="0.1" inputmode="decimal" placeholder="எ.கா. 40"></div>
+<div><label for="h">உயரம் (செ.மீ)</label><input id="h" type="number" min="100" max="200" step="0.1" inputmode="decimal" placeholder="எ.கா. 150"></div>
+<button class="go" id="calc">பார்க்க</button>
+</div>
+</div>
+<div id="res">
+<div class="card">
+<div class="note">உன் BMI</div>
+<div class="big" id="bmi"></div>
+<span class="tag" id="cat"></span>
+<p id="msg"></p>
+<p><b>ஆரோக்கிய எடை வரம்பு (உன் உயரத்துக்கு):</b> <span id="wr"></span></p>
+</div>
+<div class="card">
+<h2>ஒரு நாளுக்குத் தேவை (தோராயமாக)</h2>
+<div class="grid" id="need"></div>
+<p class="note">இவை ICMR பரிந்துரைகளின் அடிப்படையிலான தோராய அளவுகள். செயல்பாடு, உடல் வளர்ச்சி வேகத்தைப் பொறுத்து மாறும்.</p>
+</div>
+<div class="card" id="tips"></div>
+</div>
+<p class="note">⚠️ இது ஒரு தோராய வழிகாட்டி மட்டுமே. வளரும் பருவத்தில் உயரம் வேகமாக மாறுவதால் எடை/உயரம் குறித்த கவலை இருந்தால் பெற்றோர், மருத்துவர் அல்லது பள்ளி சுகாதார செவிலியரிடம் ஆலோசிக்கவும். எடையைக் குறைக்க உணவைத் தவிர்க்கவோ பட்டினி கிடக்கவோ கூடாது.</p>
+</section>
+
+<section id="t2">
+<div class="card">
+<h2>சத்துக்களும் அவை கிடைக்கும் உணவுகளும்</h2>
+<div class="tw"><table>
+<thead><tr><th>சத்து</th><th>பயன்</th><th>கிடைக்கும் உணவுகள்</th><th>குறைந்தால்</th></tr></thead>
+<tbody id="nt"></tbody>
+</table></div>
+</div>
+</section>
+
+<section id="t3">
+<div class="grid">
+<div class="card good">
+<h2>👦 ஆண் குழந்தைகள்</h2>
+<ul>
+<li>13–15 வயதில் தசை, எலும்பு, உயரம் வேகமாக வளரும்; அதிக கலோரி, புரதம் தேவை</li>
+<li>தினமும் முட்டை/பருப்பு/பயறு/பால் சேர்க்கவும்</li>
+<li>குரல் மாற்றம், வளர்ச்சிக்கு துத்தநாகம் (நிலக்கடலை, பூசணி விதை, பயறு, முட்டை) உதவும்</li>
+<li>இரும்புச்சத்து: கீரை, கேழ்வரகு, வெல்லம், பேரீச்சை</li>
+<li>தினமும் விளையாட்டு; விளையாடும்போது அதிக தண்ணீர்</li>
+</ul>
+</div>
+<div class="card good">
+<h2>👧 பெண் குழந்தைகள்</h2>
+<ul>
+<li>மாதவிடாய் தொடங்கும் வயது; <b>இரும்புச்சத்து தேவை ஆண்களை விட அதிகம்</b></li>
+<li>தினமும் கீரை, முருங்கைக்கீரை, கேழ்வரகு, பேரீச்சை, வெல்லம், கருப்பு உளுந்து, மாதுளை, நெல்லிக்காய்</li>
+<li>இரும்பு உறிஞ்ச வைட்டமின் C (எலுமிச்சை, நெல்லி, கொய்யா) சேர்த்து உண்ணவும்</li>
+<li>எலும்பு வலுவுக்கு கால்சியம்: பால், தயிர், கேழ்வரகு, முட்டைக்கோஸ் கீரை, எள்ளு</li>
+<li>மாதவிடாய் நாட்களில் சத்தான உணவும் ஓய்வும் அவசியம்; சோர்வு, தலைசுற்றல் அதிகமாக இருந்தால் மருத்துவரிடம் செல்லவும்</li>
+</ul>
+</div>
+</div>
+<div class="card">
+<h3>இருவருக்கும் பொது</h3>
+<ul>
+<li>காலை உணவைத் தவிர்க்கக் கூடாது</li>
+<li>தினமும் 8–10 குவளை தண்ணீர்</li>
+<li>8–9 மணி நேர தூக்கம்</li>
+<li>தினமும் குறைந்தது 1 மணி நேர விளையாட்டு/உடல் செயல்பாடு</li>
+<li>தினமும் 5 வகை நிறங்களில் காய்கறி/பழம் சாப்பிட முயற்சி செய்யவும்</li>
+</ul>
+</div>
+</section>
+
+<section id="t4">
+<div class="card">
+<h2>ஒரு நாள் மாதிரி உணவுப் பட்டியல்</h2>
+<div class="tw"><table>
+<thead><tr><th>நேரம்</th><th>சைவம்</th><th>அசைவம்</th></tr></thead>
+<tbody>
+<tr><td>காலை</td><td>இட்லி/ராகி தோசை + சாம்பார், ஒரு வாழைப்பழம், ஒரு குவளை பால்</td><td>இட்லி/தோசை + வேகவைத்த முட்டை, பால்</td></tr>
+<tr><td>காலை இடைவேளை</td><td>சுண்டல்/முளைகட்டிய பயறு அல்லது பருவகாலப் பழம்</td><td>அதே (பழம்/சுண்டல்)</td></tr>
+<tr><td>மதியம்</td><td>சாதம், பருப்பு, கீரை, காய்கறி கூட்டு/பொரியல், தயிர்</td><td>சாதம், மீன்/கோழிக் குழம்பு (குறைவான எண்ணெய்), காய்கறி, கீரை, தயிர்</td></tr>
+<tr><td>மாலை</td><td>கேழ்வரகு/கம்பு கூழ் அல்லது வேர்க்கடலை உருண்டை, நெல்லிக்காய்/கொய்யா</td><td>சுண்டல் அல்லது முட்டை, பழம்</td></tr>
+<tr><td>இரவு</td><td>சப்பாத்தி/இட்லி + காய்கறி குருமா/பருப்பு, ஒரு குவளை பால்</td><td>சப்பாத்தி/இட்லி + முட்டை/காய்கறி கறி</td></tr>
+</tbody></table></div>
+</div>
+<div class="card">
+<h3>சாப்பிடும் முறை</h3>
+<ul>
+<li>மெதுவாக, நன்றாக மென்று சாப்பிடவும்</li>
+<li>சாப்பிடும்போது மொபைல்/டிவி பார்க்க வேண்டாம்</li>
+<li>சாப்பிடும் முன் கை கழுவவும்</li>
+<li>தூங்குவதற்கு குறைந்தது 2 மணி நேரம் முன் இரவு உணவு</li>
+<li>பழங்களை சாறாக்காமல் முழுதாக உண்ணவும்</li>
+</ul>
+</div>
+</section>
+
+<section id="t5">
+<div class="grid">
+<div class="card avoid">
+<h3>தவிர்க்க / குறைக்க வேண்டியவை</h3>
+<ul>
+<li>சிப்ஸ், குர்குரே, நூடுல்ஸ், பாக்கெட் தின்பண்டங்கள்</li>
+<li>குளிர்பானங்கள், பாக்கெட் ஜூஸ், எனர்ஜி டிரிங்க்</li>
+<li>பர்கர், பிட்சா, பிரெஞ்சு ஃப்ரை, பஃப்ஸ், ஃப்ரைடு சிக்கன்</li>
+<li>அதிக இனிப்பு: மிட்டாய், சாக்லேட், கேக், ஐஸ்கிரீம் (எப்போதாவது மட்டும்)</li>
+<li>அதிக உப்பு: ஊறுகாய், அப்பளம், கருவாடு அதிகம்</li>
+<li>மைதா பொருட்கள் (பரோட்டா, பிஸ்கட், பேக்கரி)</li>
+<li>மீண்டும் மீண்டும் காய்ச்சிய எண்ணெயில் பொரித்தவை</li>
+<li>காபி, டீ அதிகம்</li>
+</ul>
+</div>
+<div class="card avoid">
+<h3>முற்றிலும் வேண்டாம்</h3>
+<ul>
+<li>புகையிலை, பான்மசாலா, குட்கா, சிகரெட், மது, போதைப் பொருட்கள்</li>
+<li>காலை உணவைத் தவிர்த்தல்</li>
+<li>எடை குறைக்க பட்டினி கிடத்தல் அல்லது உணவைத் தவிர்த்தல்</li>
+<li>கெட்டுப்போன/திறந்து வைத்த வெளிக்கடை உணவு</li>
+</ul>
+</div>
+</div>
+<div class="card good">
+<h3>இதற்குப் பதிலாக உண்ணலாம்</h3>
+<ul>
+<li>குளிர்பானம் → இளநீர், மோர், எலுமிச்சைச் சாறு, நீர்</li>
+<li>சிப்ஸ் → வறுத்த கடலை, சுண்டல், பொரி, பழம்</li>
+<li>இனிப்பு → பேரீச்சை, உலர் திராட்சை, எள்ளுருண்டை, கடலைமிட்டாய் (அளவோடு)</li>
+<li>மைதா → கேழ்வரகு, கம்பு, சிறுதானிய உணவுகள்</li>
+</ul>
+</div>
+<p class="note">ஏதேனும் உணவு ஒவ்வாமை அல்லது உடல்நலப் பிரச்சினை இருப்பவர்கள் மருத்துவரின் ஆலோசனைப்படி உணவை அமைத்துக் கொள்ளவும்.</p>
+</section>
+
+<p class="note" style="text-align:center;margin-top:18px">தயாரிப்பு: Bioman Blog Tamil</p>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+// tabs
+var btns=document.querySelectorAll('#tabs button');
+btns.forEach(function(b){b.addEventListener('click',function(){
+btns.forEach(function(x){x.classList.remove('on')});
+document.querySelectorAll('section').forEach(function(s){s.classList.remove('on')});
+b.classList.add('on');$(b.dataset.t).classList.add('on');window.scrollTo({top:0});
+})});
+
+// nutrients
+var N=[
+['கார்போஹைட்ரேட்','உடலுக்கு சக்தி','அரிசி, கேழ்வரகு, கம்பு, சோளம், சப்பாத்தி, உருளை, வாழை','சோர்வு, எடை குறைவு'],
+['புரதம்','வளர்ச்சி, தசை, உடல் பழுது','முட்டை, பால், பருப்பு, பயறு, சுண்டல், நிலக்கடலை, மீன், கோழி','வளர்ச்சி குன்றல், தசை மெலிவு'],
+['கொழுப்பு (நல்லவை)','சக்தி, மூளை வளர்ச்சி','நிலக்கடலை, எள், தேங்காய், பாதாம், மீன், சிறிது நெய்/எண்ணெய்','தோல் வறட்சி, சக்தி குறைவு'],
+['வைட்டமின் A','கண் பார்வை, தோல்','கேரட், பப்பாளி, மாம்பழம், முருங்கைக்கீரை, கீரைகள், முட்டை','மாலைக்கண் நோய்'],
+['வைட்டமின் B குழு','சக்தி உற்பத்தி, நரம்பு','முழு தானியம், பருப்பு, பால், முட்டை, கடலை','சோர்வு, வாய்ப்புண்'],
+['வைட்டமின் C','நோய் எதிர்ப்பு, இரும்பு உறிஞ்சுதல்','நெல்லிக்காய், கொய்யா, எலுமிச்சை, ஆரஞ்சு, தக்காளி','ஈறுகளில் ரத்தக்கசிவு'],
+['வைட்டமின் D','கால்சியம் உறிஞ்ச, எலும்பு','காலை இளம் வெயில் (15–20 நிமிடம்), முட்டை மஞ்சள், மீன், பால்','எலும்பு மென்மை (ரிக்கெட்ஸ்)'],
+['கால்சியம்','எலும்பு, பல் உறுதி','பால், தயிர், கேழ்வரகு, எள், கீரைகள், மத்தி மீன்','பல் சொத்தை, எலும்பு பலவீனம்'],
+['இரும்புச்சத்து','ரத்த ஹீமோகுளோபின்','முருங்கைக்கீரை, பசலை, கேழ்வரகு, வெல்லம், பேரீச்சை, மாதுளை, கல்லீரல்','ரத்தசோகை, சோர்வு, கவனக்குறைவு'],
+['அயோடின்','தைராய்டு, வளர்ச்சி','அயோடின் உப்பு, கடல் மீன்','கழலை நோய் (காய்ட்டர்)'],
+['துத்தநாகம்','வளர்ச்சி, காயம் ஆறுதல்','நிலக்கடலை, பயறு, முட்டை, பூசணி விதை, பால்','வளர்ச்சி தாமதம்'],
+['நார்ச்சத்து','செரிமானம், மலச்சிக்கல் தடுப்பு','காய்கறி, கீரை, பழம், முழு தானியம், பயறு','மலச்சிக்கல்'],
+['நீர்','உடல் வெப்பம், செரிமானம்','தண்ணீர், இளநீர், மோர், நீர்ச்சத்து பழங்கள் (தர்பூசணி, வெள்ளரி)','தலைவலி, சோர்வு']
+];
+$('nt').innerHTML=N.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join('');
+
+// approx BMI-for-age healthy range (WHO-based, approximate) [low, high]
+var R={b:{12:[14.8,19.4],13:[15.2,20.1],14:[15.7,20.8]},f:{12:[14.8,20.2],13:[15.3,21.0],14:[15.8,21.8]}};
+var OB={b:{12:22.5,13:23.4,14:24.2},f:{12:24.0,13:25.0,14:25.8}};
+// approx daily needs (ICMR-based, rounded)
+var D={b:{12:['2200–2400','40–45','850','16'],13:['2500–2800','50–55','850','22'],14:['2500–2800','50–55','850','22']},
+       f:{12:['2000–2100','40–45','850','28'],13:['2200–2400','48–52','850','30'],14:['2200–2400','48–52','850','30']}};
+
+$('calc').addEventListener('click',function(){
+var g=$('g').value,a=+$('a').value,w=parseFloat($('w').value),h=parseFloat($('h').value);
+if(!(w>0)||!(h>0)){alert&&0;$('res').style.display='none';$('w').focus();return}
+var m=h/100,bmi=w/(m*m),r=R[g][a],c,cl,msg,tips;
+if(bmi<r[0]){c='எடை குறைவு';cl='warn';msg='உன் எடை உன் வயது, உயரத்துக்கு சற்றுக் குறைவாக இருக்கலாம். பெற்றோர்/மருத்துவரிடம் தெரிவித்து சத்தான உணவை அதிகரிக்கலாம்.';
+tips=['முட்டை, பால், பருப்பு, பயறு, நிலக்கடலை தினமும் சேர்க்கவும்','3 வேளை உணவுடன் 2 சத்தான இடைவேளை உணவு (சுண்டல், வேர்க்கடலை உருண்டை, பழம், கேழ்வரகு கூழ்)','நொறுக்குத் தீனி, குளிர்பானத்தால் பசியைக் கெடுக்க வேண்டாம்','தினமும் விளையாட்டு; நல்ல தூக்கம்']}
+else if(bmi<r[1]){c='சரியான எடை';cl='ok';msg='சிறப்பு! உன் எடை சரியான வரம்பில் உள்ளது. இதே ஆரோக்கிய பழக்கங்களைத் தொடரவும்.';
+tips=['சமச்சீர் உணவு (தானியம் + பருப்பு/புரதம் + காய்கறி/கீரை + பழம்) தொடரவும்','தினமும் குறைந்தது 1 மணி நேரம் விளையாட்டு','போதுமான தண்ணீர், தூக்கம்','நொறுக்குத் தீனியை எப்போதாவது மட்டும்']}
+else{c=bmi>=OB[g][a]?'எடை மிக அதிகம்':'எடை சற்று அதிகம்';cl=bmi>=OB[g][a]?'bad':'warn';msg='எடை சற்று அதிகமாக இருக்கலாம். பட்டினி கிடக்கக் கூடாது; சரியான உணவு, விளையாட்டு மூலம் படிப்படியாக சமநிலைக்கு வரலாம். மருத்துவரின் ஆலோசனை நல்லது.';
+tips=['குளிர்பானம், சிப்ஸ், பொரித்த உணவு, இனிப்புகளைக் குறைக்கவும்','காய்கறி, கீரை, பழம், பயறு அதிகம் சேர்க்கவும்','தினமும் 1 மணி நேரம் ஓட்டம், விளையாட்டு, சைக்கிள், நடை','மொபைல்/டிவி நேரத்தைக் குறைக்கவும்; உணவைத் தவிர்க்க வேண்டாம்']}
+$('bmi').textContent=bmi.toFixed(1);
+var t=$('cat');t.textContent=c;t.className='tag '+cl;
+$('msg').textContent=msg;
+$('wr').textContent=(r[0]*m*m).toFixed(1)+' – '+(r[1]*m*m).toFixed(1)+' கிலோ';
+var d=D[g][a];
+$('need').innerHTML=[['சக்தி (கலோரி)',d[0]+' kcal'],['புரதம்',d[1]+' கிராம்'],['கால்சியம்',d[2]+' மி.கி'],['இரும்புச்சத்து','சுமார் '+d[3]+' மி.கி']].map(function(x){return '<div class="mini"><b>'+x[0]+'</b>'+x[1]+'</div>'}).join('');
+$('tips').innerHTML='<h2>உனக்கான குறிப்புகள்</h2><ul>'+tips.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+$('res').style.display='block';
+$('res').scrollIntoView({behavior:'smooth',block:'start'});
+});
+})();
+</script>
+</body>
+</html>
