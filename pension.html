@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ஆசிரியர் பென்ஷன், 8வது ஊதியக் குழு &amp; வருமான வரி வழிகாட்டி</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap');
+
+    #teacher-finance-hub {
+      font-family: 'Noto Sans Tamil', 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 45%, #fdf4ff 100%);
+    }
+
+    #teacher-finance-hub input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #059669, #6366f1, #ec4899);
+      outline: none;
+    }
+
+    #teacher-finance-hub input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #4f46e5;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+
+    #teacher-finance-hub input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #4f46e5;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .main-tab {
+      transition: all 0.2s ease;
+    }
+
+    .main-tab.active {
+      background: linear-gradient(135deg, #059669, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="m-0 p-0">
+  <div id="teacher-finance-hub" class="w-full max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-6">
+
+    <!-- Toast -->
+    <div id="toast-msg" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xl"></div>
+
+    <!-- Header -->
+    <header class="rounded-3xl p-5 sm:p-7 text-white shadow-xl mb-5" style="background: linear-gradient(135deg, #065f46 0%, #1d4ed8 50%, #7c3aed 100%);">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <span class="inline-block bg-white/20 backdrop-blur text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+            🎓 தமிழ்நாடு &amp; மத்திய அரசு ஆசிரியர் நிதி வழிகாட்டி (2026)
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+            பென்ஷன், 8வது ஊதியக் குழு &amp; வருமான வரி (ITR) மையம்
+          </h1>
+          <p class="text-white/90 text-xs sm:text-sm mt-1.5">
+            OPS vs TAPS vs UPS vs NPS ஒப்பீடு • 8th Pay Commission கணிப்பு • FY 2025-26 / 2026-27 வருமான வரி கணக்கீடு &amp; ITR வழிகாட்டி
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-[11px] font-extrabold">
+          <span class="bg-emerald-400/25 border border-emerald-200/40 px-2.5 py-1 rounded-xl">🏛️ TN TAPS 2026</span>
+          <span class="bg-sky-400/25 border border-sky-200/40 px-2.5 py-1 rounded-xl">🇮🇳 Central UPS</span>
+          <span class="bg-amber-400/25 border border-amber-200/40 px-2.5 py-1 rounded-xl">📈 8th CPC</span>
+          <span class="bg-pink-400/25 border border-pink-200/40 px-2.5 py-1 rounded-xl">🧾 ₹12.75L Zero Tax</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Tabs -->
+    <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-6" aria-label="பிரிவுகள்">
+      <button type="button" data-tab="pension" class="main-tab active flex items-center justify-center gap-1.5 py-3 px-2 rounded-2xl font-bold text-xs sm:text-sm bg-white text-slate-700 shadow-sm border border-slate-200">
+        <span>🏛️</span><span>பென்ஷன் ஒப்பீடு</span>
+      </button>
+      <button type="button" data-tab="pay8" class="main-tab flex items-center justify-center gap-1.5 py-3 px-2 rounded-2xl font-bold text-xs sm:text-sm bg-white text-slate-700 shadow-sm border border-slate-200">
+        <span>📈</span><span>8வது ஊதியக் குழு</span>
+      </button>
+      <button type="button" data-tab="tax" class="main-tab flex items-center justify-center gap-1.5 py-3 px-2 rounded-2xl font-bold text-xs sm:text-sm bg-white text-slate-700 shadow-sm border border-slate-200">
+        <span>🧮</span><span>IT கால்குலேட்டர்</span>
+      </button>
+      <button type="button" data-tab="itr" class="main-tab flex items-center justify-center gap-1.5 py-3 px-2 rounded-2xl font-bold text-xs sm:text-sm bg-white text-slate-700 shadow-sm border border-slate-200">
+        <span>🧾</span><span>ITR தாக்கல்</span>
+      </button>
+      <button type="button" data-tab="y2027" class="main-tab flex items-center justify-center gap-1.5 py-3 px-2 rounded-2xl font-bold text-xs sm:text-sm bg-white text-slate-700 shadow-sm border border-slate-200">
+        <span>📅</span><span>2027 அப்டேட்</span>
+      </button>
+      <button type="button" data-tab="tips" class="main-tab flex items-center justify-center gap-1.5 py-3 px-2 rounded-2xl font-bold text-xs sm:text-sm bg-white text-slate-700 shadow-sm border border-slate-200">
+        <span>💡</span><span>நன்மைகள் &amp; டிப்ஸ்</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: PENSION HUB (OPS vs TAPS vs UPS vs NPS/CPS) -->
+    <!-- ========================================================= -->
+    <section id="panel-pension" class="tab-panel fade-in space-y-5">
+      <!-- Highlight Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="rounded-3xl p-4 text-white shadow-md" style="background: linear-gradient(135deg,#059669,#10b981);">
+          <span class="text-[11px] font-extrabold bg-white/20 px-2.5 py-0.5 rounded-full">தமிழ்நாடு — G.O. Ms. No. 07 (09.01.2026)</span>
+          <h2 class="text-base font-extrabold mt-2">🏛️ தமிழ்நாடு TAPS (2026)</h2>
+          <p class="text-xs text-white/95 mt-1 leading-relaxed">
+            01.01.2026 முதல் CPS-க்கு பதிலாக அமல். கடைசி அடிப்படைச் சம்பளம் + DA-இல் <strong>50% உறுதியான பென்ஷன்</strong>, 10% ஊழியர் பங்களிப்பு, 60% குடும்ப ஓய்வூதியம், ₹25 லட்சம் வரை Gratuity.
+          </p>
+        </div>
+        <div class="rounded-3xl p-4 text-white shadow-md" style="background: linear-gradient(135deg,#2563eb,#6366f1);">
+          <span class="text-[11px] font-extrabold bg-white/20 px-2.5 py-0.5 rounded-full">மத்திய அரசு — 01.04.2025 முதல்</span>
+          <h2 class="text-base font-extrabold mt-2">🇮🇳 மத்திய அரசு UPS</h2>
+          <p class="text-xs text-white/95 mt-1 leading-relaxed">
+            25 ஆண்டு பணிக்கு கடைசி 12 மாத சராசரி Basic-இல் <strong>50% பென்ஷன்</strong> + DR. குறைந்தபட்சம் ₹10,000 (10+ ஆண்டு). ஊழியர் 10% + அரசு 18.5% பங்களிப்பு + ஓய்வு மொத்தத் தொகை.
+          </p>
+        </div>
+        <div class="rounded-3xl p-4 text-white shadow-md" style="background: linear-gradient(135deg,#d97706,#f59e0b);">
+          <span class="text-[11px] font-extrabold bg-white/20 px-2.5 py-0.5 rounded-full">பழைய பென்ஷன் (OPS)</span>
+          <h2 class="text-base font-extrabold mt-2">📜 பழைய ஓய்வூதியம் (OPS)</h2>
+          <p class="text-xs text-white/95 mt-1 leading-relaxed">
+            தமிழ்நாட்டில் <strong>01.04.2003-க்கு முன்</strong> (மத்திய அரசில் 01.01.2004-க்கு முன்) பணியில் சேர்ந்தவர்களுக்கு. ஊழியர் பங்களிப்பு ₹0; கடைசி Basic-இல் 50% + முழு DR.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Pension Estimator -->
+      <div class="glass-card rounded-3xl p-5 shadow-md space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-emerald-900">🧮 ஆசிரியர் பென்ஷன் மதிப்பீட்டுக் கால்குலேட்டர்</h3>
+            <p class="text-xs text-slate-500">உங்கள் அடிப்படைச் சம்பளம், அகவிலைப்படி (DA %) மற்றும் பணிக்காலத்தை உள்ளிட்டு உத்தேச பென்ஷனைக் கணக்கிடுங்கள்</p>
+          </div>
+          <select id="pen-scheme" class="rounded-xl border-2 border-emerald-300 bg-emerald-50 px-3 py-2 text-xs sm:text-sm font-extrabold text-emerald-950 outline-none">
+            <option value="taps">🏛️ தமிழ்நாடு TAPS (2026)</option>
+            <option value="taps_interim">⏳ TN TAPS இடைக்கால ஓய்வூதியம் (G.O. 111)</option>
+            <option value="ops">📜 பழைய ஓய்வூதியம் (OPS)</option>
+            <option value="ups">🇮🇳 மத்திய அரசு UPS (2025)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label for="pen-basic" class="font-bold text-slate-700 block mb-1">கடைசி அடிப்படைச் சம்பளம் (Basic Pay ₹)</label>
+            <input id="pen-basic" type="number" min="15000" max="300000" step="1000" value="60000" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 font-extrabold text-sm outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="pen-da" class="font-bold text-slate-700 block mb-1">அகவிலைப்படி / DR (%)</label>
+            <input id="pen-da" type="number" min="0" max="150" step="1" value="60" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 font-extrabold text-sm outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="pen-yrs" class="font-bold text-slate-700 block mb-1">பணிக்காலம் (Qualifying Years)</label>
+            <input id="pen-yrs" type="number" min="1" max="40" step="1" value="28" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 font-extrabold text-sm outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="rounded-2xl p-3.5 bg-emerald-100 border border-emerald-200">
+            <p class="text-[11px] font-bold text-emerald-800">மாதாந்திர மொத்த பென்ஷன்</p>
+            <p id="pen-monthly" class="text-lg sm:text-xl font-extrabold text-emerald-950 mt-1">₹0</p>
+          </div>
+          <div class="rounded-2xl p-3.5 bg-indigo-100 border border-indigo-200">
+            <p class="text-[11px] font-bold text-indigo-800">குடும்ப ஓய்வூதியம் (Family)</p>
+            <p id="pen-family" class="text-lg sm:text-xl font-extrabold text-indigo-950 mt-1">₹0</p>
+          </div>
+          <div class="rounded-2xl p-3.5 bg-amber-100 border border-amber-200">
+            <p class="text-[11px] font-bold text-amber-900">ஊழியர் மாத பங்களிப்பு</p>
+            <p id="pen-contrib" class="text-lg sm:text-xl font-extrabold text-amber-950 mt-1">₹0</p>
+          </div>
+          <div class="rounded-2xl p-3.5 bg-pink-100 border border-pink-200">
+            <p id="pen-extra-lbl" class="text-[11px] font-bold text-pink-800">Gratuity உச்சவரம்பு</p>
+            <p id="pen-extra-val" class="text-lg sm:text-xl font-extrabold text-pink-950 mt-1">₹25,00,000</p>
+          </div>
+        </div>
+
+        <div id="pen-note-box" class="rounded-2xl bg-slate-50 border border-slate-200 p-3 text-xs font-semibold text-slate-700"></div>
+      </div>
+
+      <!-- Full Comparison Table -->
+      <div class="glass-card rounded-3xl p-5 shadow-md">
+        <h3 class="text-base font-extrabold text-slate-900 mb-3">⚖️ OPS vs TN CPS vs TN TAPS vs மத்திய UPS vs NPS — முழு ஒப்பீடு</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-emerald-100 text-emerald-950">
+                <th class="p-2.5 rounded-tl-xl">அம்சம்</th>
+                <th class="p-2.5">பழைய பென்ஷன் (OPS)</th>
+                <th class="p-2.5">தமிழ்நாடு TAPS (2026)</th>
+                <th class="p-2.5">மத்திய அரசு UPS (2025)</th>
+                <th class="p-2.5 rounded-tr-xl">மத்திய NPS / பழைய TN CPS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="p-2.5 font-extrabold text-slate-800">அமல் தேதி</td>
+                <td class="p-2.5">TN: 01.04.2003-க்கு முன்<br/>மத்தியம்: 01.01.2004-க்கு முன்</td>
+                <td class="p-2.5 font-bold text-emerald-800">01.01.2026 முதல் (G.O. Ms. No. 07)</td>
+                <td class="p-2.5 font-bold text-indigo-800">01.04.2025 முதல்</td>
+                <td class="p-2.5">TN CPS: 01.04.2003<br/>NPS: 01.01.2004</td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="p-2.5 font-extrabold text-slate-800">ஊழியர் பங்களிப்பு</td>
+                <td class="p-2.5 font-bold text-emerald-700">இல்லை (0%)</td>
+                <td class="p-2.5">10% (மாதச் சம்பளம்)</td>
+                <td class="p-2.5">10% (Basic + DA)</td>
+                <td class="p-2.5">10% (Basic + DA)</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-extrabold text-slate-800">அரசு பங்களிப்பு</td>
+                <td class="p-2.5">100% அரசு பொறுப்பு</td>
+                <td class="p-2.5">மீதமுள்ள முழுத் தொகையும் மாநில அரசு</td>
+                <td class="p-2.5">18.5% (Basic + DA)</td>
+                <td class="p-2.5">NPS: 14% (மத்தியம்) / CPS: 10%</td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="p-2.5 font-extrabold text-slate-800">மாதாந்திர பென்ஷன்</td>
+                <td class="p-2.5 font-bold">கடைசி Basic-இல் 50% + DR</td>
+                <td class="p-2.5 font-bold text-emerald-800">கடைசி Basic + DA-இல் 50% (உறுதி)</td>
+                <td class="p-2.5 font-bold text-indigo-800">கடைசி 12 மாத சராசரி Basic-இல் 50% (25+ ஆ.) + DR</td>
+                <td class="p-2.5">சந்தை நிலவரம் சார்ந்தது (உறுதியில்லை)</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-extrabold text-slate-800">குடும்ப ஓய்வூதியம்</td>
+                <td class="p-2.5">உண்டு</td>
+                <td class="p-2.5 font-bold text-emerald-700">60% குடும்ப ஓய்வூதியம்</td>
+                <td class="p-2.5 font-bold text-indigo-700">60% குடும்ப ஓய்வூதியம்</td>
+                <td class="p-2.5">Annuity திட்டத்தைப் பொறுத்தது</td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="p-2.5 font-extrabold text-slate-800">DA / பணவீக்க உயர்வு</td>
+                <td class="p-2.5">6 மாதங்களுக்கு ஒருமுறை DR</td>
+                <td class="p-2.5">6 மாதங்களுக்கு ஒருமுறை DA/DR உயர்வு</td>
+                <td class="p-2.5">AICPI-IW அடிப்படையில் DR</td>
+                <td class="p-2.5">இல்லை</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-extrabold text-slate-800">சிறப்பு அம்சம்</td>
+                <td class="p-2.5">GPF &amp; Commutation வசதி</td>
+                <td class="p-2.5">₹25L Gratuity; முந்தைய CPS ஓய்வூதியர்களுக்கு கருணை ஓய்வூதியம்; G.O. 111 இடைக்காலத் தொகை</td>
+                <td class="p-2.5">₹10,000 குறைந்தபட்ச பென்ஷன் (10+ ஆ.); ஓய்வு மொத்தத் தொகை (Lump Sum)</td>
+                <td class="p-2.5">வரிச் சலுகை 80CCD(2) 14% வரை; UPS-இலிருந்து ஒருமுறை NPS-க்கு மாறும் வாய்ப்பு</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: 8TH PAY COMMISSION SIMULATOR -->
+    <!-- ========================================================= -->
+    <section id="panel-pay8" class="tab-panel hidden fade-in space-y-5">
+      <div class="rounded-3xl p-5 text-white shadow-lg" style="background: linear-gradient(135deg,#4f46e5,#9333ea,#ec4899);">
+        <span class="inline-block text-[11px] font-extrabold bg-white/20 px-3 py-0.5 rounded-full">📢 டிசம்பர் 2026 நிலவரம்</span>
+        <h2 class="text-xl font-extrabold mt-1.5">📈 8வது ஊதியக் குழு (8th Pay Commission) — நிலைமை &amp; கணிப்பு</h2>
+        <p class="text-xs sm:text-sm text-white/95 mt-1 leading-relaxed">
+          7வது ஊதியக் குழுவின் 10 ஆண்டு காலம் <strong>31 டிசம்பர் 2025</strong> உடன் முடிவடைந்தது. <strong>டிசம்பர் 2026 நிலவரப்படி அதிகாரப்பூர்வ Fitment Factor இன்னும் அறிவிக்கப்படவில்லை.</strong> கீழே உள்ள கால்குலேட்டர் பல்வேறு உத்தேச Fitment Factor (1.83x – 2.86x) சூழ்நிலைகளை ஒப்பிட்டுப் பார்க்க உதவும்.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 glass-card rounded-3xl p-5 shadow-md space-y-4">
+          <h3 class="text-base font-extrabold text-indigo-900">🎚️ உத்தேச சம்பள உயர்வு சிமுலேட்டர் (Illustrative Projection)</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label for="pc-basic" class="font-bold text-slate-700 block mb-1">தற்போதைய Basic Pay (₹)</label>
+              <input id="pc-basic" type="number" min="18000" max="250000" step="1000" value="47600" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-extrabold text-sm outline-none" />
+            </div>
+            <div>
+              <label for="pc-da" class="font-bold text-slate-700 block mb-1">தற்போதைய DA (%)</label>
+              <input id="pc-da" type="number" min="0" max="125" step="1" value="63" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-extrabold text-sm outline-none" />
+            </div>
+            <div>
+              <label for="pc-city" class="font-bold text-slate-700 block mb-1">நகர வகை (HRA)</label>
+              <select id="pc-city" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 font-bold text-xs sm:text-sm bg-white">
+                <option value="X">X-நகரம் (30% → 24%)</option>
+                <option value="Y" selected>Y-நகரம் (20% → 16%)</option>
+                <option value="Z">Z-நகரம் (10% → 8%)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1.5">
+              <label for="pc-fitment" class="text-xs sm:text-sm font-bold text-slate-700">உத்தேச Fitment Factor</label>
+              <span id="pc-fitment-val" class="text-base font-extrabold text-purple-700 bg-purple-100 px-3 py-0.5 rounded-xl">2.28x</span>
+            </div>
+            <input id="pc-fitment" type="range" min="1.80" max="3.00" step="0.01" value="2.28" class="w-full" />
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <button type="button" data-fit="1.83" class="fit-chip px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-xs font-bold text-slate-700">1.83x</button>
+              <button type="button" data-fit="2.00" class="fit-chip px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-xs font-bold text-slate-700">2.00x</button>
+              <button type="button" data-fit="2.28" class="fit-chip px-2.5 py-1 rounded-lg bg-purple-100 text-xs font-bold text-purple-800">2.28x</button>
+              <button type="button" data-fit="2.57" class="fit-chip px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-xs font-bold text-slate-700">2.57x (7th CPC)</button>
+              <button type="button" data-fit="2.86" class="fit-chip px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-xs font-bold text-slate-700">2.86x</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 text-center pt-1">
+            <div class="bg-slate-100 rounded-2xl p-3">
+              <p class="text-[11px] font-bold text-slate-600">தற்போதைய மொத்தம்</p>
+              <p id="pc-cur-gross" class="text-base font-extrabold text-slate-900 mt-0.5">₹0</p>
+            </div>
+            <div class="bg-indigo-100 rounded-2xl p-3">
+              <p class="text-[11px] font-bold text-indigo-800">புதிய Basic (0% DA)</p>
+              <p id="pc-new-basic" class="text-base font-extrabold text-indigo-950 mt-0.5">₹0</p>
+            </div>
+            <div class="bg-emerald-100 rounded-2xl p-3">
+              <p class="text-[11px] font-bold text-emerald-800">உத்தேச மாத உயர்வு</p>
+              <p id="pc-hike" class="text-base font-extrabold text-emerald-950 mt-0.5">+₹0</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-3xl p-5 shadow-md flex flex-col justify-between">
+          <h3 class="text-sm font-extrabold text-slate-700 mb-2">📊 தற்போதைய vs 8th CPC உத்தேச சம்பளம்</h3>
+          <div class="relative h-60">
+            <canvas id="pay8Chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8th CPC Key Facts -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-indigo-500 shadow-sm">
+          <h4 class="font-extrabold text-indigo-900 text-sm">🔄 DA பூஜ்ஜியத்திற்கு மீட்டமைப்பு</h4>
+          <p class="text-slate-700 mt-1 leading-relaxed">புதிய ஊதியக் குழு அமலாகும்போது, தற்போதைய DA அடிப்படைச் சம்பளத்துடன் இணைக்கப்பட்டு புதிய DA <strong>0%</strong>-இல் இருந்து மீண்டும் தொடங்கும்.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-pink-500 shadow-sm">
+          <h4 class="font-extrabold text-pink-900 text-sm">🏠 HRA கோரிக்கை &amp; விதி</h4>
+          <p class="text-slate-700 mt-1 leading-relaxed">7th CPC-இல் DA 50% தாண்டியதால் HRA 30%/20%/10% ஆனது. 8th CPC-க்கு ஊழியர் சங்கங்கள் (NC-JCM) 40%/35%/30% HRA கோரிக்கை வைத்துள்ளன.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-emerald-500 shadow-sm">
+          <h4 class="font-extrabold text-emerald-900 text-sm">🏛️ தமிழ்நாடு மாநில ஆசிரியர்களுக்கு?</h4>
+          <p class="text-slate-700 mt-1 leading-relaxed">மத்திய அரசு 8th CPC அறிவித்த பிறகு, தமிழ்நாடு அரசு தனியாக மாநில ஊதியக் குழு / அலுவலர் குழு அமைத்து மாநில ஆசிரியர்களுக்கான திருத்தத்தை அறிவிக்கும்.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: INCOME TAX CALCULATOR (FY 2025-26 & FY 2026-27) -->
+    <!-- ========================================================= -->
+    <section id="panel-tax" class="tab-panel hidden fade-in space-y-5">
+      <!-- Winner Banner -->
+      <div id="tax-winner-banner" class="rounded-3xl p-4 sm:p-5 text-white shadow-lg" style="background: linear-gradient(135deg,#059669,#0284c7);">
+        <p class="text-xs font-bold uppercase tracking-wider text-white/85">🧾 FY 2025-26 &amp; FY 2026-27 — உங்களுக்கு எது சிறந்தது?</p>
+        <p id="tax-winner-text" class="text-base sm:text-lg font-extrabold mt-1"></p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Tax Inputs -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-5 shadow-md space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">💰 உங்கள் வருமானம் &amp; விலக்குகளை உள்ளிடவும்</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="bg-indigo-50 p-3 rounded-2xl border border-indigo-200">
+              <label for="tx-salary" class="font-extrabold text-indigo-900 block mb-1">ஆண்டு மொத்த சம்பளம் (Gross Salary ₹)</label>
+              <input id="tx-salary" type="number" min="0" step="25000" value="1250000" class="w-full rounded-xl bg-white border border-indigo-200 px-3 py-2 font-extrabold text-base text-indigo-950 outline-none" />
+            </div>
+            <div class="bg-sky-50 p-3 rounded-2xl border border-sky-200">
+              <label for="tx-other" class="font-extrabold text-sky-900 block mb-1">வங்கி வட்டி / பிற வருமானம் (₹)</label>
+              <input id="tx-other" type="number" min="0" step="5000" value="20000" class="w-full rounded-xl bg-white border border-sky-200 px-3 py-2 font-extrabold text-base text-sky-950 outline-none" />
+            </div>
+          </div>
+
+          <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 text-xs">
+            <label for="tx-emp-nps" class="font-extrabold text-emerald-900 block mb-1">அரசு NPS பங்களிப்பு — Sec 80CCD(2) (இரு முறையிலும் கழிவு உண்டு)</label>
+            <input id="tx-emp-nps" type="number" min="0" step="5000" value="0" class="w-full rounded-xl bg-white border border-emerald-200 px-3 py-2 font-extrabold text-sm text-emerald-950 outline-none" />
+          </div>
+
+          <div class="border-t border-slate-200 pt-3">
+            <p class="text-xs font-extrabold text-purple-800 mb-2.5">📌 பழைய வரி முறைக்கான (Old Regime) கழிவுகள் மட்டும்:</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+              <div>
+                <label for="tx-80c" class="font-bold text-slate-600 block mb-1">Sec 80C (அதிகபட்சம் ₹1.5L)</label>
+                <input id="tx-80c" type="number" min="0" max="150000" step="5000" value="150000" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 font-bold" />
+              </div>
+              <div>
+                <label for="tx-80d" class="font-bold text-slate-600 block mb-1">Sec 80D மருத்துவ காப்பீடு</label>
+                <input id="tx-80d" type="number" min="0" max="100000" step="5000" value="25000" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 font-bold" />
+              </div>
+              <div>
+                <label for="tx-24b" class="font-bold text-slate-600 block mb-1">Sec 24(b) வீட்டுக் கடன் வட்டி</label>
+                <input id="tx-24b" type="number" min="0" max="200000" step="10000" value="150000" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 font-bold" />
+              </div>
+              <div>
+                <label for="tx-hra" class="font-bold text-slate-600 block mb-1">HRA &amp; பிற விலக்குகள்</label>
+                <input id="tx-hra" type="number" min="0" step="5000" value="60000" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 font-bold" />
+              </div>
+              <div class="col-span-2 sm:col-span-2">
+                <label for="tx-nps1b" class="font-bold text-slate-600 block mb-1">Sec 80CCD(1B) கூடுதல் NPS (அதிகபட்சம் ₹50,000)</label>
+                <input id="tx-nps1b" type="number" min="0" max="50000" step="5000" value="0" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 font-bold" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tax Results & Chart -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-3xl p-4 text-white shadow-md" style="background: linear-gradient(135deg,#059669,#10b981);">
+              <p class="text-[11px] font-bold text-white/85">புதிய வரி முறை (New)</p>
+              <p id="tx-new-total" class="text-2xl font-extrabold mt-1">₹0</p>
+              <p id="tx-new-taxable" class="text-[11px] text-white/90 mt-1">வரிக்குரியது: ₹0</p>
+              <p id="tx-new-note" class="text-[10px] font-bold bg-white/20 rounded-lg px-2 py-0.5 mt-1.5 inline-block">Std Ded: ₹75,000</p>
+            </div>
+            <div class="rounded-3xl p-4 text-white shadow-md" style="background: linear-gradient(135deg,#7c3aed,#ec4899);">
+              <p class="text-[11px] font-bold text-white/85">பழைய வரி முறை (Old)</p>
+              <p id="tx-old-total" class="text-2xl font-extrabold mt-1">₹0</p>
+              <p id="tx-old-taxable" class="text-[11px] text-white/90 mt-1">வரிக்குரியது: ₹0</p>
+              <p class="text-[10px] font-bold bg-white/20 rounded-lg px-2 py-0.5 mt-1.5 inline-block">Std Ded: ₹50,000</p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-4 shadow-md">
+            <h4 class="text-xs font-extrabold text-slate-700 mb-2">📊 புதிய vs பழைய வரி ஒப்பீடு (4% Cess உட்பட)</h4>
+            <div class="relative h-56">
+              <canvas id="taxChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tax Slabs Reference -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass-card rounded-3xl p-4 shadow-md">
+          <h4 class="text-sm font-extrabold text-emerald-900 mb-2">🟢 புதிய வரி முறை அடுக்குகள் (FY 2025-26 &amp; FY 2026-27)</h4>
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-emerald-100 text-emerald-950"><th class="p-2 rounded-tl-lg">வரிக்குரிய வருமானம்</th><th class="p-2 rounded-tr-lg">வரி விகிதம்</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 font-semibold">
+              <tr><td class="p-2">₹0 – ₹4,00,000</td><td class="p-2 text-emerald-700">0% (வரி இல்லை)</td></tr>
+              <tr><td class="p-2">₹4,00,001 – ₹8,00,000</td><td class="p-2">5%</td></tr>
+              <tr><td class="p-2">₹8,00,001 – ₹12,00,000</td><td class="p-2">10% (₹12L வரை 87A தள்ளுபடி!)</td></tr>
+              <tr><td class="p-2">₹12,00,001 – ₹16,00,000</td><td class="p-2">15%</td></tr>
+              <tr><td class="p-2">₹16,00,001 – ₹20,00,000</td><td class="p-2">20%</td></tr>
+              <tr><td class="p-2">₹20,00,001 – ₹24,00,000</td><td class="p-2">25%</td></tr>
+              <tr><td class="p-2">₹24,00,000-க்கு மேல்</td><td class="p-2 text-rose-700">30%</td></tr>
+            </tbody>
+          </table>
+          <p class="text-[11px] font-bold text-emerald-800 mt-2">✨ சம்பளதாரர்களுக்கு ₹75,000 Standard Deduction + Sec 87A (₹60,000 வரை) சேர்த்து <strong>₹12.75 லட்சம் வரை வரி ₹0!</strong></p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 shadow-md">
+          <h4 class="text-sm font-extrabold text-purple-900 mb-2">🟣 பழைய வரி முறை அடுக்குகள் (60 வயதுக்கு கீழ்)</h4>
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-purple-100 text-purple-950"><th class="p-2 rounded-tl-lg">வரிக்குரிய வருமானம்</th><th class="p-2 rounded-tr-lg">வரி விகிதம்</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 font-semibold">
+              <tr><td class="p-2">₹0 – ₹2,50,000</td><td class="p-2 text-emerald-700">0% (வரி இல்லை)</td></tr>
+              <tr><td class="p-2">₹2,50,001 – ₹5,00,000</td><td class="p-2">5% (₹5L வரை 87A தள்ளுபடி)</td></tr>
+              <tr><td class="p-2">₹5,00,001 – ₹10,00,000</td><td class="p-2">20%</td></tr>
+              <tr><td class="p-2">₹10,00,000-க்கு மேல்</td><td class="p-2 text-rose-700">30%</td></tr>
+            </tbody>
+          </table>
+          <p class="text-[11px] font-bold text-purple-800 mt-2">📌 அதிக வீட்டுக் கடன் வட்டி (₹2L), 80C (₹1.5L), HRA மற்றும் 80D இருப்பவர்களுக்கு மட்டுமே பழைய முறை சில நேரங்களில் லாபம் தரும்.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: ITR FILING STEP-BY-STEP GUIDE & CHECKLIST -->
+    <!-- ========================================================= -->
+    <section id="panel-itr" class="tab-panel hidden fade-in space-y-5">
+      <div class="glass-card rounded-3xl p-5 shadow-md space-y-4">
+        <h2 class="text-lg font-extrabold text-indigo-900">🧾 ஆசிரியர்கள் IT Return (ITR-1 Sahaj) தாக்கல் செய்யும் 6 எளிய படிகள்</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200">
+            <p class="font-extrabold text-indigo-900">1. Form 16 &amp; ஆவணங்களைச் சேகரிக்கவும்</p>
+            <p class="text-slate-700 mt-1 text-xs">பள்ளி / DDO / IFHRMS மூலம் Form 16 (Part A &amp; B), வங்கி சேமிப்பு/FD வட்டி சான்றிதழ் ஆகியவற்றைத் தயாராக வைக்கவும்.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
+            <p class="font-extrabold text-sky-900">2. AIS, TIS &amp; Form 26AS சரிபார்க்கவும்</p>
+            <p class="text-slate-700 mt-1 text-xs">incometax.gov.in இணையதளத்தில் உள்நுழைந்து, Form 16-இல் உள்ள TDS தொகையும் AIS/26AS தொகையும் ஒத்துப்போகிறதா எனச் சரிபார்க்கவும்.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <p class="font-extrabold text-emerald-900">3. சரியான ITR படிவத்தைத் தேர்ந்தெடுக்கவும்</p>
+            <p class="text-slate-700 mt-1 text-xs">சம்பளம் / பென்ஷன், ஒரு வீடு மற்றும் வங்கி வட்டி மட்டும் (மொத்தம் ₹50 லட்சத்திற்குள்) இருந்தால் <strong>ITR-1 (Sahaj)</strong> போதும்.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-200">
+            <p class="font-extrabold text-purple-900">4. New vs Old வரி முறையைத் தேர்வு செய்க</p>
+            <p class="text-slate-700 mt-1 text-xs">புதிய வரி முறை இயல்பாக (Default) இருக்கும். பழைய முறை லாபம் என்றால் ITR தாக்கல் செய்யும்போது விருப்பத்தை மாற்றிக்கொள்ளலாம்.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+            <p class="font-extrabold text-amber-900">5. வரி / Refund சரிபார்த்து Submit செய்க</p>
+            <p class="text-slate-700 mt-1 text-xs">கூடுதல் TDS பிடித்திருந்தால் Refund பெற வங்கிக் கணக்கு Pre-validate செய்யப்பட்டிருக்க வேண்டும்.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+            <p class="font-extrabold text-rose-900">6. 30 நாட்களுக்குள் e-Verify கட்டாயம்!</p>
+            <p class="text-slate-700 mt-1 text-xs">ஆதார் OTP மூலம் உடனடியாக e-Verify செய்தால் மட்டுமே ITR தாக்கல் முழுமையடையும்.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Checklist -->
+      <div class="glass-card rounded-3xl p-5 shadow-md space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-emerald-900">✅ ITR தாக்கல் தயார்நிலை செக்லிஸ்ட்</h3>
+          <span id="itr-chk-score" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">0 / 6</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="itr-chk-bar" class="h-full bg-gradient-to-r from-emerald-500 to-indigo-500 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div id="itr-chk-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: 2027 CALENDAR & LIVE CONFIG UPDATES -->
+    <!-- ========================================================= -->
+    <section id="panel-y2027" class="tab-panel hidden fade-in space-y-5">
+      <div class="rounded-3xl p-5 text-white shadow-lg" style="background: linear-gradient(135deg,#0f766e,#2563eb,#9333ea);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-block text-[11px] font-extrabold bg-white/20 px-3 py-0.5 rounded-full">📅 2027 ஆசிரியர் நிதி காலண்டர் &amp; அறிவிப்புகள்</span>
+          <span id="cfg-last-updated" class="text-[11px] font-extrabold bg-black/25 px-3 py-0.5 rounded-full">கடைசி அப்டேட்: டிசம்பர் 2026</span>
+        </div>
+        <h2 class="text-xl font-extrabold mt-2">2027-இல் ஆசிரியர்கள் கவனிக்க வேண்டிய முக்கிய தேதிகள் &amp; புதிய அப்டேட்கள்</h2>
+        <p class="text-xs sm:text-sm text-white/90 mt-1">
+          புதிய DA உயர்வு, மத்திய பட்ஜெட் 2027, 8வது ஊதியக் குழு அறிவிப்பு மற்றும் தமிழ்நாடு TAPS இறுதி விதிகள் வெளியாகும்போது, இந்தப் பக்கம் புதுப்பிக்கப்படும்.
+        </p>
+      </div>
+
+      <!-- Active Config Snapshot -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="glass-card rounded-2xl p-3.5 shadow-sm border-t-4 border-emerald-500">
+          <p class="text-[11px] font-bold text-slate-500">தற்போதைய DA %</p>
+          <p id="cfg-da-show" class="text-lg font-extrabold text-emerald-800 mt-0.5">63%</p>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5 shadow-sm border-t-4 border-indigo-500">
+          <p class="text-[11px] font-bold text-slate-500">8th CPC Fitment</p>
+          <p id="cfg-fit-show" class="text-lg font-extrabold text-indigo-800 mt-0.5">2.28x (உத்தேசம்)</p>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5 shadow-sm border-t-4 border-amber-500">
+          <p class="text-[11px] font-bold text-slate-500">புதிய முறை வரி ₹0 வரம்பு</p>
+          <p id="cfg-taxzero-show" class="text-lg font-extrabold text-amber-800 mt-0.5">₹12.75 லட்சம்</p>
+        </div>
+        <div class="glass-card rounded-2xl p-3.5 shadow-sm border-t-4 border-pink-500">
+          <p class="text-[11px] font-bold text-slate-500">Standard Deduction</p>
+          <p id="cfg-std-show" class="text-lg font-extrabold text-pink-800 mt-0.5">₹75,000</p>
+        </div>
+      </div>
+
+      <!-- Dynamic 2027 Updates Board -->
+      <div class="glass-card rounded-3xl p-5 shadow-md space-y-3">
+        <h3 class="text-base font-extrabold text-slate-900">⚡ 2027 புதிய அறிவிப்புகள் பலகை (Updates Board)</h3>
+        <div id="updates-2027-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- 2027 Key Dates Timeline -->
+      <div class="glass-card rounded-3xl p-5 shadow-md space-y-3">
+        <h3 class="text-base font-extrabold text-indigo-900">🗓️ 2027 முக்கிய நிதி காலண்டர் (ஆசிரியர்களுக்கான நினைவூட்டல்)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <span class="inline-block px-2 py-0.5 rounded-lg bg-emerald-600 text-white font-extrabold text-[10px]">ஜனவரி 2027</span>
+            <p class="font-extrabold text-emerald-950 mt-1.5">முதல் DA உயர்வு காலம் &amp; TAPS விதிகள்</p>
+            <p class="text-slate-700 mt-1">ஜனவரி 2027 அகவிலைப்படி (DA) உயர்வு மற்றும் தமிழ்நாடு TAPS இறுதி விதிமுறைகள் கண்காணிக்க வேண்டிய காலம்.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200">
+            <span class="inline-block px-2 py-0.5 rounded-lg bg-indigo-600 text-white font-extrabold text-[10px]">பிப்ரவரி 1, 2027</span>
+            <p class="font-extrabold text-indigo-950 mt-1.5">மத்திய பட்ஜெட் 2027 (FY 2027-28)</p>
+            <p class="text-slate-700 mt-1">புதிய வருமான வரி அடுக்குகள், Standard Deduction மற்றும் 8வது ஊதியக் குழு நிதி ஒதுக்கீடு அறிவிப்புகள்.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+            <span class="inline-block px-2 py-0.5 rounded-lg bg-rose-600 text-white font-extrabold text-[10px]">மார்ச் 31, 2027</span>
+            <p class="font-extrabold text-rose-950 mt-1.5">FY 2026-27 வரி சேமிப்பு கடைசி நாள்</p>
+            <p class="text-slate-700 mt-1">பழைய வரி முறை (Old Regime) தேர்வு செய்பவர்கள் 80C/80D முதலீடுகளை முடிக்க வேண்டிய இறுதி நாள்.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+            <span class="inline-block px-2 py-0.5 rounded-lg bg-amber-600 text-white font-extrabold text-[10px]">மே – ஜூன் 2027</span>
+            <p class="font-extrabold text-amber-950 mt-1.5">Form 16 &amp; AIS வெளியீடு</p>
+            <p class="text-slate-700 mt-1">FY 2026-27 (AY 2027-28) ஆண்டுக்கான Form 16 மற்றும் AIS/26AS சரிபார்க்க வேண்டிய காலம்.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-200">
+            <span class="inline-block px-2 py-0.5 rounded-lg bg-purple-600 text-white font-extrabold text-[10px]">ஜூலை 2027</span>
+            <p class="font-extrabold text-purple-950 mt-1.5">இரண்டாவது DA உயர்வு காலம்</p>
+            <p class="text-slate-700 mt-1">ஆண்டின் இரண்டாம் பாதி அகவிலைப்படி (DA) மற்றும் ஓய்வூதியர் DR உயர்வு எதிர்பார்க்கப்படும் காலம்.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
+            <span class="inline-block px-2 py-0.5 rounded-lg bg-sky-600 text-white font-extrabold text-[10px]">ஜூலை 31, 2027</span>
+            <p class="font-extrabold text-sky-950 mt-1.5">ITR-1 தாக்கல் கடைசி தேதி (AY 2027-28)</p>
+            <p class="text-slate-700 mt-1">சம்பளம் பெறும் ஆசிரியர்கள் அபராதம் இன்றி வருமான வரி கணக்கு (ITR) தாக்கல் செய்ய வேண்டிய வழக்கமான இறுதி நாள்.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: BENEFITS & SMART TIPS -->
+    <!-- ========================================================= -->
+    <section id="panel-tips" class="tab-panel hidden fade-in space-y-5">
+      <div class="glass-card rounded-3xl p-5 shadow-md">
+        <h2 class="text-lg font-extrabold text-slate-900 mb-3">💡 ஆசிரியர்களுக்கான முக்கிய நன்மைகள் &amp; ஸ்மார்ட் டிப்ஸ்</h2>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button type="button" data-tcat="all" class="tf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">அனைத்தும்</button>
+          <button type="button" data-tcat="pension" class="tf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-900">🏛️ பென்ஷன் (TAPS/UPS/OPS)</button>
+          <button type="button" data-tcat="pay8" class="tf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-100 text-purple-900">📈 8வது ஊதியக் குழு</button>
+          <button type="button" data-tcat="tax" class="tf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900">🧾 வருமான வரி &amp; ITR</button>
+        </div>
+        <div id="tips-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+    <footer class="mt-6 text-center text-[11px] text-slate-500 font-semibold px-2">
+      📌 குறிப்பு: இந்தக் கருவி டிசம்பர் 2026 நிலவரப்படியான தகவல்கள் மற்றும் வழிகாட்டிகளுடன் ஆசிரியர்களின் விழிப்புணர்வுக்காக உருவாக்கப்பட்டது. இறுதி ITR தாக்கல் மற்றும் அரசாணை விதிகளுக்கு அதிகாரப்பூர்வ அறிவிப்புகளைச் சரிபார்க்கவும்.
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 🔧 2027 விரைவு அப்டேட் பகுதி (EASY UPDATE CONFIG FOR BLOGGER)
+    // 2027-இல் புதிய DA %, 8th CPC Fitment Factor அல்லது Budget 2027 வரி மாற்றம்
+    // வந்தால், கீழே உள்ள இந்த எண்களை மட்டும் மாற்றினால் முழுப் பக்கமும் அப்டேட் ஆகும்!
+    // =========================================================================
+    const CONFIG_2027 = {
+      LAST_UPDATED: 'டிசம்பர் 2026',
+      CURRENT_DA_PERCENT: 63,            // புதிய DA % வந்தால் இங்கே மாற்றவும் (எ.கா: 66)
+      CPC8_DEFAULT_FITMENT: 2.28,        // அதிகாரப்பூர்வ Fitment Factor வந்தால் இங்கே மாற்றவும்
+      CPC8_IS_OFFICIAL: false,           // அதிகாரப்பூர்வமாக அறிவித்ததும் true என மாற்றவும்
+      NEW_REGIME_STD_DED: 75000,         // Budget 2027-இல் Standard Deduction மாறினால் மாற்றவும்
+      NEW_REGIME_REBATE_LIMIT: 1200000,  // Sec 87A வரி தள்ளுபடி வரம்பு (₹12 லட்சம்)
+      LATEST_2027_UPDATES: [
+        { date: 'ஜனவரி 2026', badge: 'அமல்', color: 'emerald', text: 'தமிழ்நாடு TAPS (G.O. Ms. No. 07) 01.01.2026 முதல் அமல் — 50% உறுதியான பென்ஷன் & ₹25L Gratuity.' },
+        { date: 'ஜூன்–செப் 2026', badge: 'ஆணை', color: 'sky', text: 'TN TAPS இடைக்கால ஓய்வூதியம் (G.O. Ms. No. 111) — 10+ ஆண்டு CPS ஓய்வூதியர்களுக்கு இடைக்கால மாதாந்திரத் தொகை.' },
+        { date: 'FY 2026-27 (AY 2027-28)', badge: 'வரி ₹0', color: 'amber', text: 'புதிய வரி முறையில் ₹12.75 லட்சம் வரை சம்பளத்திற்கு வருமான வரி ₹0 தொடர்கிறது.' },
+        { date: '2027 எதிர்பார்ப்பு', badge: 'விரைவில்', color: 'purple', text: 'மத்திய பட்ஜெட் 2027 (பிப்ரவரி 1), 8வது ஊதியக் குழு அறிக்கை & 2027 DA உயர்வு வந்தவுடன் இங்கே அப்டேட் செய்யப்படும்.' }
+      ]
+    };
+
+    (function () {
+      'use strict';
+
+      const fmtINR = (n) => '₹' + Math.round(Number.isFinite(n) ? n : 0).toLocaleString('en-IN');
+
+      function showToast(msg) {
+        const el = document.getElementById('toast-msg');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      // ---------- Tab Navigation ----------
+      const tabs = document.querySelectorAll('.main-tab');
+      const panels = document.querySelectorAll('.tab-panel');
+      let pay8ChartInst = null;
+      let taxChartInst = null;
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-tab');
+          tabs.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          panels.forEach((p) => {
+            if (p.id === 'panel-' + id) p.classList.remove('hidden');
+            else p.classList.add('hidden');
+          });
+          if (id === 'pay8') updatePay8();
+          if (id === 'tax') updateTax();
+        });
+      });
+
+      // ---------- TAB 1: PENSION ESTIMATOR ----------
+      ['pen-scheme', 'pen-basic', 'pen-da', 'pen-yrs'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updatePension);
+      });
+
+      function updatePension() {
+        const scheme = document.getElementById('pen-scheme').value;
+        const basic = Math.max(0, Number(document.getElementById('pen-basic').value) || 0);
+        const da = Math.max(0, Number(document.getElementById('pen-da').value) || 0);
+        const yrs = Math.max(0, Number(document.getElementById('pen-yrs').value) || 0);
+
+        let monthlyPen = 0, familyPen = 0, empContrib = 0;
+        let extraLbl = 'Gratuity உச்சவரம்பு', extraVal = '₹25,00,000';
+        let note = '';
+
+        if (scheme === 'taps') {
+          const basicPen = basic * 0.5;
+          monthlyPen = basicPen * (1 + da / 100);
+          familyPen = monthlyPen * 0.6;
+          empContrib = (basic * (1 + da / 100)) * 0.10;
+          extraLbl = 'Gratuity உச்சவரம்பு';
+          extraVal = '₹25,00,000';
+          note = '🏛️ தமிழ்நாடு TAPS (G.O. Ms. No. 07, 09.01.2026): கடைசி அடிப்படைச் சம்பளம் + DA-இல் 50% உறுதியான ஓய்வூதியம், 60% குடும்ப ஓய்வூதியம் மற்றும் 6 மாதத்திற்கு ஒருமுறை DA உயர்வு.';
+        } else if (scheme === 'taps_interim') {
+          if (yrs < 10) {
+            monthlyPen = 0; familyPen = 0;
+            note = '⚠️ G.O. Ms. No. 111 (16.06.2026) படி இடைக்கால மாதாந்திர ஓய்வூதியத்திற்கு குறைந்தது 10 ஆண்டு பணிக்காலம் அவசியம்.';
+          } else {
+            const baseInterim = yrs < 18 ? 10000 : Math.max(10000, basic * 0.30);
+            monthlyPen = baseInterim * (1 + da / 100);
+            familyPen = monthlyPen * 0.6;
+            note = '⏳ TN TAPS இடைக்காலத் தொகை (G.O. 111 & 11.09.2026 கடிதம்): 10–18 ஆண்டுக்கு ₹10,000 + DR; 18+ ஆண்டுக்கு 30% Basic (அல்லது ₹10,000 எது அதிகமோ) + DR. இறுதி TAPS விதிகள் வந்தவுடன் சரிசெய்யப்படும்.';
+          }
+          empContrib = 0;
+          extraLbl = 'வகை';
+          extraVal = 'இடைக்காலம்';
+        } else if (scheme === 'ops') {
+          const basicPen = basic * 0.5;
+          monthlyPen = basicPen * (1 + da / 100);
+          familyPen = (basic * 0.30) * (1 + da / 100);
+          empContrib = 0;
+          extraLbl = 'ஊழியர் பங்களிப்பு';
+          extraVal = '₹0 (இல்லை)';
+          note = '📜 பழைய ஓய்வூதியம் (OPS): ஊழியர் பங்களிப்பு இல்லை. வழக்கமான குடும்ப ஓய்வூதியம் 30% Basic + DR (சில ஆண்டுகள் மேம்படுத்தப்பட்ட 50% உண்டு).';
+        } else if (scheme === 'ups') {
+          empContrib = (basic * (1 + da / 100)) * 0.10;
+          if (yrs < 10) {
+            monthlyPen = 0; familyPen = 0;
+            extraLbl = 'ஓய்வு மொத்தத் தொகை';
+            extraVal = '₹0';
+            note = '⚠️ மத்திய அரசு UPS-இல் உறுதியான ஓய்வூதியம் பெற குறைந்தது 10 ஆண்டு பணிக்காலம் தேவை.';
+          } else {
+            const propBasic = yrs >= 25 ? basic * 0.5 : Math.max(10000, basic * 0.5 * (yrs / 25));
+            monthlyPen = propBasic * (1 + da / 100);
+            familyPen = monthlyPen * 0.6;
+            const completed6m = Math.floor(yrs * 2);
+            const lumpSum = 0.10 * (basic * (1 + da / 100)) * completed6m;
+            extraLbl = 'ஓய்வு Lump Sum (Gratuity தவிர)';
+            extraVal = fmtINR(lumpSum);
+            note = '🇮🇳 மத்திய அரசு UPS (01.04.2025): 25+ ஆண்டுக்கு 50% சராசரி Basic + DR; 10–25 ஆண்டுக்கு விகிதாச்சாரப் பென்ஷன் (குறைந்தபட்சம் ₹10,000). அரசு 18.5% பங்களிப்பு.';
+          }
+        }
+
+        document.getElementById('pen-monthly').textContent = fmtINR(monthlyPen);
+        document.getElementById('pen-family').textContent = fmtINR(familyPen);
+        document.getElementById('pen-contrib').textContent = fmtINR(empContrib);
+        document.getElementById('pen-extra-lbl').textContent = extraLbl;
+        document.getElementById('pen-extra-val').textContent = extraVal;
+        document.getElementById('pen-note-box').textContent = note;
+      }
+
+      // ---------- TAB 2: 8TH PAY COMMISSION SIMULATOR ----------
+      const elPcBasic = document.getElementById('pc-basic');
+      const elPcDa = document.getElementById('pc-da');
+      const elPcCity = document.getElementById('pc-city');
+      const elPcFit = document.getElementById('pc-fitment');
+
+      [elPcBasic, elPcDa, elPcCity, elPcFit].forEach((el) => el.addEventListener('input', updatePay8));
+      document.querySelectorAll('.fit-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          elPcFit.value = chip.getAttribute('data-fit');
+          updatePay8();
+        });
+      });
+
+      function updatePay8() {
+        const basic = Math.max(0, Number(elPcBasic.value) || 0);
+        const daPct = Math.max(0, Number(elPcDa.value) || 0);
+        const fit = Math.max(1, Number(elPcFit.value) || 1);
+        const city = elPcCity.value;
+
+        document.getElementById('pc-fitment-val').textContent = fit.toFixed(2) + 'x';
+
+        const curHraMap = { X: 30, Y: 20, Z: 10 };
+        const projHraMap = { X: 24, Y: 16, Z: 8 };
+
+        const curDaAmt = basic * (daPct / 100);
+        const curHraAmt = basic * (curHraMap[city] / 100);
+        const curGross = basic + curDaAmt + curHraAmt;
+
+        const newBasic = basic * fit;
+        const newHraAmt = newBasic * (projHraMap[city] / 100);
+        const newGross = newBasic + newHraAmt; // DA reset to 0%
+
+        const hike = newGross - curGross;
+        const hikePct = curGross > 0 ? ((hike / curGross) * 100).toFixed(1) : '0.0';
+
+        document.getElementById('pc-cur-gross').textContent = fmtINR(curGross);
+        document.getElementById('pc-new-basic').textContent = fmtINR(newBasic);
+        document.getElementById('pc-hike').textContent = (hike >= 0 ? '+' : '') + fmtINR(hike) + ` (${hikePct}%)`;
+
+        const ctx = document.getElementById('pay8Chart');
+        if (ctx && typeof Chart !== 'undefined') {
+          const vals = [Math.round(curGross), Math.round(newGross)];
+          if (pay8ChartInst) {
+            pay8ChartInst.data.datasets[0].data = vals;
+            pay8ChartInst.update();
+          } else {
+            pay8ChartInst = new Chart(ctx, {
+              type: 'bar',
+              data: {
+                labels: ['தற்போதைய 7th CPC (Basic+DA+HRA)', 'உத்தேச 8th CPC (New Basic+HRA)'],
+                datasets: [{
+                  label: 'மாத மொத்த சம்பளம் (₹)',
+                  data: vals,
+                  backgroundColor: ['#6366f1', '#10b981'],
+                  borderRadius: 10
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+              }
+            });
+          }
+        }
+      }
+
+      // ---------- TAB 3: INCOME TAX CALCULATOR ----------
+      ['tx-salary', 'tx-other', 'tx-emp-nps', 'tx-80c', 'tx-80d', 'tx-24b', 'tx-hra', 'tx-nps1b'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateTax);
+      });
+
+      function calcNewSlabTax(taxable) {
+        let tax = 0;
+        const bands = [
+          [400000, 0.00],
+          [800000, 0.05],
+          [1200000, 0.10],
+          [1600000, 0.15],
+          [2000000, 0.20],
+          [2400000, 0.25],
+          [Infinity, 0.30]
+        ];
+        let prev = 0;
+        for (const [limit, rate] of bands) {
+          if (taxable > prev) {
+            tax += (Math.min(taxable, limit) - prev) * rate;
+            prev = limit;
+          }
+        }
+        return tax;
+      }
+
+      function calcOldSlabTax(taxable) {
+        let tax = 0;
+        if (taxable > 250000) tax += Math.min(250000, taxable - 250000) * 0.05;
+        if (taxable > 500000) tax += Math.min(500000, taxable - 500000) * 0.20;
+        if (taxable > 1000000) tax += (taxable - 1000000) * 0.30;
+        return tax;
+      }
+
+      function updateTax() {
+        const sal = Math.max(0, Number(document.getElementById('tx-salary').value) || 0);
+        const oth = Math.max(0, Number(document.getElementById('tx-other').value) || 0);
+        const empNps = Math.max(0, Number(document.getElementById('tx-emp-nps').value) || 0);
+        const d80c = Math.min(150000, Math.max(0, Number(document.getElementById('tx-80c').value) || 0));
+        const d80d = Math.max(0, Number(document.getElementById('tx-80d').value) || 0);
+        const d24b = Math.min(200000, Math.max(0, Number(document.getElementById('tx-24b').value) || 0));
+        const dHra = Math.max(0, Number(document.getElementById('tx-hra').value) || 0);
+        const dNps1b = Math.min(50000, Math.max(0, Number(document.getElementById('tx-nps1b').value) || 0));
+
+        const gross = sal + oth;
+
+        // New Tax Regime (powered by CONFIG_2027)
+        const stdNew = sal > 0 ? Math.min(CONFIG_2027.NEW_REGIME_STD_DED, sal) : 0;
+        const taxableNew = Math.max(0, gross - stdNew - empNps);
+        let newTaxBase = calcNewSlabTax(taxableNew);
+        let newNote = 'Std Ded: ' + fmtINR(CONFIG_2027.NEW_REGIME_STD_DED);
+        if (taxableNew <= CONFIG_2027.NEW_REGIME_REBATE_LIMIT) {
+          newTaxBase = 0;
+          newNote = '🎉 Sec 87A தள்ளுபடி — வரி ₹0!';
+        } else {
+          const excess = taxableNew - CONFIG_2027.NEW_REGIME_REBATE_LIMIT;
+          if (newTaxBase > excess) {
+            newTaxBase = excess;
+            newNote = '✨ Marginal Relief பொருந்தும்';
+          }
+        }
+        const newTotal = newTaxBase * 1.04;
+
+        // Old Tax Regime
+        const stdOld = sal > 0 ? Math.min(50000, sal) : 0;
+        const taxableOld = Math.max(0, gross - stdOld - empNps - d80c - d80d - d24b - dHra - dNps1b);
+        let oldTaxBase = calcOldSlabTax(taxableOld);
+        if (taxableOld <= 500000) oldTaxBase = 0;
+        const oldTotal = oldTaxBase * 1.04;
+
+        document.getElementById('tx-new-total').textContent = fmtINR(newTotal);
+        document.getElementById('tx-new-taxable').textContent = 'வரிக்குரியது: ' + fmtINR(taxableNew);
+        document.getElementById('tx-new-note').textContent = newNote;
+
+        document.getElementById('tx-old-total').textContent = fmtINR(oldTotal);
+        document.getElementById('tx-old-taxable').textContent = 'வரிக்குரியது: ' + fmtINR(taxableOld);
+
+        const banner = document.getElementById('tax-winner-banner');
+        const winTxt = document.getElementById('tax-winner-text');
+        const diff = Math.abs(newTotal - oldTotal);
+        if (newTotal === 0 && oldTotal === 0) {
+          winTxt.textContent = '🎉 இரண்டு முறையிலும் உங்களுக்கு வருமான வரி ₹0! (புதிய முறை எளிமையானது — ஆதாரங்கள் தேவையில்லை)';
+          banner.style.background = 'linear-gradient(135deg,#059669,#0d9488)';
+        } else if (newTotal <= oldTotal) {
+          winTxt.textContent = `🟢 புதிய வரி முறை (New Regime) சிறந்தது! பழைய முறையை விட ${fmtINR(diff)} வரி மிச்சமாகும்.`;
+          banner.style.background = 'linear-gradient(135deg,#059669,#0284c7)';
+        } else {
+          winTxt.textContent = `🟣 பழைய வரி முறை (Old Regime) சிறந்தது! புதிய முறையை விட ${fmtINR(diff)} வரி மிச்சமாகும்.`;
+          banner.style.background = 'linear-gradient(135deg,#7c3aed,#db2777)';
+        }
+
+        const ctx = document.getElementById('taxChart');
+        if (ctx && typeof Chart !== 'undefined') {
+          const vals = [Math.round(newTotal), Math.round(oldTotal)];
+          if (taxChartInst) {
+            taxChartInst.data.datasets[0].data = vals;
+            taxChartInst.update();
+          } else {
+            taxChartInst = new Chart(ctx, {
+              type: 'bar',
+              data: {
+                labels: ['புதிய வரி முறை (New)', 'பழைய வரி முறை (Old)'],
+                datasets: [{
+                  label: 'செலுத்த வேண்டிய வரி (₹)',
+                  data: vals,
+                  backgroundColor: ['#10b981', '#a855f7'],
+                  borderRadius: 10
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+              }
+            });
+          }
+        }
+      }
+
+      // ---------- TAB 4: ITR CHECKLIST ----------
+      const itrChecks = [
+        'பள்ளி / IFHRMS-இலிருந்து Form 16 (Part A & B) பதிவிறக்கம் செய்தேனா?',
+        'AIS, TIS மற்றும் Form 26AS-இல் TDS சரியாக உள்ளதா எனப் பார்த்தேனா?',
+        'வங்கி சேமிப்பு மற்றும் FD வட்டி வருமானத்தைச் சேர்த்தேனா?',
+        'New vs Old வரி முறையில் எதில் குறைந்த வரி என ஒப்பிட்டேனா?',
+        'Refund வர வங்கிக் கணக்கு Pre-validate செய்யப்பட்டுள்ளதா?',
+        'ITR தாக்கல் செய்ததும் ஆதார் OTP மூலம் e-Verify செய்தேனா?'
+      ];
+      const itrState = itrChecks.map(() => false);
+      const itrWrap = document.getElementById('itr-chk-list');
+      itrWrap.innerHTML = itrChecks.map((txt, i) => `
+        <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-emerald-50/60 transition">
+          <input type="checkbox" data-ichk="${i}" class="mt-0.5 w-4 h-4 accent-emerald-600" />
+          <span class="font-semibold text-slate-700">${txt}</span>
+        </label>
+      `).join('');
+      itrWrap.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          itrState[Number(cb.getAttribute('data-ichk'))] = cb.checked;
+          const done = itrState.filter(Boolean).length;
+          document.getElementById('itr-chk-score').textContent = `${done} / ${itrChecks.length}`;
+          document.getElementById('itr-chk-bar').style.width = `${(done / itrChecks.length) * 100}%`;
+          if (done === itrChecks.length) showToast('🎉 ITR தாக்கல் செய்ய நீங்கள் முழுமையாகத் தயார்!');
+        });
+      });
+
+      // ---------- TAB 5: TIPS & BENEFITS ----------
+      const allTips = [
+        { cat: 'pension', icon: '🏛️', cls: 'border-emerald-500 bg-emerald-50/70', title: 'தமிழ்நாடு TAPS-இன் மிகப்பெரிய நன்மை', text: 'CPS-இல் இருந்த நிச்சயமற்ற தன்மை நீங்கி, 01.01.2026 முதல் கடைசி Basic + DA-இல் 50% உறுதியான ஓய்வூதியம், 60% குடும்ப ஓய்வூதியம் மற்றும் ₹25 லட்சம் வரை Gratuity கிடைக்கிறது.' },
+        { cat: 'pension', icon: '🇮🇳', cls: 'border-indigo-500 bg-indigo-50/70', title: 'மத்திய அரசு UPS vs NPS தேர்வு', text: 'சந்தை அபாயம் இல்லாமல் உறுதியான 50% பென்ஷன் + DR + ஓய்வு Lump Sum வேண்டுவோர் UPS-ஐப் பயன்படுத்துவர். UPS-இல் இருந்து ஒருமுறை NPS-க்கு மாறும் வாய்ப்பும் (ஓய்வுக்கு 1 ஆண்டு முன்) உள்ளது.' },
+        { cat: 'tax', icon: '🎉', cls: 'border-amber-500 bg-amber-50/70', title: '₹12.75 லட்சம் வரை வரி ₹0 (New Regime)', text: 'FY 2025-26 மற்றும் FY 2026-27-இல் புதிய வரி முறையில் ₹75,000 Standard Deduction + Sec 87A (₹60,000 வரை தள்ளுபடி) மூலம் ₹12.75 லட்சம் வரை சம்பளம் பெறும் ஆசிரியர்களுக்கு வரி சுழியம்!' },
+        { cat: 'tax', icon: '🔄', cls: 'border-pink-500 bg-pink-50/70', title: 'ஆண்டுதோறும் வரி முறையை மாற்றலாம்', text: 'சம்பளம் பெறும் ஆசிரியர்கள் DDO-விடம் ஒரு முறையைத் தெரிவித்திருந்தாலும், ITR தாக்கல் செய்யும்போது New அல்லது Old முறையை எது லாபமோ அதைத் தேர்வு செய்யலாம்.' },
+        { cat: 'pay8', icon: '📈', cls: 'border-purple-500 bg-purple-50/70', title: '8th CPC அரியர்ஸ் & Section 89(1) வரி நிவாரணம்', text: 'ஊதியக் குழு நிலுவைத் தொகை (Arrears) மொத்தமாகக் கிடைக்கும்போது வரி அடுக்கு உயர்ந்தால், Form 10E மூலம் Section 89(1) வரி நிவாரணம் கோரலாம்.' },
+        { cat: 'tax', icon: '🏦', cls: 'border-sky-500 bg-sky-50/70', title: 'அரசு NPS 14% கழிவு — புதிய முறையிலும் உண்டு!', text: 'புதிய வரி முறையில் 80C இல்லாவிட்டாலும், அரசு செலுத்தும் NPS பங்களிப்புக்கு Section 80CCD(2)-இன் கீழ் 14% வரை வரி விலக்கு பெற முடியும்.' }
+      ];
+
+      function renderTips(cat) {
+        const list = cat === 'all' ? allTips : allTips.filter((t) => t.cat === cat);
+        document.getElementById('tips-cards-grid').innerHTML = list.map((t) => `
+          <div class="rounded-2xl p-4 border-l-4 ${t.cls} shadow-sm">
+            <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5"><span>${t.icon}</span><span>${t.title}</span></h4>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">${t.text}</p>
+          </div>
+        `).join('');
+      }
+
+      document.querySelectorAll('.tf-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tf-btn').forEach((b) => {
+            b.classList.remove('bg-indigo-600', 'text-white');
+            b.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          btn.classList.remove('bg-slate-100', 'text-slate-700');
+          btn.classList.add('bg-indigo-600', 'text-white');
+          renderTips(btn.getAttribute('data-tcat'));
+        });
+      });
+
+      // Apply CONFIG_2027 defaults & render 2027 board
+      elPcDa.value = CONFIG_2027.CURRENT_DA_PERCENT;
+      elPcFit.value = CONFIG_2027.CPC8_DEFAULT_FITMENT;
+      document.getElementById('cfg-last-updated').textContent = 'கடைசி அப்டேட்: ' + CONFIG_2027.LAST_UPDATED;
+      document.getElementById('cfg-da-show').textContent = CONFIG_2027.CURRENT_DA_PERCENT + '%';
+      document.getElementById('cfg-fit-show').textContent = CONFIG_2027.CPC8_DEFAULT_FITMENT.toFixed(2) + 'x' + (CONFIG_2027.CPC8_IS_OFFICIAL ? ' (அதிகாரப்பூர்வம்)' : ' (உத்தேசம்)');
+      document.getElementById('cfg-taxzero-show').textContent = fmtINR(CONFIG_2027.NEW_REGIME_REBATE_LIMIT + CONFIG_2027.NEW_REGIME_STD_DED);
+      document.getElementById('cfg-std-show').textContent = fmtINR(CONFIG_2027.NEW_REGIME_STD_DED);
+
+      const badgeMap = {
+        emerald: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        sky: 'bg-sky-100 text-sky-800 border-sky-200',
+        amber: 'bg-amber-100 text-amber-900 border-amber-200',
+        purple: 'bg-purple-100 text-purple-800 border-purple-200'
+      };
+      document.getElementById('updates-2027-list').innerHTML = CONFIG_2027.LATEST_2027_UPDATES.map((u) => `
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="px-2 py-0.5 rounded-lg border font-extrabold ${badgeMap[u.color] || badgeMap.emerald}">${u.badge}</span>
+            <span class="font-extrabold text-slate-600">${u.date}</span>
+          </div>
+          <p class="font-semibold text-slate-800 leading-relaxed">${u.text}</p>
+        </div>
+      `).join('');
+
+      // Init
+      updatePension();
+      updatePay8();
+      updateTax();
+      renderTips('all');
+    })();
+  </script>
+<script>
+(function(){var b=document.getElementById('teacher-finance-hub');
+setInterval(function(){parent.postMessage({tfHeight:Math.ceil(b.getBoundingClientRect().height)+4},'*');},500);})();
+</script>
+</body>
+</html>
