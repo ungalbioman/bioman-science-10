@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+<meta name="color-scheme" content="only light">
+<style>:root{color-scheme:only light}html{background:#f1f5f9}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>பத்தாம் வகுப்பு அறிவியல் மெய்நிகர் ஆய்வகம்</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --lab-bg: #fffdf5;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #1e293b;
+      --blue: #0284c7;
+      --indigo: #4338ca;
+      --green: #15803d;
+      --amber: #d97706;
+      --red: #dc2626;
+      --purple: #7e22ce;
+      --rose: #be123c;
+      --shadow: 0 5px 0 #1e293b;
+      --font: 'Noto Sans Tamil', 'Latha', 'Nirmala UI', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      background-image: radial-gradient(rgba(15,23,42,0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(90deg, #0f172a, #1e293b);
+      color: #fff;
+      border-bottom: 4px solid #f59e0b;
+      padding: 10px 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #4338ca);
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 3px 0 #020617;
+    }
+    .brand h1 { font-size: 16px; font-weight: 800; color: #fde047; line-height: 1.2; }
+    .brand p { font-size: 11px; color: #cbd5e1; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tbtn {
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 2px solid #fff;
+      background: #334155;
+      color: #fff;
+      cursor: pointer;
+    }
+    .tbtn:hover { background: #475569; }
+    .prog-pill {
+      background: #15803d;
+      border: 2px solid #86efac;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    main#app {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 14px 36px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #fffdf0, #e0f2fe);
+      border: 3px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .hero h2 { font-size: clamp(20px, 3vw, 30px); font-weight: 900; margin-bottom: 6px; }
+    .hero p { font-size: 14px; color: var(--muted); max-width: 780px; margin: 0 auto 14px; }
+    .pbar-wrap {
+      max-width: 460px;
+      height: 18px;
+      margin: 0 auto 14px;
+      background: #e2e8f0;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .pbar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #16a34a, #f59e0b);
+      transition: width 0.4s ease;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .pill {
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--border);
+    }
+    .pill.active { background: #4338ca; color: #fff; }
+
+    /* Cards */
+    .sub-sec { margin-bottom: 26px; }
+    .sub-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 3px solid var(--border);
+    }
+    .sub-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      font-family: var(--font);
+      text-align: left;
+      background: #fff;
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 9px 0 var(--border); background: #fffef2; }
+    .card:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--border); }
+    .card.done { border-color: var(--green); background: #f0fdf4; box-shadow: 0 5px 0 var(--green); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .c-emoji {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+    .badge-num {
+      background: #0f172a;
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+    .badge-done {
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #16a34a;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin-left: 4px;
+    }
+    .card h4 { font-size: 14px; font-weight: 800; line-height: 1.35; }
+    .card-cta { margin-top: auto; font-size: 12px; font-weight: 800; color: #0284c7; }
+
+    .c-physics { background: #0284c7; }
+    .c-chemistry { background: #7e22ce; }
+    .c-botany { background: #15803d; }
+    .c-zoology { background: #be123c; }
+
+    /* Experiment Shell */
+    .exp-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 2.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 3px 0 #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(0.95); }
+    .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #0f172a; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .btn-blue { background: #0284c7; color: #fff; }
+    .btn-indigo { background: #4338ca; color: #fff; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-amber { background: #f59e0b; color: #0f172a; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-purple { background: #7e22ce; color: #fff; }
+
+    .exp-shell {
+      background: var(--lab-bg);
+      border: 3px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .exp-title { font-size: clamp(18px, 2.5vw, 24px); font-weight: 900; margin-top: 6px; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+    .meta-box {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    .meta-box h3 { font-size: 12px; font-weight: 800; color: var(--blue); margin-bottom: 3px; }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+    .stage {
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+      position: relative;
+      box-shadow: inset 0 4px 12px rgba(15,23,42,0.08);
+    }
+    .controls {
+      background: #f8fafc;
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .controls h3 {
+      font-size: 14px;
+      font-weight: 900;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 6px;
+    }
+    .status-pill {
+      margin-top: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #e0f2fe;
+      color: #075985;
+      border: 2px solid #0284c7;
+      text-align: center;
+    }
+    .status-pill.ok { background: #dcfce7; color: #166534; border-color: #16a34a; }
+    .status-pill.warn { background: #fef3c7; color: #92400e; border-color: #d97706; }
+
+    /* Sliders */
+    .s-group {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+    .s-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 5px; }
+    .s-val {
+      font-family: 'Courier New', monospace;
+      font-weight: 900;
+      color: #4338ca;
+      background: #eef2ff;
+      border: 1.5px solid #a5b4fc;
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+    input[type="range"].sl {
+      width: 100%;
+      accent-color: #0284c7;
+      cursor: pointer;
+    }
+
+    /* Tables & Boxes */
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+    table.obs { width: 100%; border-collapse: collapse; font-size: 13px; text-align: center; }
+    table.obs th { background: #0f172a; color: #fde047; padding: 8px; border: 1px solid #334155; }
+    table.obs td { padding: 7px 8px; border: 1px solid #cbd5e1; font-weight: 600; }
+
+    .calc-box {
+      background: #eff6ff;
+      border: 2.5px solid #0284c7;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .calc-box h3 { font-size: 14px; font-weight: 900; color: #0369a1; margin-bottom: 4px; }
+    .conc-box {
+      background: #f0fdf4;
+      border: 3px solid #15803d;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .conc-box h3 { font-size: 14px; font-weight: 900; color: #166534; margin-bottom: 4px; }
+    .conc-box p { font-size: 14px; font-weight: 700; color: #14532d; }
+
+    /* Quiz Notes */
+    .note-btn {
+      font-family: var(--font);
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .note-btn.sel { border-color: #0284c7; background: #e0f2fe; }
+    .note-btn.right { border-color: #16a34a; background: #dcfce7; color: #166534; }
+    .note-btn.wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+
+    /* Animations */
+    @keyframes rise {
+      0% { transform: translateY(0); opacity: 0.95; }
+      100% { transform: translateY(-95px); opacity: 0; }
+    }
+    .anim-rise { animation: rise 1.6s infinite ease-in; }
+
+    @keyframes flicker {
+      0%, 100% { transform: scaleY(1) rotate(-2deg); }
+      50% { transform: scaleY(1.18) rotate(2deg); }
+    }
+    .anim-flame { transform-box: fill-box; transform-origin: bottom center; animation: flicker 0.16s infinite alternate; }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.06); }
+      45% { transform: scale(0.98); }
+      65% { transform: scale(1.04); }
+    }
+    .anim-heart { transform-box: fill-box; transform-origin: center; animation: heartbeat 1.1s infinite ease-in-out; }
+
+    @keyframes dropFall {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(62px); opacity: 0.2; }
+    }
+    .anim-drop { animation: dropFall 0.55s ease-in forwards; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 62px;
+      right: 14px;
+      z-index: 999;
+      background: #0f172a;
+      color: #fde047;
+      border: 3px solid #22c55e;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      display: none;
+      max-width: 320px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    footer.site-footer {
+      margin-top: auto;
+      background: #0f172a;
+      color: #fde047;
+      border-top: 4px solid #f59e0b;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .col { display: flex; flex-direction: column; gap: 8px; }
+    .hidden { display: none !important; }
+    .w-full { width: 100%; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-badge">🔬</div>
+        <div>
+          <h1>பத்தாம் வகுப்பு அறிவியல் மெய்நிகர் ஆய்வகம்</h1>
+          <p>3D-பாணி ஊடாடும் செய்முறை தேர்வு கையேடு &bull; 14 செய்முறைகள்</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="tbtn" onclick="goHome()">🏠 முகப்பு</button>
+        <button class="tbtn" id="soundBtn" onclick="toggleSound()">🔊 ஒலி: ON</button>
+        <div class="prog-pill" id="progPill">🏆 0 / 14 நிறைவு</div>
+      </div>
+    </div>
+    <div class="credit"><span>Original by : மீனா சாமிநாதன்</span><span>Adapted by : Bioman, P.G. Assistant, KAMAK HSS, Krishnaperi</span></div>
+  </header>
+
+  <main id="app"></main>
+  <div id="toast"></div>
+
+  <footer class="site-footer">
+    <div class="credit"><span>Original by : மீனா சாமிநாதன்</span><span>Adapted by : Bioman, P.G. Assistant, KAMAK HSS, Krishnaperi</span></div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       WEB AUDIO API SOUND ENGINE
+       ===================================================================== */
+    let soundOn = true;
+    let audioCtx = null;
+
+    function getAudio() {
+      if (!soundOn) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function sfx(type) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      try {
+        const t = ctx.currentTime;
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        if (type === 'click') {
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(520, t);
+          o.frequency.exponentialRampToValueAtTime(260, t + 0.06);
+          g.gain.setValueAtTime(0.08, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
+          o.start(t); o.stop(t + 0.07);
+        } else if (type === 'wire') {
+          o.type = 'square';
+          o.frequency.setValueAtTime(320, t);
+          o.frequency.exponentialRampToValueAtTime(880, t + 0.07);
+          g.gain.setValueAtTime(0.05, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+          o.start(t); o.stop(t + 0.09);
+        } else if (type === 'drop') {
+          o.type = 'sine';
+          o.frequency.setValueAtTime(750, t);
+          o.frequency.exponentialRampToValueAtTime(280, t + 0.12);
+          g.gain.setValueAtTime(0.09, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+          o.start(t); o.stop(t + 0.14);
+        } else if (type === 'bubble') {
+          o.type = 'sine';
+          o.frequency.setValueAtTime(260, t);
+          o.frequency.exponentialRampToValueAtTime(780, t + 0.1);
+          g.gain.setValueAtTime(0.07, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+          o.start(t); o.stop(t + 0.12);
+        } else if (type === 'flame') {
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(140, t);
+          o.frequency.linearRampToValueAtTime(90, t + 0.18);
+          g.gain.setValueAtTime(0.06, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+          o.start(t); o.stop(t + 0.21);
+        } else if (type === 'focus') {
+          o.type = 'sine';
+          o.frequency.setValueAtTime(440, t);
+          o.frequency.exponentialRampToValueAtTime(660, t + 0.04);
+          g.gain.setValueAtTime(0.04, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+          o.start(t); o.stop(t + 0.05);
+        } else if (type === 'chime') {
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(523.25, t);
+          o.frequency.setValueAtTime(659.25, t + 0.09);
+          o.frequency.setValueAtTime(783.99, t + 0.18);
+          g.gain.setValueAtTime(0.09, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+          o.start(t); o.stop(t + 0.38);
+        } else if (type === 'err') {
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(180, t);
+          o.frequency.linearRampToValueAtTime(130, t + 0.14);
+          g.gain.setValueAtTime(0.07, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+          o.start(t); o.stop(t + 0.17);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊 ஒலி: ON' : '🔇 ஒலி: OFF';
+      if (soundOn) sfx('click');
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    /* =====================================================================
+       STATE & EXPERIMENTS METADATA
+       ===================================================================== */
+    let doneSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem('tn10_lab_v3') || '[]');
+      if (Array.isArray(saved)) doneSet = new Set(saved);
+    } catch (e) {}
+
+    let activeFilter = 'all';
+
+    function updateProg() {
+      const el = document.getElementById('progPill');
+      if (el) el.textContent = `🏆 ${doneSet.size} / 14 நிறைவு`;
+    }
+
+    function markDone(id) {
+      if (!doneSet.has(id)) {
+        doneSet.add(id);
+        try { localStorage.setItem('tn10_lab_v3', JSON.stringify(Array.from(doneSet))); } catch (e) {}
+        updateProg();
+      }
+      sfx('chime');
+      toast(`செய்முறை ${id} வெற்றிகரமாக நிறைவுற்றது! ✓`);
+      const b = document.getElementById('done-btn-' + id);
+      if (b) { b.textContent = '✓ நிறைவு'; b.className = 'btn btn-green'; }
+    }
+
+    const SUBJECTS = [
+      { id: 'physics', name: 'இயற்பியல்', full: 'இயற்பியல் (Physics)', icon: '⚡', cls: 'c-physics' },
+      { id: 'chemistry', name: 'வேதியியல்', full: 'வேதியியல் (Chemistry)', icon: '🧪', cls: 'c-chemistry' },
+      { id: 'botany', name: 'தாவரவியல்', full: 'உயிரி - தாவரவியல் (Botany)', icon: '🌿', cls: 'c-botany' },
+      { id: 'zoology', name: 'விலங்கியல்', full: 'உயிரி - விலங்கியல் (Zoology)', icon: '🫀', cls: 'c-zoology' }
+    ];
+
+    const EXPS = [
+      { id: 1, subject: 'physics', icon: '⚖️', title: 'திருப்புத் திறன்களின் தத்துவத்தைப் பயன்படுத்தி ஒரு பொருளின் எடையைக் காணல்' },
+      { id: 2, subject: 'physics', icon: '🔍', title: 'குவிலென்சின் குவியத் தொலைவைக் காணல் (தொலை பொருள் & u-v முறை)' },
+      { id: 3, subject: 'physics', icon: '🔌', title: 'மின்தடை எண் காணல் (மின்சுற்று, V-I வரைபடம் & திருகு அளவி)' },
+      { id: 4, subject: 'chemistry', icon: '🌡️', title: 'வெப்ப உமிழ்வினை / வெப்ப கொள்வினை கண்டறிதல்' },
+      { id: 5, subject: 'chemistry', icon: '🧂', title: 'உப்பின் கரைதிறனைக் கண்டறிதல் (தெவிட்டிய / தெவிட்டாத கரைசல்)' },
+      { id: 6, subject: 'chemistry', icon: '🔥', title: 'உப்பின் நீரேற்றத்தினைக் கண்டறிதல் (CuSO₄·5H₂O)' },
+      { id: 7, subject: 'chemistry', icon: '💧', title: 'அமிலமா அல்லது காரமா என்பதைக் கண்டறிதல் (சொட்டுக்குழாய் ஆய்வு)' },
+      { id: 8, subject: 'botany', icon: '🫧', title: 'ஒளிச்சேர்க்கை - சோதனைக்குழாய் மற்றும் புனல் ஆய்வு (ஹைட்ரில்லா)' },
+      { id: 9, subject: 'botany', icon: '🌺', title: 'மலரின் பாகங்கள் (செம்பருத்திப் பூ பிரித்தல்)' },
+      { id: 10, subject: 'botany', icon: '🧬', title: 'ஓங்குதன்மை விதியை அறிதல் (மெண்டல் ஒருபண்பு கலப்பு)' },
+      { id: 11, subject: 'botany', icon: '🔬', title: 'இருவித்திலைத் தாவரத் தண்டு மற்றும் வேரின் குறுக்கு வெட்டுத் தோற்றம்' },
+      { id: 12, subject: 'zoology', icon: '🫀', title: 'மாதிரிகளைக் கண்டறிதல் (மனித இதயம் & மனித மூளை)' },
+      { id: 13, subject: 'zoology', icon: '🩸', title: 'இரத்தச் செல்களை அடையாளம் காணுதல் (RBC & WBC)' },
+      { id: 14, subject: 'zoology', icon: '🦋', title: 'நாளமில்லாச் சுரப்பிகளை அடையாளம் காணுதல் (தைராய்டு & கணையம்)' }
+    ];
+
+    /* =====================================================================
+       HOME PAGE
+       ===================================================================== */
+    function setFilter(f) { activeFilter = f; sfx('click'); goHome(false); }
+
+    function goHome(play = true) {
+      if (play) sfx('click');
+      const pct = Math.round((doneSet.size / 14) * 100);
+      let pills = `<button class="pill ${activeFilter === 'all' ? 'active' : ''}" onclick="setFilter('all')">அனைத்தும் (14)</button>`;
+      SUBJECTS.forEach(s => {
+        const cnt = EXPS.filter(e => e.subject === s.id).length;
+        pills += `<button class="pill ${activeFilter === s.id ? 'active' : ''}" onclick="setFilter('${s.id}')">${s.icon} ${s.name} (${cnt})</button>`;
+      });
+
+      let html = `
+        <section class="hero">
+          <h2>🎓 பத்தாம் வகுப்பு அறிவியல் செய்முறை மெய்நிகர் ஆய்வகம்</h2>
+          <p>அரசு செய்முறை கையேட்டின்படி கருவிகளை நீங்களே எடுத்துப் பொருத்தி, கம்பிகளை இணைத்து, அளவீடுகளைப் பதிவு செய்து, கணக்கீடுகள் மற்றும் முடிவுகளைப் பெறுங்கள்.</p>
+          <div class="pbar-wrap"><div class="pbar-fill" style="width:${pct}%"></div></div>
+          <div class="filters">${pills}</div>
+        </section>
+      `;
+
+      const listSubs = activeFilter === 'all' ? SUBJECTS : SUBJECTS.filter(s => s.id === activeFilter);
+      listSubs.forEach(sub => {
+        const items = EXPS.filter(e => e.subject === sub.id);
+        html += `<div class="sub-sec"><div class="sub-head"><div class="sub-icon ${sub.cls}">${sub.icon}</div><h3>${sub.full}</h3></div><div class="grid">`;
+        items.forEach(exp => {
+          const isDone = doneSet.has(exp.id);
+          html += `
+            <button class="card ${isDone ? 'done' : ''}" onclick="openExp(${exp.id})">
+              <div class="card-top">
+                <div class="c-emoji ${sub.cls}">${exp.icon}</div>
+                <div><span class="badge-num">#${exp.id}</span>${isDone ? '<span class="badge-done">✓ நிறைவு</span>' : ''}</div>
+              </div>
+              <h4>${exp.title}</h4>
+              <div class="card-cta">செய்முறையைத் தொடங்கு &rarr;</div>
+            </button>
+          `;
+        });
+        html += `</div></div>`;
+      });
+
+      document.getElementById('app').innerHTML = html;
+      updateProg();
+      if (play) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function shell(cfg) {
+      const isDone = doneSet.has(cfg.id);
+      return `
+        <div class="exp-nav">
+          <button class="btn" onclick="goHome()">← முகப்புப் பக்கம்</button>
+          <div class="row">
+            <button class="btn btn-amber" onclick="openExp(${cfg.id})">↺ மீட்டமை</button>
+            <button id="done-btn-${cfg.id}" class="btn ${isDone ? 'btn-green' : ''}" onclick="markDone(${cfg.id})">${isDone ? '✓ நிறைவு' : 'நிறைவு எனக் குறி'}</button>
+          </div>
+        </div>
+        <div class="exp-shell">
+          <span class="badge-num">செய்முறை எண் ${cfg.id}</span>
+          <h2 class="exp-title">${cfg.title}</h2>
+          <div class="meta-grid">
+            <div class="meta-box"><h3>🎯 நோக்கம்</h3><p>${cfg.aim}</p></div>
+            <div class="meta-box"><h3>🧰 தேவையான கருவிகள்</h3><p>${cfg.apparatus}</p></div>
+          </div>
+          <div class="split">
+            <div class="stage">${cfg.stageHtml}</div>
+            <div class="controls">${cfg.ctrlHtml}</div>
+          </div>
+          ${cfg.extraHtml || ''}
+          <div class="calc-box">
+            <h3>🧮 கணக்கீடு / பதிவு விவரம்</h3>
+            <div id="calc-b-${cfg.id}">செய்முறையைச் செய்து அளவீடுகளைப் பதிவு செய்த பிறகு இங்கே விவரம் தோன்றும்.</div>
+          </div>
+          <div class="conc-box">
+            <h3>✅ முடிவு (Dynamic Conclusion)</h3>
+            <p id="conc-${cfg.id}">இன்னும் முடிவு கணக்கிடப்படவில்லை. முதலில் செய்முறையைச் செய்யவும்.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function openExp(id) {
+      sfx('click');
+      const map = {
+        1: exp1, 2: exp2, 3: exp3, 4: exp4, 5: exp5, 6: exp6, 7: exp7,
+        8: exp8, 9: exp9, 10: exp10, 11: exp11, 12: exp12, 13: exp13, 14: exp14
+      };
+      document.getElementById('app').innerHTML = map[id]();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       EXP 1: PRINCIPLE OF MOMENTS
+       ===================================================================== */
+    let e1Rows = [], e1Unk = 1.25;
+    function exp1() {
+      e1Rows = [];
+      return shell({
+        id: 1,
+        title: '1. திருப்புத் திறன்களின் தத்துவத்தைப் பயன்படுத்தி ஒரு பொருளின் எடையைக் காணல்',
+        aim: 'இடஞ்சுழி திருப்புத்திறன் (W₁ × d₁) = வலஞ்சுழி திருப்புத்திறன் (W₂ × d₂) தத்துவத்தால் தெரியாத எடையைக் காணல்.',
+        apparatus: 'மீட்டர் அளவுகோல், கத்திமுனை, எடைக்கற்கள் (W₂), மதிப்பு தெரியாத பொருள் (W₁), நூல்.',
+        stageHtml: `
+          <svg viewBox="0 0 560 240" class="w-full" style="max-width:540px">
+            <defs>
+              <linearGradient id="woodScale" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#d97706"/>
+              </linearGradient>
+              <linearGradient id="fulcGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#64748b"/><stop offset="100%" stop-color="#1e293b"/>
+              </linearGradient>
+            </defs>
+            <polygon points="280,112 252,200 308,200" fill="url(#fulcGrad)" stroke="#0f172a" stroke-width="3"/>
+            <rect x="190" y="200" width="180" height="16" rx="5" fill="#0f172a"/>
+            <g id="e1-beam" opacity="0" transform="rotate(0 280 112)" style="transition:transform .25s ease,opacity .3s">
+              <rect x="30" y="96" width="500" height="16" rx="4" fill="url(#woodScale)" stroke="#0f172a" stroke-width="2.5"/>
+              <line x1="280" y1="96" x2="280" y2="112" stroke="#0f172a" stroke-width="3"/>
+              <text x="280" y="90" text-anchor="middle" font-size="11" font-weight="bold">50 cm</text>
+              <g id="e1-w1g" opacity="0" transform="translate(180,112)">
+                <line x1="0" y1="0" x2="0" y2="38" stroke="#0f172a" stroke-width="2.5"/>
+                <polygon points="-22,38 22,38 26,76 -26,76" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/>
+                <text x="0" y="61" text-anchor="middle" font-size="12" font-weight="bold">W₁ (?)</text>
+              </g>
+              <g id="e1-w2g" opacity="0" transform="translate(380,112)">
+                <line x1="0" y1="0" x2="0" y2="38" stroke="#0f172a" stroke-width="2.5"/>
+                <rect x="-24" y="38" width="48" height="38" rx="6" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/>
+                <text id="e1-w2t" x="0" y="62" text-anchor="middle" font-size="12" font-weight="bold">1.0 N</text>
+              </g>
+            </g>
+          </svg>
+          <div id="e1-st" class="status-pill">படி 1: மீட்டர் அளவுகோலைக் கத்திமுனையின் மீது வைக்கவும்</div>
+        `,
+        ctrlHtml: `
+          <h3>🧰 படிப்படியான அமைப்பு</h3>
+          <button id="e1-b1" class="btn btn-amber" onclick="e1Step(1)">1️⃣ அளவுகோலை வை</button>
+          <button id="e1-b2" class="btn" disabled onclick="e1Step(2)">2️⃣ தெரிந்த எடை W₂ மாட்டு</button>
+          <button id="e1-b3" class="btn" disabled onclick="e1Step(3)">3️⃣ தெரியாத எடை W₁ மாட்டு</button>
+          <div id="e1-panel" class="hidden col">
+            <div class="s-group">
+              <div class="s-head"><span>தெரிந்த எடை W₂</span><span class="s-val" id="e1-w2v">1.0 N</span></div>
+              <input id="e1-w2" type="range" class="sl" min="1" max="2" step="0.5" value="1" oninput="e1Upd()">
+            </div>
+            <div class="s-group">
+              <div class="s-head"><span>தொலைவு d₂ (W₂)</span><span class="s-val" id="e1-d2v">20 cm</span></div>
+              <input id="e1-d2" type="range" class="sl" min="10" max="40" step="1" value="20" oninput="e1Upd()">
+            </div>
+            <div class="s-group">
+              <div class="s-head"><span>தொலைவு d₁ (W₁)</span><span class="s-val" id="e1-d1v">16 cm</span></div>
+              <input id="e1-d1" type="range" class="sl" min="10" max="40" step="1" value="16" oninput="e1Upd()">
+            </div>
+            <button class="btn btn-blue" onclick="e1Rec()">+ அளவீடு பதிவு செய்</button>
+            <button class="btn btn-green" onclick="e1Calc()">🧮 கணக்கிடு & முடிவு காண்</button>
+          </div>
+        `,
+        extraHtml: `<div class="table-wrap"><table class="obs"><thead><tr><th>வ.எண்</th><th>W₂ (N)</th><th>d₂ (cm)</th><th>d₁ (cm)</th><th>W₂×d₂</th><th>W₁ = (W₂×d₂)/d₁ (N)</th></tr></thead><tbody id="e1-tb"><tr><td colspan="6">இன்னும் அளவீடுகள் இல்லை</td></tr></tbody></table></div>`
+      });
+    }
+    function e1Step(s) {
+      sfx('click');
+      if (s === 1) {
+        document.getElementById('e1-beam').setAttribute('opacity', '1');
+        document.getElementById('e1-b1').className = 'btn btn-green';
+        document.getElementById('e1-b2').disabled = false;
+        document.getElementById('e1-b2').className = 'btn btn-blue';
+        document.getElementById('e1-st').textContent = 'படி 2: தெரிந்த எடை W₂-ஐ மாட்டவும்';
+      } else if (s === 2) {
+        document.getElementById('e1-w2g').setAttribute('opacity', '1');
+        document.getElementById('e1-beam').setAttribute('transform', 'rotate(15 280 112)');
+        document.getElementById('e1-b2').className = 'btn btn-green';
+        document.getElementById('e1-b3').disabled = false;
+        document.getElementById('e1-b3').className = 'btn btn-amber';
+        document.getElementById('e1-st').textContent = 'வலதுபுறம் சாய்ந்தது! படி 3: W₁-ஐ மாட்டவும்';
+      } else {
+        document.getElementById('e1-w1g').setAttribute('opacity', '1');
+        document.getElementById('e1-b3').className = 'btn btn-green';
+        document.getElementById('e1-panel').classList.remove('hidden');
+        e1Upd();
+      }
+    }
+    function e1Upd() {
+      sfx('focus');
+      const w2 = +document.getElementById('e1-w2').value;
+      const d2 = +document.getElementById('e1-d2').value;
+      const d1 = +document.getElementById('e1-d1').value;
+      document.getElementById('e1-w2v').textContent = w2.toFixed(1) + ' N';
+      document.getElementById('e1-d2v').textContent = d2 + ' cm';
+      document.getElementById('e1-d1v').textContent = d1 + ' cm';
+      document.getElementById('e1-w2t').textContent = w2.toFixed(1) + ' N';
+      document.getElementById('e1-w1g').setAttribute('transform', `translate(${280 - d1 * 5},112)`);
+      document.getElementById('e1-w2g').setAttribute('transform', `translate(${280 + d2 * 5},112)`);
+      const diff = (w2 * d2) - (e1Unk * d1);
+      document.getElementById('e1-beam').setAttribute('transform', `rotate(${Math.max(-17, Math.min(17, diff * 0.9))} 280 112)`);
+      const st = document.getElementById('e1-st');
+      if (Math.abs(diff) <= 0.8) { st.textContent = '✓ சமநிலை எட்டப்பட்டது!'; st.className = 'status-pill ok'; }
+      else { st.textContent = diff > 0 ? 'வலதுபுறம் சாய்கிறது' : 'இடதுபுறம் சாய்கிறது'; st.className = 'status-pill warn'; }
+    }
+    function e1Rec() {
+      const w2 = +document.getElementById('e1-w2').value;
+      const d2 = +document.getElementById('e1-d2').value;
+      const d1 = +document.getElementById('e1-d1').value;
+      const p = w2 * d2;
+      e1Rows.push({ w2, d2, d1, p, w1: p / d1 });
+      sfx('chime');
+      document.getElementById('e1-tb').innerHTML = e1Rows.map((r, i) => `<tr><td>${i + 1}</td><td>${r.w2.toFixed(1)}</td><td>${r.d2}</td><td>${r.d1}</td><td>${r.p.toFixed(1)}</td><td><b>${r.w1.toFixed(2)}</b></td></tr>`).join('');
+    }
+    function e1Calc() {
+      if (!e1Rows.length) { sfx('err'); toast('முதலில் அளவீடு பதிவு செய்யவும்!'); return; }
+      const avg = e1Rows.reduce((a, b) => a + b.w1, 0) / e1Rows.length;
+      document.getElementById('calc-b-1').innerHTML = `சூத்திரம்: <b>W₁ = (W₂ × d₂) / d₁</b><br>` + e1Rows.map((r, i) => `சோதனை ${i + 1}: (${r.w2} × ${r.d2}) / ${r.d1} = <b>${r.w1.toFixed(2)} N</b>`).join('<br>') + `<br><b>சராசரி W₁ = ${avg.toFixed(2)} N</b>`;
+      document.getElementById('conc-1').textContent = `திருப்புத் திறன்களின் தத்துவப்படி தெரியாத பொருளின் எடை W₁ = ${avg.toFixed(2)} N.`;
+      markDone(1);
+    }
+
+    /* =====================================================================
+       EXP 2: CONVEX LENS (Distant Object + u-v method)
+       ===================================================================== */
+    let e2Rows = [], e2F = 10;
+    function exp2() {
+      e2Rows = [];
+      return shell({
+        id: 2,
+        title: '2. குவிலென்சின் குவியத் தொலைவைக் காணல் (தொலை பொருள் & u-v முறை)',
+        aim: 'தொலை பொருள் மற்றும் u-v முறைகளில் f = (uv)/(u+v) காணல்.',
+        apparatus: 'குவிலென்சு, லென்சு தாங்கி, ஒளியூட்டப்பட்ட கம்பி வலை, வெள்ளைத்திரை, மீட்டர் அளவுகோல்.',
+        stageHtml: `
+          <svg viewBox="0 0 560 220" class="w-full" style="max-width:540px">
+            <rect x="20" y="160" width="520" height="14" rx="4" fill="#334155"/>
+            <line x1="20" y1="100" x2="540" y2="100" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+            <ellipse cx="280" cy="100" rx="14" ry="62" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+            <line id="e2-r1" x1="140" y1="55" x2="280" y2="55" stroke="#f59e0b" stroke-width="2.5"/>
+            <line id="e2-r2" x1="280" y1="55" x2="420" y2="145" stroke="#f59e0b" stroke-width="2.5"/>
+            <line id="e2-r3" x1="140" y1="55" x2="420" y2="145" stroke="#0284c7" stroke-width="2"/>
+            <g id="e2-obj" transform="translate(140,100)">
+              <rect x="-8" y="-48" width="16" height="48" fill="#dc2626" rx="3"/>
+              <text x="0" y="82" text-anchor="middle" font-size="11" font-weight="bold">பொருள் (u)</text>
+            </g>
+            <g id="e2-scr" transform="translate(420,100)">
+              <rect x="-5" y="-58" width="10" height="116" fill="#0f172a"/>
+              <line x1="-8" y1="0" x2="-8" y2="44" stroke="#16a34a" stroke-width="5"/>
+              <text x="0" y="82" text-anchor="middle" font-size="11" font-weight="bold">திரை (v)</text>
+            </g>
+          </svg>
+          <div id="e2-st" class="status-pill">u மற்றும் v தொலைவுகளை நகர்த்தி தெளிவான பிம்பத்தைப் பெறவும்</div>
+        `,
+        ctrlHtml: `
+          <h3>🔍 ஒளியியல் மேசை</h3>
+          <div class="s-group">
+            <div class="s-head"><span>பொருள் தொலைவு (u)</span><span class="s-val" id="e2-uv">20 cm</span></div>
+            <input id="e2-u" type="range" class="sl" min="15" max="35" step="1" value="20" oninput="e2Upd()">
+          </div>
+          <div class="s-group">
+            <div class="s-head"><span>திரை தொலைவு (v)</span><span class="s-val" id="e2-vv">20.0 cm</span></div>
+            <input id="e2-v" type="range" class="sl" min="12" max="35" step="0.5" value="20" oninput="e2Upd()">
+          </div>
+          <button class="btn btn-blue" onclick="e2Rec()">+ அளவீடு பதிவு செய்</button>
+          <button class="btn btn-green" onclick="e2Calc()">🧮 கணக்கிடு & முடிவு காண்</button>
+        `,
+        extraHtml: `<div class="table-wrap"><table class="obs"><thead><tr><th>வ.எண்</th><th>u (cm)</th><th>v (cm)</th><th>f = (uv)/(u+v) (cm)</th></tr></thead><tbody id="e2-tb"><tr><td colspan="4">இன்னும் அளவீடுகள் இல்லை</td></tr></tbody></table></div>`
+      });
+    }
+    function e2Upd() {
+      sfx('focus');
+      const u = +document.getElementById('e2-u').value;
+      const v = +document.getElementById('e2-v').value;
+      document.getElementById('e2-uv').textContent = u + ' cm';
+      document.getElementById('e2-vv').textContent = v.toFixed(1) + ' cm';
+      const ox = 280 - u * 6.5, sx = 280 + v * 6.5;
+      document.getElementById('e2-obj').setAttribute('transform', `translate(${ox},100)`);
+      document.getElementById('e2-scr').setAttribute('transform', `translate(${sx},100)`);
+      document.getElementById('e2-r1').setAttribute('x1', ox);
+      document.getElementById('e2-r2').setAttribute('x2', sx);
+      document.getElementById('e2-r3').setAttribute('x1', ox);
+      document.getElementById('e2-r3').setAttribute('x2', sx);
+      const exactV = (u * e2F) / (u - e2F);
+      const st = document.getElementById('e2-st');
+      if (Math.abs(v - exactV) <= 0.8) { st.textContent = `✓ தெளிவான தலைகீழான பிம்பம்!`; st.className = 'status-pill ok'; }
+      else { st.textContent = `மங்கலான பிம்பம் (சரியான v ≈ ${exactV.toFixed(1)} cm)`; st.className = 'status-pill warn'; }
+    }
+    function e2Rec() {
+      const u = +document.getElementById('e2-u').value;
+      const v = +document.getElementById('e2-v').value;
+      e2Rows.push({ u, v, f: (u * v) / (u + v) });
+      sfx('chime');
+      document.getElementById('e2-tb').innerHTML = e2Rows.map((r, i) => `<tr><td>${i + 1}</td><td>${r.u}</td><td>${r.v.toFixed(1)}</td><td><b>${r.f.toFixed(2)}</b></td></tr>`).join('');
+    }
+    function e2Calc() {
+      if (!e2Rows.length) { sfx('err'); toast('முதலில் அளவீடு பதிவு செய்யவும்!'); return; }
+      const avg = e2Rows.reduce((a, b) => a + b.f, 0) / e2Rows.length;
+      document.getElementById('calc-b-2').innerHTML = `சூத்திரம்: <b>f = (uv) / (u+v)</b><br>` + e2Rows.map((r, i) => `சோதனை ${i + 1}: (${r.u} × ${r.v.toFixed(1)}) / (${r.u}+${r.v.toFixed(1)}) = <b>${r.f.toFixed(2)} cm</b>`).join('<br>') + `<br><b>சராசரி f = ${avg.toFixed(2)} cm</b>`;
+      document.getElementById('conc-2').textContent = `கொடுக்கப்பட்ட குவிலென்சின் குவியத் தொலைவு f = ${avg.toFixed(2)} செ.மீ.`;
+      markDone(2);
+    }
+
+    /* =====================================================================
+       EXP 3: RESISTIVITY OF A WIRE (Per TN Practical Manual PDF!)
+       Step-by-step: Place apparatus -> Series wires -> Parallel V -> Key -> Rheostat -> Screw Gauge
+       ===================================================================== */
+    let e3Stage = 0, e3Rows = [], e3TrueR = 2.0;
+    function exp3() {
+      e3Stage = 0; e3Rows = [];
+      return shell({
+        id: 3,
+        title: '3. மின்தடை எண் காணல் (மின்சுற்று இணைப்பு, V-I வரைபடம் & திருகு அளவி)',
+        aim: 'கருவிகளை மின்சுற்றில் இணைத்து, மின்தடை R = V/I மற்றும் திருகு அளவியால் விட்டம் d கண்டறிந்து மின்தடை எண் ρ = (R·A)/L கணக்கிடுதல்.',
+        apparatus: 'மின்கலம் (Bt), சாவி (K), அம்மீட்டர் (A), வோல்ட்மீட்டர் (V), மின்தடை மாற்றி (Rh), கம்பிச்சுருள் (R), திருகு அளவி.',
+        stageHtml: `
+          <svg viewBox="0 0 580 260" class="w-full" style="max-width:560px">
+            <!-- Series wires -->
+            <g id="e3-swires" opacity="0" style="transition:opacity .4s">
+              <polyline points="80,190 80,70 190,70" fill="none" stroke="#dc2626" stroke-width="5"/>
+              <polyline points="250,70 300,70" fill="none" stroke="#0f172a" stroke-width="5"/>
+              <polyline points="380,70 490,70 490,190 420,190" fill="none" stroke="#0f172a" stroke-width="5"/>
+              <polyline points="310,190 220,190" fill="none" stroke="#0f172a" stroke-width="5"/>
+              <polyline points="170,190 80,190" fill="none" stroke="#0f172a" stroke-width="5"/>
+            </g>
+            <!-- Parallel Voltmeter wires -->
+            <g id="e3-vwires" opacity="0" style="transition:opacity .4s">
+              <polyline points="300,70 300,130 340,130" fill="none" stroke="#0284c7" stroke-width="4" stroke-dasharray="6,3"/>
+              <polyline points="380,70 380,130 340,130" fill="none" stroke="#0284c7" stroke-width="4" stroke-dasharray="6,3"/>
+            </g>
+            <!-- Apparatus Group -->
+            <g id="e3-apps" opacity="0.25" style="transition:opacity .4s">
+              <!-- Battery Bt -->
+              <rect x="45" y="170" width="70" height="40" rx="8" fill="#fef08a" stroke="#0f172a" stroke-width="2.5"/>
+              <text x="80" y="195" text-anchor="middle" font-size="12" font-weight="bold">Bt (+/−)</text>
+              <!-- Ammeter A -->
+              <circle cx="220" cy="70" r="28" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+              <text x="220" y="67" text-anchor="middle" font-size="12" font-weight="bold">A</text>
+              <text x="220" y="83" text-anchor="middle" font-size="10" font-weight="bold" id="e3-at">0.0 A</text>
+              <!-- Resistance Coil R -->
+              <rect x="300" y="52" width="80" height="36" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+              <text x="340" y="75" text-anchor="middle" font-size="12" font-weight="bold">சுருள் R</text>
+              <!-- Voltmeter V -->
+              <circle cx="340" cy="130" r="26" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+              <text x="340" y="127" text-anchor="middle" font-size="12" font-weight="bold">V</text>
+              <text x="340" y="143" text-anchor="middle" font-size="10" font-weight="bold" id="e3-vt">0.0 V</text>
+              <!-- Rheostat Rh -->
+              <rect x="310" y="170" width="110" height="40" rx="8" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+              <text x="365" y="195" text-anchor="middle" font-size="11" font-weight="bold">மின்தடை மாற்றி Rh</text>
+              <!-- Key K -->
+              <rect x="170" y="172" width="50" height="36" rx="8" fill="#fff" stroke="#0f172a" stroke-width="2.5"/>
+              <text x="195" y="194" text-anchor="middle" font-size="11" font-weight="bold" id="e3-kt" fill="#dc2626">K:OFF</text>
+            </g>
+          </svg>
+          <canvas id="e3-graph" width="380" height="110" style="width:100%;max-width:380px;border:2px solid #0f172a;border-radius:10px;background:#fff;margin-top:6px"></canvas>
+          <div id="e3-st" class="status-pill">படி 1: கருவிகளை மேசையில் பொருத்தவும்</div>
+        `,
+        ctrlHtml: `
+          <h3>🔌 படிப்படியான மின்சுற்று அமைப்பு</h3>
+          <button id="e3-b1" class="btn btn-amber" onclick="e3Do(1)">1️⃣ கருவிகளைப் பொருத்து</button>
+          <button id="e3-b2" class="btn" disabled onclick="e3Do(2)">2️⃣ தொடர் இணைப்புக் கம்பிகள்</button>
+          <button id="e3-b3" class="btn" disabled onclick="e3Do(3)">3️⃣ வோல்ட்மீட்டர் பக்க இணைப்பு</button>
+          <button id="e3-b4" class="btn" disabled onclick="e3Do(4)">4️⃣ சாவியை (K) மூடு</button>
+          <div id="e3-panel" class="hidden col">
+            <div class="s-group">
+              <div class="s-head"><span>மின்தடை மாற்றி (I)</span><span class="s-val" id="e3-iv">0.5 A</span></div>
+              <input id="e3-i" type="range" class="sl" min="0.2" max="1.6" step="0.1" value="0.5" oninput="e3Upd()">
+            </div>
+            <div class="s-group">
+              <div class="s-head"><span>திருகு அளவி HSC (LC=0.01mm)</span><span class="s-val" id="e3-hscv">56 (0.56 mm)</span></div>
+              <input id="e3-hsc" type="range" class="sl" min="40" max="80" step="1" value="56" oninput="e3Upd()">
+            </div>
+            <button class="btn btn-blue" onclick="e3Rec()">+ V, I அளவீடு பதிவு செய்</button>
+            <button class="btn btn-green" onclick="e3Calc()">🧮 ρ = (R·A)/L கணக்கிடு</button>
+          </div>
+        `,
+        extraHtml: `<div class="table-wrap"><table class="obs"><thead><tr><th>வ.எண்</th><th>அம்மீட்டர் I (A)</th><th>வோல்ட்மீட்டர் V (V)</th><th>மின்தடை R = V/I (Ω)</th></tr></thead><tbody id="e3-tb"><tr><td colspan="4">இன்னும் அளவீடுகள் இல்லை</td></tr></tbody></table></div>`
+      });
+    }
+    function e3Do(step) {
+      e3Stage = step;
+      if (step === 1) {
+        sfx('click');
+        document.getElementById('e3-apps').setAttribute('opacity', '1');
+        document.getElementById('e3-b1').className = 'btn btn-green';
+        document.getElementById('e3-b2').disabled = false;
+        document.getElementById('e3-b2').className = 'btn btn-blue';
+        document.getElementById('e3-st').textContent = 'படி 2: தொடர் இணைப்புக் கம்பிகளை இணைக்கவும்';
+      } else if (step === 2) {
+        sfx('wire');
+        document.getElementById('e3-swires').setAttribute('opacity', '1');
+        document.getElementById('e3-b2').className = 'btn btn-green';
+        document.getElementById('e3-b3').disabled = false;
+        document.getElementById('e3-b3').className = 'btn btn-blue';
+        document.getElementById('e3-st').textContent = 'படி 3: வோல்ட்மீட்டரைப் பக்க இணைப்பாக இணைக்கவும்';
+      } else if (step === 3) {
+        sfx('wire');
+        document.getElementById('e3-vwires').setAttribute('opacity', '1');
+        document.getElementById('e3-b3').className = 'btn btn-green';
+        document.getElementById('e3-b4').disabled = false;
+        document.getElementById('e3-b4').className = 'btn btn-red';
+        document.getElementById('e3-st').textContent = 'படி 4: சாவியை (K) மூடி மின்னோட்டம் பாயச் செய்யவும்';
+      } else {
+        sfx('chime');
+        document.getElementById('e3-kt').textContent = 'K:ON';
+        document.getElementById('e3-kt').setAttribute('fill', '#16a34a');
+        document.getElementById('e3-b4').className = 'btn btn-green';
+        document.getElementById('e3-panel').classList.remove('hidden');
+        document.getElementById('e3-st').textContent = '✓ மின்சுற்று தயார்! மின்தடை மாற்றியை நகர்த்தி V, I அளவெடுக்கவும்';
+        document.getElementById('e3-st').className = 'status-pill ok';
+        e3Upd();
+      }
+    }
+    function e3Upd() {
+      const i = +document.getElementById('e3-i').value;
+      const v = i * e3TrueR;
+      const hsc = +document.getElementById('e3-hsc').value;
+      document.getElementById('e3-iv').textContent = i.toFixed(1) + ' A';
+      document.getElementById('e3-at').textContent = i.toFixed(1) + ' A';
+      document.getElementById('e3-vt').textContent = v.toFixed(1) + ' V';
+      document.getElementById('e3-hscv').textContent = `${hsc} (${(hsc * 0.01).toFixed(2)} mm)`;
+    }
+    function e3Rec() {
+      const i = +document.getElementById('e3-i').value;
+      const v = i * e3TrueR;
+      e3Rows.push({ i, v, r: v / i });
+      sfx('chime');
+      document.getElementById('e3-tb').innerHTML = e3Rows.map((x, idx) => `<tr><td>${idx + 1}</td><td>${x.i.toFixed(1)}</td><td>${x.v.toFixed(1)}</td><td><b>${x.r.toFixed(2)}</b></td></tr>`).join('');
+      const c = document.getElementById('e3-graph');
+      if (c) {
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(35, 10); ctx.lineTo(35, 92); ctx.lineTo(360, 92); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('V', 14, 24); ctx.fillText('I (A)', 325, 106);
+        const s = [...e3Rows].sort((a, b) => a.i - b.i);
+        ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        s.forEach((p, idx) => {
+          const px = 35 + (p.i / 1.8) * 310, py = 92 - (p.v / 3.6) * 78;
+          if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+      }
+    }
+    function e3Calc() {
+      if (!e3Rows.length) { sfx('err'); toast('முதலில் அளவீடுகளைப் பதிவு செய்யவும்!'); return; }
+      const avgR = e3Rows.reduce((a, b) => a + b.r, 0) / e3Rows.length;
+      const d = (+document.getElementById('e3-hsc').value) * 0.01;
+      const rad = (d / 2) * 1e-3;
+      const A = Math.PI * rad * rad;
+      const L = 1.0;
+      const rho = (avgR * A) / L;
+      document.getElementById('calc-b-3').innerHTML = `• சராசரி மின்தடை R = <b>${avgR.toFixed(2)} Ω</b><br>• விட்டம் d = ${d.toFixed(2)} mm → ஆரம் r = ${(d / 2).toFixed(2)} × 10⁻³ m<br>• பரப்பு A = πr² = <b>${(A * 1e6).toFixed(3)} × 10⁻⁶ m²</b> | நீளம் L = 1 m<br>• மின்தடை எண் ρ = (R × A) / L = <b>${(rho * 1e6).toFixed(3)} × 10⁻⁶ Ω·m</b>`;
+      document.getElementById('conc-3').textContent = `கொடுக்கப்பட்ட கம்பிச் சுருளின் மின்தடை எண் ρ = ${(rho * 1e6).toFixed(3)} × 10⁻⁶ Ω·m.`;
+      markDone(3);
+    }
+
+    /* =====================================================================
+       EXP 4: EXO / ENDOTHERMIC
+       ===================================================================== */
+    let e4D = { A: false, B: false };
+    function exp4() {
+      e4D = { A: false, B: false };
+      return shell({
+        id: 4,
+        title: '4. வெப்ப உமிழ்வினை / வெப்ப கொள்வினை கண்டறிதல்',
+        aim: 'உப்புகளைக் கரைத்து வெப்பநிலை மாற்றத்தால் வெப்ப உமிழ் / கொள்வினையைக் கண்டறிதல்.',
+        apparatus: '2 முகவைகள், வெப்பநிலைமானிகள், கலக்கி, NaOH (A), NH₄NO₃ (B).',
+        stageHtml: `
+          <div class="row" style="justify-content:center;gap:28px">
+            <div style="text-align:center">
+              <div id="e4-a" style="width:110px;height:130px;border:4px solid #0f172a;border-top:none;border-radius:0 0 20px 20px;background:#bae6fd;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .6s">
+                <span id="e4-ta" style="font-size:24px;font-weight:900">25°C</span>
+                <span id="e4-sa" class="hidden" style="font-size:18px">♨️</span>
+              </div>
+              <div style="font-size:12px;font-weight:800;margin-top:6px">முகவை A (NaOH)</div>
+            </div>
+            <div style="text-align:center">
+              <div id="e4-b" style="width:110px;height:130px;border:4px solid #0f172a;border-top:none;border-radius:0 0 20px 20px;background:#bae6fd;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .6s">
+                <span id="e4-tb" style="font-size:24px;font-weight:900">25°C</span>
+                <span id="e4-sb" class="hidden" style="font-size:18px">❄️</span>
+              </div>
+              <div style="font-size:12px;font-weight:800;margin-top:6px">முகவை B (NH₄NO₃)</div>
+            </div>
+          </div>
+          <div id="e4-st" class="status-pill">மாதிரி A மற்றும் B உப்புகளைச் சேர்த்து கலக்கவும்</div>
+        `,
+        ctrlHtml: `
+          <h3>🌡️ வேதிப்பொருள் சேர்த்தல்</h3>
+          <button class="btn btn-amber" onclick="e4Mix('A')">+ மாதிரி A (NaOH) சேர் & கலக்கு</button>
+          <button class="btn btn-blue" onclick="e4Mix('B')">+ மாதிரி B (NH₄NO₃) சேர் & கலக்கு</button>
+        `,
+        extraHtml: `<div class="table-wrap"><table class="obs"><thead><tr><th>மாதிரி</th><th>முன் (°C)</th><th>பின் (°C)</th><th>அறிவன</th></tr></thead><tbody id="e4-t"><tr><td colspan="4">உப்பு சேர்க்கவும்</td></tr></tbody></table></div>`
+      });
+    }
+    function e4Mix(w) {
+      sfx('bubble'); e4D[w] = true;
+      if (w === 'A') { document.getElementById('e4-a').style.background = '#fca5a5'; document.getElementById('e4-ta').textContent = '49°C'; document.getElementById('e4-sa').classList.remove('hidden'); }
+      else { document.getElementById('e4-b').style.background = '#67e8f9'; document.getElementById('e4-tb').textContent = '18°C'; document.getElementById('e4-sb').classList.remove('hidden'); }
+      const r = [];
+      if (e4D.A) r.push('<tr><td>A (NaOH)</td><td>25</td><td>49</td><td><b>அதிகரிக்கிறது (வெப்ப உமிழ்வினை)</b></td></tr>');
+      if (e4D.B) r.push('<tr><td>B (NH₄NO₃)</td><td>25</td><td>18</td><td><b>குறைகிறது (வெப்ப கொள்வினை)</b></td></tr>');
+      document.getElementById('e4-t').innerHTML = r.join('');
+      if (e4D.A && e4D.B) {
+        document.getElementById('calc-b-4').innerHTML = 'மாதிரி A: ΔT = +24°C | மாதிரி B: ΔT = −7°C';
+        document.getElementById('conc-4').textContent = 'மாதிரி A (NaOH) வெப்ப உமிழ்வினை; மாதிரி B (NH₄NO₃) வெப்ப கொள்வினை.';
+        markDone(4);
+      }
+    }
+
+    /* =====================================================================
+       EXP 5: SOLUBILITY
+       ===================================================================== */
+    let e5G = 0, e5R = [];
+    function exp5() {
+      e5G = 0; e5R = [];
+      return shell({
+        id: 5,
+        title: '5. உப்பின் கரைதிறனைக் கண்டறிதல்',
+        aim: '100 mL நீரில் 25g, 11g, 1g உப்பு சேர்த்து தெவிட்டாத/தெவிட்டிய/அதிதெவிட்டிய கரைசலைக் கண்டறிதல்.',
+        apparatus: '250 mL முகவை, 100 mL வாலைவடி நீர், உப்புப் பொட்டலங்கள்.',
+        stageHtml: `
+          <div style="width:160px;height:140px;border:4px solid #0f172a;border-top:none;border-radius:0 0 24px 24px;background:#bae6fd;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px">
+            <div style="position:absolute;top:12px;font-size:12px;font-weight:800">100 mL நீர்</div>
+            <div id="e5-c" class="hidden">⚪⚪⚪⚪⚪⚪</div>
+          </div>
+          <div id="e5-st" class="status-pill">உப்புப் பொட்டலங்களைச் சேர்க்கவும்</div>
+        `,
+        ctrlHtml: `
+          <h3>🧂 உப்புப் பொட்டலங்கள்</h3>
+          <button class="btn btn-blue" onclick="e5Add(25)">+ 25 g பொட்டலம்</button>
+          <button class="btn btn-amber" onclick="e5Add(11)">+ 11 g பொட்டலம்</button>
+          <button class="btn btn-purple" onclick="e5Add(1)">+ 1 g பொட்டலம்</button>
+        `,
+        extraHtml: `<div class="table-wrap"><table class="obs"><thead><tr><th>சேர்த்த உப்பு (g)</th><th>காண்பன</th><th>அறிவன</th></tr></thead><tbody id="e5-tb"><tr><td colspan="3">அளவீடு இல்லை</td></tr></tbody></table></div>`
+      });
+    }
+    function e5Add(g) {
+      e5G += g; sfx('bubble');
+      let obs = 'கரைகிறது', inf = 'தெவிட்டாத கரைசல்';
+      if (e5G === 36) inf = 'தெவிட்டிய கரைசல்';
+      else if (e5G > 36) { obs = 'கரையவில்லை'; inf = 'அதிதெவிட்டிய கரைசல்'; document.getElementById('e5-c').classList.remove('hidden'); }
+      e5R.push({ g: e5G, obs, inf });
+      document.getElementById('e5-tb').innerHTML = e5R.map(x => `<tr><td>${x.g}</td><td>${x.obs}</td><td><b>${x.inf}</b></td></tr>`).join('');
+      document.getElementById('e5-st').textContent = `மொத்த உப்பு: ${e5G} g → ${inf}`;
+      if (e5G >= 37) {
+        document.getElementById('calc-b-5').innerHTML = 'தெவிட்டிய கரைசல் அளவு = 25g + 11g = <b>36g</b>';
+        document.getElementById('conc-5').textContent = 'தெவிட்டிய கரைசலை உருவாக்கத் தேவைப்படும் உப்பின் அளவு 36 கிராம்.';
+        markDone(5);
+      }
+    }
+
+    /* =====================================================================
+       EXP 6: HYDRATION
+       ===================================================================== */
+    function exp6() {
+      return shell({
+        id: 6,
+        title: '6. உப்பின் நீரேற்றத்தினைக் கண்டறிதல் (CuSO₄·5H₂O)',
+        aim: 'கொடுக்கப்பட்ட உப்பில் படிகநீர் உள்ளதா என்பதைக் கண்டறிதல்.',
+        apparatus: 'படிக காப்பர் சல்பேட், சோதனைக் குழாய், சாராய விளக்கு, இடுக்கி.',
+        stageHtml: `
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div id="e6-d" class="hidden" style="font-size:15px;font-weight:800;color:#0284c7">💧 💧 நீர்த்துளிகள்</div>
+            <div style="width:54px;height:125px;border:4px solid #0f172a;border-top:none;border-radius:0 0 28px 28px;background:#f8fafc;display:flex;align-items:flex-end;overflow:hidden">
+              <div id="e6-s" style="width:100%;height:42px;background:#2563eb;transition:background 1.2s"></div>
+            </div>
+            <div id="e6-f" class="hidden anim-flame" style="font-size:38px;margin-top:4px">🔥</div>
+            <div style="width:90px;height:28px;background:#334155;color:#fff;font-size:10px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800">சாராய விளக்கு</div>
+          </div>
+          <div id="e6-st" class="status-pill">விளக்கை இயக்கி சூடுபடுத்தவும்</div>
+        `,
+        ctrlHtml: `<h3>🔥 சோதனைக் கட்டுப்பாடு</h3><button class="btn btn-amber" onclick="e6Heat()">🔥 சூடுபடுத்து</button>`
+      });
+    }
+    function e6Heat() {
+      sfx('flame');
+      document.getElementById('e6-f').classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('e6-s').style.background = '#f1f5f9';
+        document.getElementById('e6-d').classList.remove('hidden');
+        document.getElementById('e6-st').textContent = '✓ நீல நிறம் வெள்ளையாக மாறி நீர்த்துளிகள் உருவாயின!';
+        document.getElementById('e6-st').className = 'status-pill ok';
+        document.getElementById('calc-b-6').innerHTML = 'சோதனைக் குழாயின் உட்பகுதியில் நீர்த்துளிகள் காணப்பட்டன.';
+        document.getElementById('conc-6').textContent = 'கொடுக்கப்பட்ட உப்பில் நீர் மூலக்கூறுகள் (படிகநீர்) உள்ளது.';
+        markDone(6);
+      }, 650);
+    }
+
+    /* =====================================================================
+       EXP 7: ACID OR BASE (Dropper animation)
+       ===================================================================== */
+    let e7Sam = 'acid', e7R = [];
+    function exp7() {
+      e7Sam = 'acid'; e7R = [];
+      return shell({
+        id: 7,
+        title: '7. அமிலமா அல்லது காரமா என்பதைக் கண்டறிதல் (சொட்டுக்குழாய் ஆய்வு)',
+        aim: 'பினாப்தலீன், மெத்தில் ஆரஞ்சு, Na₂CO₃ கொண்டு மாதிரி கரைசலைக் கண்டறிதல்.',
+        apparatus: 'சோதனைக் குழாய், சொட்டுக்குழாய்கள், நிறங்காட்டிகள், Na₂CO₃.',
+        stageHtml: `
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div id="e7-drop" style="font-size:20px;opacity:0;height:28px">💧</div>
+            <div id="e7-tube" style="width:74px;height:140px;border:4px solid #0f172a;border-top:none;border-radius:0 0 36px 36px;background:#e2e8f0;display:flex;align-items:flex-end;justify-content:center;transition:background .5s;overflow:hidden">
+              <div id="e7-bub" class="hidden anim-rise" style="font-size:22px;margin-bottom:8px">🫧</div>
+            </div>
+          </div>
+          <div id="e7-st" class="status-pill">மாதிரியைத் தேர்ந்தெடுத்து சொட்டுக்குழாயால் சேர்க்கவும்</div>
+        `,
+        ctrlHtml: `
+          <h3>💧 மாதிரி & சொட்டுக்குழாய்கள்</h3>
+          <div class="row">
+            <button id="e7-a" class="btn btn-red" onclick="e7Set('acid')">மாதிரி A (அமிலம்)</button>
+            <button id="e7-b" class="btn" onclick="e7Set('base')">மாதிரி B (காரம்)</button>
+          </div>
+          <button class="btn btn-purple" onclick="e7Do('phen')">🧴 பினாப்தலீன் சொட்டு சேர்</button>
+          <button class="btn btn-amber" onclick="e7Do('meth')">🧴 மெத்தில் ஆரஞ்சு சொட்டு சேர்</button>
+          <button class="btn btn-blue" onclick="e7Do('na2co3')">🧂 Na₂CO₃ உப்பு சேர்</button>
+        `,
+        extraHtml: `<div class="table-wrap"><table class="obs"><thead><tr><th>சோதனை</th><th>காண்பன</th><th>அறிவன</th></tr></thead><tbody id="e7-tb"><tr><td colspan="3">சோதனை செய்யவும்</td></tr></tbody></table></div>`
+      });
+    }
+    function e7Set(s) {
+      e7Sam = s; sfx('click');
+      document.getElementById('e7-a').className = s === 'acid' ? 'btn btn-red' : 'btn';
+      document.getElementById('e7-b').className = s === 'base' ? 'btn btn-blue' : 'btn';
+      document.getElementById('e7-tube').style.background = '#e2e8f0';
+      document.getElementById('e7-bub').classList.add('hidden');
+    }
+    function e7Do(k) {
+      sfx('drop');
+      const d = document.getElementById('e7-drop');
+      d.classList.remove('anim-drop'); void d.offsetWidth; d.classList.add('anim-drop');
+      setTimeout(() => {
+        const tube = document.getElementById('e7-tube'), bub = document.getElementById('e7-bub');
+        bub.classList.add('hidden');
+        let n = '', obs = '', inf = e7Sam === 'acid' ? 'அமிலம்' : 'காரம்';
+        if (k === 'phen') { n = 'பினாப்தலீன்'; if (e7Sam === 'acid') { tube.style.background = '#f1f5f9'; obs = 'நிறமாற்றம் இல்லை'; } else { tube.style.background = '#f472b6'; obs = 'இளஞ்சிவப்பு நிறம்'; } }
+        else if (k === 'meth') { n = 'மெத்தில் ஆரஞ்சு'; if (e7Sam === 'acid') { tube.style.background = '#fb7185'; obs = 'இளஞ்சிவப்பு நிறம்'; } else { tube.style.background = '#facc15'; obs = 'மஞ்சள் நிறம்'; } }
+        else { n = 'Na₂CO₃ உப்பு'; if (e7Sam === 'acid') { sfx('bubble'); bub.classList.remove('hidden'); obs = 'நுரைத்துப் பொங்குகிறது (CO₂)'; } else { obs = 'நுரைத்துப் பொங்கவில்லை'; } }
+        e7R.push({ n, obs, inf });
+        document.getElementById('e7-tb').innerHTML = e7R.map(x => `<tr><td>${x.n}</td><td>${x.obs}</td><td><b>${x.inf}</b></td></tr>`).join('');
+        document.getElementById('e7-st').textContent = `${n}: ${obs} → ${inf}`;
+        document.getElementById('calc-b-7').innerHTML = `கண்டறியப்பட்ட கரைசல்: <b>${inf}</b>`;
+        document.getElementById('conc-7').textContent = `கொடுக்கப்பட்ட மாதிரி கரைசல் ஒரு ${inf} ஆகும்.`;
+        markDone(7);
+      }, 450);
+    }
+
+    /* =====================================================================
+       EXP 8: PHOTOSYNTHESIS
+       ===================================================================== */
+    function exp8() {
+      return shell({
+        id: 8,
+        title: '8. ஒளிச்சேர்க்கை - சோதனைக்குழாய் மற்றும் புனல் ஆய்வு',
+        aim: 'ஒளிச்சேர்க்கையின் போது ஆக்சிஜன் வெளியிடப்படுகிறது என்பதை நிரூபித்தல்.',
+        apparatus: 'முகவை, ஹைட்ரில்லா தாவரம், புனல், சோதனைக் குழாய், தீக்குச்சி.',
+        stageHtml: `
+          <div style="text-align:center">
+            <div id="e8-sun" style="font-size:44px;opacity:.3;transition:opacity .3s">☀️</div>
+            <div style="width:160px;height:150px;border:4px solid #0f172a;border-top:none;border-radius:0 0 24px 24px;background:#cffafe;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;overflow:hidden">
+              <div id="e8-b" class="hidden anim-rise" style="position:absolute;bottom:45px;font-size:22px">🫧</div>
+              <div style="font-size:48px">🌿</div>
+            </div>
+          </div>
+          <div id="e8-st" class="status-pill">சூரிய ஒளியை அதிகரிக்கவும்</div>
+        `,
+        ctrlHtml: `
+          <h3>☀️ ஒளி & தீக்குச்சி ஆய்வு</h3>
+          <div class="s-group">
+            <div class="s-head"><span>சூரிய ஒளி</span><span class="s-val" id="e8-sv">0%</span></div>
+            <input id="e8-s" type="range" class="sl" min="0" max="100" step="10" value="0" oninput="e8Upd()">
+          </div>
+          <button class="btn btn-red" onclick="e8Match()">🔥 எரியும் தீக்குச்சி கொண்டு செல்</button>
+        `
+      });
+    }
+    function e8Upd() {
+      const v = +document.getElementById('e8-s').value; sfx('focus');
+      document.getElementById('e8-sv').textContent = v + '%';
+      document.getElementById('e8-sun').style.opacity = (0.2 + (v / 100) * 0.8).toFixed(2);
+      document.getElementById('e8-b').classList.toggle('hidden', v < 20);
+      document.getElementById('e8-st').textContent = v >= 20 ? `O₂ வாயுக் குமிழிகள் வெளியாகின்றன (${v}%)` : 'சூரிய ஒளி போதாது';
+    }
+    function e8Match() {
+      if (+document.getElementById('e8-s').value < 20) { sfx('err'); toast('முதலில் சூரிய ஒளியை அதிகரிக்கவும்!'); return; }
+      sfx('flame');
+      document.getElementById('e8-st').textContent = '✨ தீக்குச்சி பிரகாசமாக எரிகிறது! ஆக்சிஜன் உறுதி!';
+      document.getElementById('e8-st').className = 'status-pill ok';
+      document.getElementById('calc-b-8').innerHTML = 'ஆய்வுக் குழாய் வாயருகில் தீக்குச்சி பிரகாசமாக எரிந்தது → ஆக்சிஜன் (O₂).';
+      document.getElementById('conc-8').textContent = 'ஒளிச்சேர்க்கையின் போது ஆக்சிஜன் வெளியிடப்படுகிறது என்பது நிரூபிக்கப்படுகிறது.';
+      markDone(8);
+    }
+
+    /* =====================================================================
+       EXP 9: PARTS OF A FLOWER (HIBISCUS DISSECTION)
+       ===================================================================== */
+    let e9Picked = new Set();
+    function exp9() {
+      e9Picked = new Set();
+      return shell({
+        id: 9,
+        title: '9. மலரின் பாகங்கள் (செம்பருத்திப் பூ பிரித்தல்)',
+        aim: 'செம்பருத்திப் பூவின் 4 வட்டங்களைத் தனித்துப் பிரித்து அறிதல்.',
+        apparatus: 'செம்பருத்தி மலர், பிரிக்கும் ஊசி, வெள்ளைத்தாள்.',
+        stageHtml: `
+          <svg viewBox="0 0 360 220" class="w-full" style="max-width:340px">
+            <!-- Petals (Corolla) -->
+            <g id="e9-cor" style="cursor:pointer" onclick="e9Do('cor')">
+              <ellipse cx="180" cy="60" rx="34" ry="44" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+              <ellipse cx="225" cy="95" rx="34" ry="44" transform="rotate(72 225 95)" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+              <ellipse cx="208" cy="145" rx="34" ry="44" transform="rotate(144 208 145)" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+              <ellipse cx="152" cy="145" rx="34" ry="44" transform="rotate(216 152 145)" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+              <ellipse cx="135" cy="95" rx="34" ry="44" transform="rotate(288 135 95)" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+            </g>
+            <!-- Calyx -->
+            <g id="e9-cal" style="cursor:pointer" onclick="e9Do('cal')">
+              <polygon points="180,170 155,205 205,205" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+            </g>
+            <!-- Androecium & Gynoecium -->
+            <g id="e9-gyn" style="cursor:pointer" onclick="e9Do('gyn')">
+              <line x1="180" y1="115" x2="180" y2="55" stroke="#fde047" stroke-width="6"/>
+              <circle cx="180" cy="48" r="8" fill="#991b1b"/>
+            </g>
+            <g id="e9-and" style="cursor:pointer" onclick="e9Do('and')">
+              <circle cx="165" cy="70" r="4" fill="#facc15"/><circle cx="195" cy="70" r="4" fill="#facc15"/>
+              <circle cx="168" cy="84" r="4" fill="#facc15"/><circle cx="192" cy="84" r="4" fill="#facc15"/>
+            </g>
+          </svg>
+          <div id="e9-st" class="status-pill">மலரின் பாகங்களைத் தனித்தனியாகக் கிளிக் செய்து பிரிக்கவும்</div>
+        `,
+        ctrlHtml: `
+          <h3>🌺 பிரிக்கும் ஊசி (4 வட்டங்கள்)</h3>
+          <button class="btn btn-green" onclick="e9Do('cal')">🍃 புல்லிவட்டம் பிரி</button>
+          <button class="btn btn-red" onclick="e9Do('cor')">🌺 அல்லிவட்டம் பிரி</button>
+          <button class="btn btn-amber" onclick="e9Do('and')">🌾 மகரந்தத்தாள் வட்டம் பிரி</button>
+          <button class="btn btn-purple" onclick="e9Do('gyn')">🫛 சூலக வட்டம் பிரி</button>
+          <div id="e9-desc" style="font-size:12.5px;font-weight:700;margin-top:4px"></div>
+        `
+      });
+    }
+    function e9Do(k) {
+      sfx('click'); e9Picked.add(k);
+      const info = {
+        cal: ['புல்லிவட்டம்', 'வெளிப்புற பச்சை இதழ்கள். மொட்டு நிலையில் பாதுகாப்பு.'],
+        cor: ['அல்லிவட்டம்', 'வண்ண இதழ்கள். மகரந்தச் சேர்க்கைக்கு பூச்சிகளை ஈர்க்கும்.'],
+        and: ['மகரந்தத்தாள் வட்டம்', 'மலரின் ஆண்பாகம். மகரந்தப்பை மற்றும் கம்பி கொண்டது.'],
+        gyn: ['சூலக வட்டம்', 'மலரின் பெண்பாகம். சூல்முடி, சூல்தண்டு, சூற்பை கொண்டது.']
+      }[k];
+      document.getElementById('e9-' + k).style.opacity = '0.35';
+      document.getElementById('e9-desc').innerHTML = `<b>${info[0]}:</b> ${info[1]}`;
+      document.getElementById('e9-st').textContent = `பிரிக்கப்பட்டவை: ${e9Picked.size} / 4`;
+      if (e9Picked.size === 4) {
+        document.getElementById('calc-b-9').innerHTML = 'மலரின் அனைத்து 4 வட்டங்களும் தனித்துப் பிரித்துப் பார்வைக்கு வைக்கப்பட்டன.';
+        document.getElementById('conc-9').textContent = 'செம்பருத்தி மலரின் துணை மற்றும் இனப்பெருக்க உறுப்புகள் கண்டறியப்பட்டன.';
+        markDone(9);
+      }
+    }
+
+    /* =====================================================================
+       EXP 10: LAW OF DOMINANCE
+       ===================================================================== */
+    function exp10() {
+      return shell({
+        id: 10,
+        title: '10. ஓங்குதன்மை விதியை அறிதல் (மெண்டல் ஒருபண்பு கலப்பு)',
+        aim: 'புன்னெட் சதுரம் மூலம் F₂ புறத்தோற்ற (3:1) மற்றும் ஜீனாக்க (1:2:1) விகிதத்தை அறிதல்.',
+        apparatus: 'வண்ணச் சுண்ணக்கட்டி / வரைபடத்தாள்.',
+        stageHtml: `
+          <div id="e10-g" class="hidden" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:340px;text-align:center;font-weight:800;font-size:13px">
+            <div style="background:#cbd5e1;padding:8px;border-radius:8px">F₂</div><div style="background:#cbd5e1;padding:8px;border-radius:8px">T</div><div style="background:#cbd5e1;padding:8px;border-radius:8px">t</div>
+            <div style="background:#cbd5e1;padding:8px;border-radius:8px">T</div><div style="background:#bbf7d0;padding:10px;border:2px solid #16a34a;border-radius:8px">TT (நெட்டை)</div><div style="background:#bbf7d0;padding:10px;border:2px solid #16a34a;border-radius:8px">Tt (நெட்டை)</div>
+            <div style="background:#cbd5e1;padding:8px;border-radius:8px">t</div><div style="background:#bbf7d0;padding:10px;border:2px solid #16a34a;border-radius:8px">Tt (நெட்டை)</div><div style="background:#fef08a;padding:10px;border:2px solid #ca8a04;border-radius:8px">tt (குட்டை)</div>
+          </div>
+          <div id="e10-st" class="status-pill">"கலப்பு செய்" பொத்தானை அழுத்தவும்</div>
+        `,
+        ctrlHtml: `<h3>🧬 மெண்டலின் ஒருபண்பு கலப்பு</h3><button class="btn btn-green" onclick="e10Go()">🧬 TT × tt கலப்பு செய்</button>`
+      });
+    }
+    function e10Go() {
+      sfx('chime');
+      document.getElementById('e10-g').classList.remove('hidden');
+      document.getElementById('e10-st').textContent = '✓ புறத்தோற்றம்: 3:1 | ஜீனாக்கம்: 1:2:1';
+      document.getElementById('e10-st').className = 'status-pill ok';
+      document.getElementById('calc-b-10').innerHTML = 'புறத்தோற்ற விகிதம்: <b>3:1 (நெட்டை:குட்டை)</b> | ஜீனாக்க விகிதம்: <b>1:2:1 (TT:Tt:tt)</b>';
+      document.getElementById('conc-10').textContent = 'புன்னட் கட்டத்தின் அடிப்படையில் புறத்தோற்ற விகிதம் 3 : 1 (நெட்டை : குட்டை), ஜீனாக்க விகிதம் 1 : 2 : 1 (TT : Tt : tt) எனக் கண்டறியப்பட்டது.';
+      markDone(10);
+    }
+
+    /* =====================================================================
+       EXP 11–14: MICROSCOPE & MODEL IDENTIFICATION (with 5-note quiz)
+       ===================================================================== */
+    function exp11() {
+      return shell({
+        id: 11,
+        title: '11. இருவித்திலைத் தாவரத் தண்டு மற்றும் வேரின் குறுக்கு வெட்டுத் தோற்றம்',
+        aim: 'கூட்டுநுண்ணோக்கி மூலம் தண்டு மற்றும் வேர் நழுவங்களை அடையாளம் காணுதல்.',
+        apparatus: 'கூட்டுநுண்ணோக்கி, கண்ணாடி நழுவம்.',
+        stageHtml: `
+          <div style="width:180px;height:180px;border-radius:50%;border:8px solid #1e293b;background:#f8fafc;display:flex;align-items:center;justify-content:center;text-align:center">
+            <div id="e11-v" style="filter:blur(6px);transition:filter .15s"><div style="font-size:52px">🟢</div><div id="e11-l" style="font-size:12px;font-weight:800">இருவித்திலைத் தண்டு</div></div>
+          </div>
+          <div id="e11-st" class="status-pill">குவியக் குமிழை நகர்த்தித் தெளிவாக்கவும்</div>
+        `,
+        ctrlHtml: `
+          <h3>🔬 நழுவம் & குவியம்</h3>
+          <div class="row"><button class="btn btn-green" onclick="document.getElementById('e11-l').textContent='இருவித்திலைத் தண்டு (வளைய அமைப்பு)';sfx('click')">தண்டு</button><button class="btn btn-blue" onclick="document.getElementById('e11-l').textContent='இருவித்திலை வேர் (ஆரப்போக்கு)';sfx('click')">வேர்</button></div>
+          <div class="s-group"><div class="s-head"><span>குவியம் (Focus)</span><span class="s-val" id="e11-fv">20%</span></div><input id="e11-f" type="range" class="sl" min="0" max="100" value="20" oninput="e11Foc()"></div>
+        `
+      });
+    }
+    function e11Foc() {
+      const v = +document.getElementById('e11-f').value; sfx('focus');
+      document.getElementById('e11-fv').textContent = v + '%';
+      const b = Math.abs(v - 80) / 10;
+      document.getElementById('e11-v').style.filter = `blur(${b}px)`;
+      if (b < 1.2) {
+        document.getElementById('e11-st').textContent = '✓ தெளிவான பிம்பம் கிடைத்தது!';
+        document.getElementById('e11-st').className = 'status-pill ok';
+        document.getElementById('calc-b-11').innerHTML = '• தண்டு: வளைய வடிவ வாஸ்குலார் கற்றை | வேர்: ஆரப்போக்கு அமைப்பு, காஸ்பாரியன் பட்டை.';
+        document.getElementById('conc-11').textContent = 'கொடுக்கப்பட்ட நழுவம் இருவித்திலைத் தாவரத் தண்டு / வேர் என அடையாளம் காணப்பட்டது.';
+        markDone(11);
+      }
+    }
+
+    function exp12() {
+      return shell({
+        id: 12,
+        title: '12. மாதிரிகளைக் கண்டறிதல் (மனித இதயம் & மனித மூளை)',
+        aim: 'மனித இதயம் மற்றும் மூளை மாதிரிகளை அடையாளம் கண்டு அமைப்பை விளக்குதல்.',
+        apparatus: 'மனித இதயம் மற்றும் மூளை மாதிரிகள்.',
+        stageHtml: `<div id="e12-ic" class="anim-heart" style="font-size:90px">🫀</div><div id="e12-st" class="status-pill">மாதிரியைத் தேர்ந்தெடுக்கவும்</div>`,
+        ctrlHtml: `<h3>🫀 மாதிரி தேர்வு</h3><button class="btn btn-red" onclick="e12P('h')">🫀 மனித இதயம்</button><button class="btn btn-purple" onclick="e12P('b')">🧠 மனித மூளை</button>`
+      });
+    }
+    function e12P(o) {
+      sfx('click');
+      document.getElementById('e12-ic').textContent = o === 'h' ? '🫀' : '🧠';
+      const t = o === 'h'
+        ? 'மனித இதயம்: பெரிகார்டியம் உறை, 4 அறைகள் (2 ஆரிக்கிள்கள், 2 வெண்ட்ரிக்கிள்கள்), மூவிதழ் மற்றும் ஈரிதழ் வால்வுகள்.'
+        : 'மனித மூளை: கபாலக் குழியில் உள்ளது, 3 உறைகள், முன்மூளை (பெருமூளை), நடுமூளை, பின்மூளை (சிறுமூளை, பான்ஸ், முகுளம்).';
+      document.getElementById('e12-st').textContent = '✓ அடையாளம் காணப்பட்டது';
+      document.getElementById('e12-st').className = 'status-pill ok';
+      document.getElementById('calc-b-12').innerHTML = t;
+      document.getElementById('conc-12').textContent = 'கொடுக்கப்பட்ட ' + (o === 'h' ? 'மாதிரி மனித இதயம்' : 'மாதிரி மனித மூளை') + ' என அடையாளம் காணப்பட்டது.';
+      markDone(12);
+    }
+
+    function exp13() {
+      return shell({
+        id: 13,
+        title: '13. இரத்தச் செல்களை அடையாளம் காணுதல் (RBC & WBC)',
+        aim: 'நுண்ணோக்கி மூலம் RBC மற்றும் WBC செல்களை அடையாளம் காணுதல்.',
+        apparatus: 'இரத்தச் செல்களின் நழுவம், கூட்டுநுண்ணோக்கி.',
+        stageHtml: `<div id="e13-ic" style="font-size:84px">🔴</div><div id="e13-st" class="status-pill">நழுவத்தைத் தேர்ந்தெடுக்கவும்</div>`,
+        ctrlHtml: `<h3>🩸 இரத்தச் செல்கள்</h3><button class="btn btn-red" onclick="e13P('r')">🔴 RBC (சிவப்பணு)</button><button class="btn btn-blue" onclick="e13P('w')">⚪ WBC (வெள்ளையணு)</button>`
+      });
+    }
+    function e13P(c) {
+      sfx('click');
+      document.getElementById('e13-ic').textContent = c === 'r' ? '🔴' : '⚪';
+      const t = c === 'r'
+        ? 'இரத்தச் சிவப்பணுக்கள் (RBC): இருபுறமும் உட்குழிந்த தட்டு வடிவம், உட்கரு இல்லை, ஹீமோகுளோபின் ஆக்சிஜனைக் கடத்துகிறது.'
+        : 'இரத்த வெள்ளையணுக்கள் (WBC): உட்கரு கொண்டவை, அமீபாய்டு இயக்கம், 5 வகைகள், நோய்களிலிருந்து உடலைப் பாதுகாக்கின்றன.';
+      document.getElementById('e13-st').textContent = '✓ அடையாளம் காணப்பட்டது';
+      document.getElementById('e13-st').className = 'status-pill ok';
+      document.getElementById('calc-b-13').innerHTML = t;
+      document.getElementById('conc-13').textContent = 'கொடுக்கப்பட்ட ' + (c === 'r' ? 'நழுவம் இரத்தச் சிவப்பணு (RBC)' : 'நழுவம் இரத்த வெள்ளையணு (WBC)') + ' என அடையாளம் காணப்பட்டது.';
+      markDone(13);
+    }
+
+    function exp14() {
+      return shell({
+        id: 14,
+        title: '14. நாளமில்லாச் சுரப்பிகளை அடையாளம் காணுதல் (தைராய்டு & கணையம்)',
+        aim: 'தைராய்டு சுரப்பி மற்றும் கணையத்தின் (லாங்கர்ஹான் திட்டுகள்) ஹார்மோன்கள் மற்றும் பணிகளை அறிதல்.',
+        apparatus: 'நாளமில்லாச் சுரப்பி மாதிரிகள் / படங்கள்.',
+        stageHtml: `<div id="e14-ic" style="font-size:84px">🦋</div><div id="e14-st" class="status-pill">சுரப்பியைத் தேர்ந்தெடுக்கவும்</div>`,
+        ctrlHtml: `<h3>🦋 சுரப்பி தேர்வு</h3><button class="btn btn-red" onclick="e14P('t')">🦋 தைராய்டு சுரப்பி</button><button class="btn btn-amber" onclick="e14P('p')">🩸 கணையம் (லாங்கர்ஹான்)</button>`
+      });
+    }
+    function e14P(g) {
+      sfx('click');
+      document.getElementById('e14-ic').textContent = g === 't' ? '🦋' : '🩸';
+      const t = g === 't'
+        ? 'தைராய்டு சுரப்பி: கழுத்துப் பகுதியில் உள்ளது. T₃, T₄ (ஆளுமை ஹார்மோன்) சுரக்கிறது. குறைபாடு: காய்டர், கிரிடினிசம், மிக்ஸிடிமா.'
+        : 'கணையம் (லாங்கர்ஹான் திட்டுகள்): α-செல்கள் குளுக்கோகானையும், β-செல்கள் இன்சுலினையும் சுரந்து இரத்த சர்க்கரையை (80–120 mg/dL) பராமரிக்கின்றன.';
+      document.getElementById('e14-st').textContent = '✓ அடையாளம் காணப்பட்டது';
+      document.getElementById('e14-st').className = 'status-pill ok';
+      document.getElementById('calc-b-14').innerHTML = t;
+      document.getElementById('conc-14').textContent = 'கொடுக்கப்பட்ட ' + (g === 't' ? 'மாதிரி தைராய்டு சுரப்பி' : 'மாதிரி கணையம்') + ' என அடையாளம் காணப்பட்டது.';
+      markDone(14);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => goHome(false));
+    } else {
+      goHome(false);
+    }
+  </script>
+<style>
+.meta-grid{display:none!important}
+.lab-card{background:#fff;color:#0f172a;border:2px solid #0f766e;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 7px 0 #0f766e55}
+.lab-card h3{margin:0 0 8px}
+.lab-off{display:none!important}
+.lab-next{margin:12px 0 4px;padding:12px 20px;border:0;border-radius:10px;background:#0f766e;color:#fff;font:bold 15px inherit;box-shadow:0 5px 0 #134e4a;cursor:pointer}
+.lab-next:active{transform:translateY(4px);box-shadow:0 1px 0 #134e4a}
+.shelf,.tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px;border-radius:10px;min-height:84px;perspective:600px}
+.shelf{background:linear-gradient(#e2e8f0,#cbd5e1);border-bottom:12px solid #92400e}
+.tray{background:repeating-linear-gradient(95deg,#b7793e 0 22px,#a96c34 22px 44px);margin-top:12px;border-bottom:14px solid #6b3f17}
+.obj,.tool{width:104px;min-height:82px;padding:6px;border:2px solid #334155;border-radius:12px;background:linear-gradient(145deg,#fff,#cbd5e1);color:#0f172a;box-shadow:4px 7px 0 #47556988;transform:rotateX(14deg);font-family:inherit;font-weight:700;font-size:12px;line-height:1.35;cursor:pointer;overflow-wrap:anywhere}
+.obj b,.tool b{display:block;font-size:30px}
+.tool{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.tool.off{opacity:.35;filter:grayscale(1)}
+.tool.used{border-color:#15803d;background:#dcfce7}
+.tool.hint{border-color:#f59e0b;box-shadow:0 0 0 4px #fbbf24,4px 7px 0 #47556988}
+.ghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-60%) rotate(-8deg) scale(1.12)}
+.split .stage{transform:perspective(1200px) rotateX(3deg);box-shadow:0 14px 0 #6b3f17,0 24px 30px #0004;transition:outline .15s}
+.stage.drop{outline:5px dashed #f59e0b;outline-offset:3px}
+.lab-log{margin:10px 0 0;padding-left:22px}
+</style>
+<script>
+(function(){
+const ICONS=[['அளவுகோல்','📏'],['கத்தி','🔺'],['எடை','⚖️'],['நூல்','🧵'],['லென்ஸ','🔍'],['லென்சு','🔍'],['வில்லை','🔍'],['திரை','⬜'],['மின்கல','🔋'],['மின்','🔌'],['அம்மீட்டர்','🧭'],['வோல்ட்','🧭'],['சாவி','🔑'],['கம்பி','➰'],['அளவி','🗜️'],['வெப்பநிலை','🌡️'],['குடுவை','⚗️'],['முகவை','🥛'],['சோதனைக்','🧪'],['புனல்','🔻'],['நீர்','💧'],['விளக்கு','🔥'],['தீ','🔥'],['உப்பு','🧂'],['மலர்','🌺'],['பூ','🌺'],['செடி','🌿'],['ஹைட்ரில்லா','🌿'],['நுண்ணோக்கி','🔬'],['நழுவ','🔬'],['மாதிரி','🧫'],['படம்','🖼️']];
+const icon=t=>(ICONS.find(i=>t.includes(i[0]))||[0,'🧰'])[1];
+const el=(tag,cls,html)=>{const e=document.createElement(tag);e.className=cls||'';if(html!=null)e.innerHTML=html;return e};
+let obs;
+
+function draw(cv,key,marks){
+ const x=cv.getContext('2d'),T=Math.PI*2;let n=7;const rnd=()=>(n=(n*16807)%2147483647)/2147483647;
+ const dot=(a,b,r,f,st,w=1.5)=>{x.beginPath();x.arc(a,b,r,0,T);if(f){x.fillStyle=f;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=w;x.stroke()}};
+ const pol=(a,r)=>[300+Math.cos(a)*r,300+Math.sin(a)*r];
+ const cells=(r0,r1,size,f,st)=>{for(let r=r0+size;r<=r1-size*.6;r+=size*1.75){const m=Math.floor(T*r/(size*1.85));for(let i=0;i<m;i++){const[a,b]=pol(i/m*T+rnd()*.03+r,r+rnd()*3-1.5);dot(a,b,size*(.85+rnd()*.25),f,st)}}};
+ const oval=(a,r,rx,ry,f)=>{const[u,v]=pol(a,r);x.beginPath();x.ellipse(u,v,rx,ry,a,0,T);x.fillStyle=f;x.fill()};
+ x.fillStyle='#f6f3ea';x.fillRect(0,0,600,600);
+ if(key==='stem'){
+  dot(300,300,268,'#cfe3cf','#7f1d1d',5);
+  for(let i=0;i<46;i++){const a=i/46*T;x.beginPath();x.moveTo(...pol(a,268));x.lineTo(...pol(a+.02,282+rnd()*12));x.strokeStyle='#9f1239';x.lineWidth=2;x.stroke()}
+  cells(250,268,7,'#f5b5c5','#9f1239');cells(224,252,7,'#7fc6a4','#14665a');cells(186,226,12,'#d9ecd9','#3f7d5c');
+  cells(0,128,19,'#e8f1e4','#5b8a70');cells(126,190,11,'#dcebd8','#5b8a70');
+  for(let i=0;i<8;i++){const a=i/8*T;
+   oval(a,188,15,29,'#b91c5c');oval(a,166,19,25,'#5eb89a');for(let j=0;j<22;j++){const[u,v]=pol(a+(rnd()-.5)*.17,154+rnd()*24);dot(u,v,4,'#a7dcc4','#14665a',1)}
+   oval(a,144,5,22,'#c9d98b');
+   for(let j=0;j<4;j++)for(let k=-1;k<=1;k++){const r=134-j*15,[u,v]=pol(a+k*(11-j*1.6)/r,r);dot(u,v,7.5-j*1.3,'#fff5f5','#b91c1c',3)}}
+ }else if(key==='root'){
+  dot(300,300,262,'#e9d8c2','#7c4a2d',6);
+  for(let i=0;i<34;i++){const a=i/34*T+rnd()*.1;x.beginPath();x.moveTo(...pol(a,262));x.quadraticCurveTo(...pol(a+.05,280),...pol(a+rnd()*.12-.04,290+rnd()*8));x.strokeStyle='#8b5e3c';x.lineWidth=3;x.stroke()}
+  cells(243,262,9,'#d9b99b','#7c4a2d');cells(104,243,15,'#eadfce','#8a7457');cells(82,108,10,'#f3b7b7','#991b1b');cells(66,86,8,'#a7d3bd','#14665a');
+  dot(300,300,72,'#e4efe2');cells(0,72,7,'#e4efe2','#5b8a70');
+  for(let i=0;i<4;i++){const a=i/4*T;oval(a+T/8,52,13,21,'#3f9d7e');
+   for(let r=68;r>=0;r-=13){const[u,v]=pol(a,r);dot(u,v,5+(68-r)/8,'#fff1f2','#b91c1c',3.5)}}
+ }else{
+  x.fillStyle='#fbf0e6';x.fillRect(0,0,600,600);
+  for(let i=0;i<13;i++)for(let j=0;j<13;j++){const a=j*48+(i%2)*24+rnd()*18-6,b=i*48+rnd()*18-6,r=21+rnd()*3;dot(a,b,r,'#e2787f','#b94a58');const g=x.createRadialGradient(a,b,2,a,b,r*.65);g.addColorStop(0,'#fbe4df');g.addColorStop(1,'rgba(226,120,127,0)');dot(a,b,r*.65,g)}
+  for(let i=0;i<40;i++)dot(rnd()*600,rnd()*600,3+rnd()*3,'#8b5fa8');
+  if(key==='wbc')[[300,300,0],[170,190,1],[430,200,2],[190,430,3],[430,420,4]].forEach(([a,b,t])=>{
+   dot(a,b,t===1?33:46,['#eaddf0','#b9c4ec','#cdc6e4','#f3c9c0','#d9c2e6'][t],'#7e5a9b',2);x.fillStyle='#4c1d75';
+   if(t===0){[[-18,-8],[0,-20],[19,-6],[8,17]].forEach(([u,v])=>dot(a+u,b+v,12,'#4c1d75'));x.beginPath();x.moveTo(a-18,b-8);x.lineTo(a,b-20);x.lineTo(a+19,b-6);x.lineTo(a+8,b+17);x.strokeStyle='#4c1d75';x.lineWidth=4;x.stroke()}
+   if(t===1)dot(a+3,b,25,'#3b1a6e');
+   if(t===2){x.beginPath();x.arc(a,b,30,.5,5.2);x.arc(a+12,b-2,13,4.6,1.1,true);x.fill()}
+   if(t>2){dot(a-15,b,17,'#4c1d75');dot(a+17,b+4,16,'#4c1d75');for(let k=0;k<(t===3?70:45);k++){const q=rnd()*T,r=Math.sqrt(rnd())*42;dot(a+Math.cos(q)*r,b+Math.sin(q)*r,t===3?3.5:6,t===3?'#e2553f':'#2e1065')}}});
+ }
+ (marks||[]).forEach(([a,b],i)=>{dot(a,b,17,'#fde047','#111',3);x.fillStyle='#111';x.font='bold 22px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(i+1,a,b)});
+}
+const SL={
+11:[{k:'stem',n:'இருவித்திலைத் தாவரத் தண்டின் குறுக்குவெட்டுத் தோற்றம்',b:'தண்டு',why:'வாஸ்குலார் கற்றைகள் வளையமாக அமைந்துள்ளன; ஒன்றிணைந்தவை, திறந்தவை; அகன்ற பித் உள்ளது.',m:[['புறத்தோல்',300,40],['புறணி',150,150],['ஃபுளோயம்',466,300],['சைலம்',418,300],['பித்',300,300]]},
+ {k:'root',n:'இருவித்திலைத் தாவர வேரின் குறுக்குவெட்டுத் தோற்றம்',b:'வேர்',why:'ஆரப்போக்கு வாஸ்குலார் கற்றைகள், நான்முனைச் சைலம், வேர்த்தூவிகள், அகன்ற புறணி உள்ளன.',m:[['வேர்த்தூவி அடுக்கு',300,48],['புறணி',180,180],['அகத்தோல்',300,204],['ஃபுளோயம்',337,337],['சைலம்',355,300]]}],
+13:[{k:'rbc',n:'இரத்தச் சிவப்பணு (RBC)',b:'சிவப்பணு',why:'இருபுறமும் உட்குழிந்த தட்டு வடிவம்; உட்கரு இல்லை.',m:[]},
+ {k:'wbc',n:'இரத்த வெள்ளையணு (WBC)',b:'வெள்ளையணு',why:'உட்கரு கொண்ட பெரிய செல்கள் காணப்படுகின்றன.',m:[['நியூட்ரோஃபில்',300,240],['லிம்ஃபோசைட்',170,140],['மோனோசைட்',430,140],['ஈசினோஃபில்',190,370],['பேசோஃபில்',430,360]]}]};
+function micro(id,stage,split,log,logBox){
+ [...split.children].forEach(c=>{if(c!==stage)c.classList.add('lab-off')});split.style.gridTemplateColumns='1fr';stage.style.transform='none';
+ const list=SL[id],btn=(c,t)=>`<button type="button" class="lab-next ${c}" style="margin:4px;padding:9px 14px">${t}</button>`;
+ stage.innerHTML=`<style>.mc{width:100%;max-width:440px;text-align:center;color:#0f172a;font-weight:700}.mc canvas{width:100%;border-radius:50%;border:14px solid #111827;background:#000;transition:filter .1s}.mc input{width:100%;height:34px}</style><div class="mc"><p class="say">1. ஒரு கண்ணாடி நழுவத்தை எடுத்து நுண்ணோக்கியின் மேடையில் வையுங்கள்.</p><div>${btn('sl','🔬 நழுவம் A')}${btn('sl','🔬 நழுவம் B')}</div><div class="view lab-off"><canvas width="600" height="600" aria-label="நுண்ணோக்கிக் காட்சி"></canvas><label>2. குவியத் திருகு<input type="range" min="0" max="100" value="5"></label><div>${btn('z','10X')}${btn('z','40X')}</div><div class="ask lab-off"><p>3. இந்த நழுவம் எது?</p>${list.map((o,i)=>btn('an" data-i="'+i,o.b)).join('')}</div><p class="key"></p></div></div>`;
+ const q=c=>stage.querySelector(c),cv=q('canvas'),range=q('input');let cur,sharp;
+ const note=t=>{logBox.classList.remove('lab-off');log.append(Object.assign(document.createElement('li'),{textContent:t}))};
+ const focus=()=>{const d=Math.abs(range.value-sharp);cv.style.filter=`blur(${d<5?0:d/7}px)`;if(d<5&&q('.ask').classList.contains('lab-off')){q('.ask').classList.remove('lab-off');note('குவியம் சரிசெய்யப்பட்டது')}};
+ range.oninput=focus;
+ stage.querySelectorAll('.sl').forEach((b,i)=>b.onclick=()=>{cur=list[i];sharp=i?38:72;sfx('drop');range.value=5;cv.style.transform='';draw(cv,cur.k);q('.view').classList.remove('lab-off');q('.ask').classList.add('lab-off');q('.key').textContent='';focus();note('நழுவம் '+'AB'[i]+' மேடையில் வைக்கப்பட்டது')});
+ stage.querySelectorAll('.z').forEach((b,i)=>b.onclick=()=>{cv.style.clipPath=i?'circle(27% at 50% 50%)':'';cv.style.transform=i?'scale(1.8)':'';cv.parentNode.style.overflow='hidden'});
+ stage.querySelectorAll('.an').forEach(b=>b.onclick=()=>{if(list[+b.dataset.i]!==cur){toast('மீண்டும் உற்று நோக்குங்கள்');return}
+  sfx('click');draw(cv,cur.k,cur.m.map(m=>[m[1],m[2]]));q('.key').textContent=cur.m.map((m,i)=>(i+1)+'. '+m[0]).join('  •  ');
+  note(cur.b+' என அடையாளம் காணப்பட்டது');
+  document.getElementById('calc-b-'+id).innerHTML=cur.why;
+  document.getElementById('conc-'+id).textContent='கொடுக்கப்பட்ட நழுவம் '+cur.n+' என அடையாளம் காணப்பட்டது.'});
+}
+
+function flower(stage,log,logBox){
+ stage.style.transform='none';
+ const O='stroke="#7f1d1d" stroke-width="1.5"';
+ const petal=`<path d="M0 0C-50-18-52-80-18-84Q-6-74 2-86C46-88 52-22 0 0Z" fill="#e11d48" ${O}/><path d="M0-6Q-6-40-20-66M0-6V-70M0-6Q8-40 22-66" fill="none" stroke="#fda4af"/>`;
+ const sepal=[-60,-30,0,30,60].map(a=>`<path d="M0 12Q-13-10 0-46Q13-10 0 12Z" fill="#16a34a" stroke="#14532d" transform="rotate(${a} 0 12)"/>`).join('');
+ const stam='<path d="M-4 30L-2-52H2L4 30Z" fill="#fb7185" stroke="#9f1239"/>'+[-46,-38,-30,-22,-14].map(y=>`<path d="M0 ${y+6}L-11 ${y}M0 ${y+6}L11 ${y}" stroke="#be123c"/><circle cx="-12" cy="${y}" r="3.5" fill="#facc15"/><circle cx="12" cy="${y}" r="3.5" fill="#facc15"/>`).join('');
+ const pist='<path d="M0 30V-70" stroke="#db2777" stroke-width="4"/>'+[-14,-7,0,7,14].map(x=>`<path d="M0-70L${x}-82" stroke="#be123c" stroke-width="2"/><circle cx="${x}" cy="-83" r="4" fill="#b91c1c"/>`).join('')+'<ellipse cy="36" rx="9" ry="13" fill="#4ade80" stroke="#14532d"/>';
+ const parts=[{n:'புல்லி வட்டம்',g:sepal,h:[180,185,0],t:[62,510]},
+  ...[0,72,144,216,288].map((a,i)=>({n:'அல்லி இதழ் '+(i+1),g:petal,h:[180,140,a],t:[44+i*68,400],sc:.68,p:1})),
+  {n:'சூலக வட்டம்',g:pist,h:[180,130,0],t:[298,510],need:'மகரந்தத்தாள் வட்டம்'},
+  {n:'மகரந்தத்தாள் வட்டம்',g:stam,h:[180,130,0],t:[180,510],need:'petals'}];
+ stage.innerHTML='<svg viewBox="0 0 360 580" style="width:100%;max-width:460px;user-select:none"><path d="M180 180V250" stroke="#15803d" stroke-width="8"/><rect x="4" y="262" width="352" height="312" rx="6" fill="#fff" stroke="#475569" stroke-width="2"/><g font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a"><text x="180" y="284">வெள்ளைத்தாள்</text><text x="180" y="306">அல்லி வட்டம் (5 இதழ்கள்)</text><text x="62" y="564">புல்லி வட்டம்</text><text x="180" y="564">மகரந்தத்தாள்</text><text x="298" y="564">சூலக வட்டம்</text></g></svg><p class="tip" aria-live="polite" style="font-weight:700;color:#0f172a"></p>';
+ const svg=stage.querySelector('svg'),tip=stage.querySelector('.tip');let done=0;
+ tip.textContent='புல்லி வட்டத்தையும் 5 இதழ்களையும் ஒவ்வொன்றாக இழுத்துத் தாளில் ஒட்டுங்கள்.';
+ parts.forEach(q=>{
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=q.g;g.style.cssText='cursor:grab;touch-action:none';g.dataset.n=q.n;
+  const at=(x,y,r,k=1)=>g.setAttribute('transform',`translate(${x} ${y}) rotate(${r}) scale(${k})`);at(...q.h);svg.append(g);
+  let d=null;
+  const pt=e=>{const m=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return[m.x,m.y]};
+  const blocked=()=>q.need==='petals'?done<6:q.need&&!parts.find(z=>z.n===q.need).ok;
+  const paste=()=>{q.ok=true;done++;sfx('drop');at(q.t[0],q.t[1],0,q.sc||1);g.style.cursor='default';
+   g.insertAdjacentHTML('beforeend','<rect x="-18" y="-24" width="36" height="11" fill="#fde68a" opacity=".85" transform="rotate(-12 0 -18)"/>');
+   logBox.classList.remove('lab-off');log.append(Object.assign(document.createElement('li'),{textContent:q.n+' பிரித்துத் தாளில் ஒட்டப்பட்டது'}));
+   tip.textContent=done<6?'ஒட்டப்பட்டவை: '+done+' / 8':done===6?'இப்போது நடுவில் உள்ள மகரந்தத்தாள் வட்டத்தைப் பிரித்து ஒட்டுங்கள்.':done===7?'கடைசியாகச் சூலக வட்டத்தை ஒட்டுங்கள்.':'✓ அனைத்துப் பாகங்களும் ஒட்டப்பட்டன.';
+   if(done===8){document.getElementById('calc-b-9').innerHTML='துணை வட்டங்கள்: புல்லி வட்டம், அல்லி வட்டம் (5 இதழ்கள்).<br>இனப்பெருக்க வட்டங்கள்: மகரந்தத்தாள் வட்டம், சூலக வட்டம்.';
+    document.getElementById('conc-9').textContent='செம்பருத்தி மலரின் பாகங்கள் பிரிக்கப்பட்டுப் பார்வைக்குச் சமர்ப்பிக்கப்பட்டன.'}};
+  g.onpointerdown=e=>{if(q.ok)return;if(blocked()){toast('வெளி வட்டப் பாகங்களை முதலில் பிரியுங்கள்');return}d=[e.clientX,e.clientY];g.setPointerCapture(e.pointerId);svg.append(g)};
+  g.onpointermove=e=>{if(d)at(...pt(e),0,q.sc||1)};
+  g.onpointerup=e=>{if(!d)return;const moved=Math.hypot(e.clientX-d[0],e.clientY-d[1])>8;d=null;if(!moved||pt(e)[1]>262)paste();else at(...q.h)};
+  g.onpointercancel=()=>{d=null;at(...q.h)};
+ });
+}
+
+const K='stroke="#1e293b" stroke-width="2"';
+const R=(x,y,w,h,f,r=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${K}/>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${K}/>`;
+const P=(d,f='none')=>`<path d="${d}" fill="${f}" ${K} stroke-linejoin="round"/>`;
+const T=(x,y,t,z=11)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="bold" fill="#0f172a">${t}</text>`;
+const beaker=c=>R(17,34,30,21,c,3)+P('M12 8L16 11V55Q16 58 20 58H44Q48 58 48 55V8')+P('M40 20h8M40 28h8M40 44h8');
+const tube=c=>P('M24 8V48a8 8 0 0 0 16 0V8','#e0f2fe')+P('M24 34V48a8 8 0 0 0 16 0V34Z',c)+P('M21 8H43');
+const meter=l=>R(8,10,48,46,'#334155',5)+R(13,15,38,28,'#fff')+P('M17 36Q32 16 47 36')+P('M32 40L42 23')+T(32,39,l,13)+C(20,50,3,'#ef4444')+C(44,50,3,'#111827');
+const bottle=(c,l)=>R(26,5,12,9,'#475569')+P('M26 14V20L18 28V58H46V28L38 20V14Z',c)+R(21,34,22,14,'#fff')+T(32,44,l,8);
+const dropper=c=>P('M27 6h10v14H27Z','#dc2626')+P('M29 20V46L32 58L35 46V20Z','#e0f2fe')+P('M30 34V46L32 54L34 46V34Z',c);
+const ART={
+scale:R(2,26,60,13,'#fcd34d')+P('M8 26v6M16 26v9M24 26v6M32 26v9M40 26v6M48 26v9M56 26v6')+T(32,52,'100 cm',9),
+knife:P('M32 18L12 52H52Z','#94a3b8')+R(8,52,48,7,'#334155'),
+weights:R(8,34,22,22,'#d4a017')+C(19,30,4,'#d4a017')+R(34,24,22,32,'#d4a017')+C(45,20,4,'#d4a017')+T(45,44,'2N',9),
+object:P('M32 4V20')+C(32,22,3,'none')+P('M20 26H44L50 56H14Z','#78716c')+T(32,47,'?',18),
+thread:R(20,10,24,6,'#a16207')+R(23,16,18,30,'#f43f5e')+R(20,46,24,6,'#a16207')+P('M41 32Q60 40 48 60'),
+lens:P('M32 4Q50 26 32 48Q14 26 32 4Z','#bae6fd')+R(29,48,6,8,'#475569')+R(16,55,32,6,'#475569'),
+holder:P('M20 8Q10 30 32 36Q54 30 44 8')+R(29,36,6,18,'#94a3b8')+R(14,54,36,7,'#334155'),
+gauze:R(8,8,42,42,'#475569')+P('M15 12V46M22 12V46M29 12V46M36 12V46M43 12V46M12 18H46M12 29H46M12 40H46')+C(52,48,9,'#fde047'),
+screen:R(12,6,40,42,'#ffffff')+R(29,48,6,8,'#475569')+R(16,56,32,5,'#475569'),
+cell:R(14,18,36,40,'#1d4ed8',4)+R(14,30,36,14,'#fbbf24')+R(19,11,8,7,'#ef4444')+R(37,11,8,7,'#111827')+T(32,41,'6 V'),
+key:R(6,40,52,16,'#78350f',4)+C(18,40,6,'#d4a017')+C(46,40,6,'#d4a017')+P('M18 36L44 16')+C(46,14,6,'#111827'),
+ammeter:meter('A'),voltmeter:meter('V'),
+rheostat:R(4,44,56,10,'#334155')+R(10,28,44,16,'#d6d3d1',8)+P('M16 28v16M22 28v16M28 28v16M34 28v16M40 28v16M46 28v16M8 14H56M8 14V44M56 14V44')+R(27,10,10,18,'#111827'),
+coil:P('M4 48H12C12 8 26 8 22 40C20 52 16 20 30 18C40 18 30 52 30 40C32 8 48 8 42 40C40 52 38 20 50 20V48H60')+C(6,48,4,'#d4a017')+C(58,48,4,'#d4a017'),
+gauge:P('M24 14H10Q4 14 4 30Q4 50 22 50H28V40H18Q14 40 14 30V26H24Z','#94a3b8')+R(24,16,8,8,'#e2e8f0')+R(32,14,14,14,'#cbd5e1')+R(46,11,16,20,'#64748b')+P('M50 11v20M54 11v20M58 11v20'),
+beaker:beaker('#7dd3fc'),two:'<g transform="translate(-4 12) scale(.65)">'+beaker('#7dd3fc')+'</g><g transform="translate(26 12) scale(.65)">'+beaker('#c4b5fd')+'</g>',
+thermo:P('M27 6a5 5 0 0 1 10 0V42a11 11 0 1 1-10 0Z','#fff')+C(32,51,7,'#dc2626')+R(30,22,4,26,'#dc2626')+P('M37 12h6M37 22h6M37 32h6'),
+stirrer:P('M44 4L18 52')+C(17,54,7,'#bae6fd'),
+naoh:bottle('#e2e8f0','NaOH'),nh4:bottle('#fde68a','NH₄NO₃'),na2:bottle('#e2e8f0','Na₂CO₃'),water:bottle('#7dd3fc','H₂O'),
+salt:P('M14 16L20 8H44L50 16V58H14Z','#f8fafc')+P('M14 16H50')+T(32,40,'உப்பு',12),
+crystal:P('M10 46L22 16L34 24L30 52Z','#2563eb')+P('M30 52L34 24L48 12L56 40Z','#60a5fa')+P('M10 46L30 52L56 40'),
+tube:tube('#7dd3fc'),
+lamp:P('M32 4Q46 20 32 30Q18 20 32 4Z','#f97316')+R(27,30,10,8,'#94a3b8')+P('M22 38H42L52 52Q54 60 44 60H20Q10 60 12 52Z','#a5b4fc'),
+tongs:P('M16 4C24 28 40 36 46 58M48 4C40 28 24 36 18 58')+C(32,32,4,'#64748b'),
+droppers:'<g transform="translate(-12 0)">'+dropper('#ec4899')+'</g><g transform="translate(12 0)">'+dropper('#f97316')+'</g>',
+indicator:'<g transform="translate(-8 14) scale(.75)">'+bottle('#f9a8d4','Ph')+'</g><g transform="translate(24 14) scale(.75)">'+bottle('#fdba74','MO')+'</g>',
+plant:P('M32 60Q28 34 34 6')+[14,26,38,50].map(y=>P(`M32 ${y}Q16 ${y-12} 10 ${y}Q22 ${y+4} 32 ${y}Q48 ${y-12} 54 ${y}Q44 ${y+4} 32 ${y}`,'#22c55e')).join(''),
+funnel:P('M8 12H56L37 36V58H27V36Z','#e0f2fe'),
+match:R(6,36,34,20,'#dc2626')+R(10,40,26,12,'#fde68a')+P('M36 48L52 16')+P('M52 2Q62 14 52 20Q44 12 52 2Z','#f97316'),
+flower:P('M32 36V62')+[0,72,144,216,288].map(a=>`<ellipse cx="32" cy="16" rx="11" ry="15" fill="#ef4444" ${K} transform="rotate(${a} 32 30)"/>`).join('')+P('M32 30L50 8')+C(50,8,4,'#facc15'),
+needle:P('M6 58L40 24')+R(36,6,10,24,'#92400e').replace('<rect','<rect transform="rotate(45 41 18)"'),
+paper:P('M12 4H42L54 16V60H12Z','#fff')+P('M42 4V16H54'),
+chalk:R(8,12,34,10,'#f472b6')+R(20,28,34,10,'#fde047')+R(8,44,34,10,'#60a5fa'),
+graph:R(8,6,48,52,'#fff')+P('M16 6V58M24 6V58M32 6V58M40 6V58M48 6V58M8 16H56M8 26H56M8 36H56M8 46H56'),
+scope:R(12,54,42,7,'#334155')+P('M42 54Q58 34 40 16','none')+P('M20 6L30 4L38 30L28 33Z','#475569')+R(14,40,30,5,'#94a3b8')+C(46,34,5,'#cbd5e1'),
+slide:R(4,22,56,20,'#e0f2fe')+C(32,32,7,'#f87171')+R(7,25,12,14,'#fff')+T(13,35,'S',9),
+heart:P('M32 58C4 40 6 14 22 16Q30 17 32 26Q36 14 48 18C62 24 56 46 32 58Z','#dc2626')+P('M26 17V5M34 24Q34 6 48 8')+P('M32 28Q26 40 34 52'),
+brain:P('M32 12C18 2 4 18 10 30C4 44 20 54 32 46C46 56 62 42 54 30C62 18 46 2 32 12Z','#f9a8d4')+P('M32 12V46M18 20q10 4 2 12q10 4 4 10M46 20q-10 4-2 12q-10 4-4 10M34 46L38 60'),
+gland:P('M30 20C10 4 6 46 24 48Q30 46 30 36H34Q34 46 40 48C58 46 54 4 34 20Z','#fb7185'),
+pancreas:P('M6 30Q14 14 30 28Q46 36 60 24Q60 44 38 44Q22 44 16 50Q4 46 6 30Z','#fbbf24')+P('M12 36Q34 36 56 28')};
+const KIT=[
+'மீட்டர் அளவுகோல்:scale,கத்திமுனை:knife,எடைக்கற்கள் (W₂):weights,தெரியாத பொருள் (W₁):object,நூல்:thread',
+'குவிலென்சு:lens,லென்சு தாங்கி:holder,ஒளியூட்டப்பட்ட கம்பி வலை:gauze,வெள்ளைத்திரை:screen,மீட்டர் அளவுகோல்:scale',
+'மின்கலம் (Bt):cell,சாவி (K):key,அம்மீட்டர் (A):ammeter,வோல்ட்மீட்டர் (V):voltmeter,மின்தடை மாற்றி (Rh):rheostat,கம்பிச்சுருள் (R):coil,திருகு அளவி:gauge',
+'2 முகவைகள்:two,வெப்பநிலைமானி:thermo,கலக்கி:stirrer,NaOH (A):naoh,NH₄NO₃ (B):nh4',
+'250 mL முகவை:beaker,வாலைவடி நீர்:water,உப்புப் பொட்டலங்கள்:salt',
+'படிக காப்பர் சல்பேட்:crystal,சோதனைக் குழாய்:tube,சாராய விளக்கு:lamp,இடுக்கி:tongs',
+'சோதனைக் குழாய்:tube,சொட்டுக்குழாய்கள்:droppers,நிறங்காட்டிகள்:indicator,Na₂CO₃:na2',
+'முகவை:beaker,ஹைட்ரில்லா:plant,புனல்:funnel,சோதனைக் குழாய்:tube,தீக்குச்சி:match',
+'செம்பருத்தி மலர்:flower,பிரிக்கும் ஊசி:needle,வெள்ளைத்தாள்:paper',
+'வண்ணச் சுண்ணக்கட்டி:chalk,வரைபடத்தாள்:graph',
+'கூட்டுநுண்ணோக்கி:scope,கண்ணாடி நழுவம்:slide',
+'இதய மாதிரி:heart,மூளை மாதிரி:brain',
+'இரத்தச் செல் நழுவம்:slide,கூட்டுநுண்ணோக்கி:scope',
+'தைராய்டு மாதிரி:gland,கணைய மாதிரி:pancreas'].map(x=>x.split(',').map(y=>y.split(':')));
+const svg=k=>`<svg viewBox="0 0 64 64" width="64" height="64" style="display:block;margin:auto" aria-hidden="true">${ART[k]}</svg>`;
+function toolArt(t,id){const m=[['NaOH','naoh'],['NH₄','nh4'],['Na₂CO₃','na2'],['பினாப்','droppers'],['மெத்தில்','droppers'],['தீக்குச்சி','match'],['சூடு','lamp'],['பொட்டல','salt'],['இதய','heart'],['மூளை','brain'],['தைராய்டு','gland'],['கணைய','pancreas'],['RBC','slide'],['WBC','slide'],['தண்டு','plant'],['வேர்','plant'],['வோல்ட்','voltmeter'],['சாவி','key'],['கம்பி','coil'],['W₂','weights'],['W₁','object'],['அளவுகோல','scale']].find(a=>t.includes(a[0]));return svg(m?m[1]:KIT[id-1][0][1])}
+function build(id){
+ if(obs)obs.disconnect();
+ const app=document.getElementById('app'),shell=app.querySelector('.exp-shell');if(!shell)return;
+ const boxes=shell.querySelectorAll('.meta-box'),split=shell.querySelector('.split'),stage=split.querySelector('.stage');
+ const table=shell.querySelector('.table-wrap'),calc=shell.querySelector('.calc-box'),conc=shell.querySelector('.conc-box');
+ const calcB=document.getElementById('calc-b-'+id),concP=document.getElementById('conc-'+id),tb=table&&table.querySelector('tbody');
+ const c0=calcB.innerHTML,r0=concP.innerHTML,t0=tb&&tb.innerHTML;
+ const show=e=>{if(!e||!e.classList.contains('lab-off'))return;e.classList.remove('lab-off');setTimeout(()=>e.scrollIntoView({behavior:'smooth',block:'start'}),60)};
+ const next=(label,fn)=>{const b=el('button','lab-next',label);b.type='button';b.onclick=()=>{sfx('click');b.remove();fn()};return b};
+
+ const aim=el('section','lab-card','<h3>🎯 நோக்கம்</h3>'+boxes[0].querySelector('p').outerHTML);
+ const app2=el('section','lab-card lab-off','<h3>🧰 தேவையான கருவிகள்</h3><p>ஒவ்வொரு கருவியையும் தொட்டு எடுத்து ஆய்வக மேசையில் வையுங்கள்.</p><div class="shelf"></div><div class="tray"></div>');
+ const work=el('section','lab-card lab-off','<h3>🧪 செய்முறை</h3><p class="guide" aria-live="polite"></p><div class="shelf tools"></div>');
+ const log=el('section','lab-card lab-off','<h3>📝 நீங்கள் செய்த படிகள்</h3><ol class="lab-log"></ol>');
+ shell.insertBefore(aim,split);shell.insertBefore(app2,split);shell.insertBefore(work,split);
+ shell.insertBefore(log,split.nextSibling);
+ aim.append(next('அடுத்து: கருவிகளை எடு',()=>show(app2)));
+
+ const names=KIT[id-1];
+ const shelf=app2.querySelector('.shelf'),tray=app2.querySelector('.tray');let left=names.length;
+ names.forEach(([n,k])=>{const b=el('button','obj',svg(k)+n);b.type='button';b.onclick=()=>{if(b.parentNode!==shelf)return;sfx('drop');tray.append(b);
+  if(--left===0)app2.append(next('அடுத்து: செய்முறையைத் தொடங்கு',()=>{[split,work].forEach(e=>e.classList.remove('lab-off'));work.scrollIntoView({behavior:'smooth'})}))};shelf.append(b)});
+
+ if(id===9){split.querySelectorAll('button').forEach(b=>b.remove());flower(stage,log.querySelector('ol'),log)}
+ if(SL[id])micro(id,stage,split,log.querySelector('ol'),log);
+ const tools=[],bar=work.querySelector('.tools');
+ (SL[id]?[]:[...shell.querySelectorAll('.split button, .table-wrap button')]).forEach(btn=>{
+  if(/Rec\(|Calc\(/.test(btn.getAttribute('onclick')||''))return;
+  const label=btn.textContent.replace(/^[^\p{L}\p{N}]+/u,'').trim();
+  const tool=el('button','tool',toolArt(label,id)+label);tool.type='button';
+  const use=()=>{if(btn.disabled){toast('முந்தைய படியை முதலில் செய்யுங்கள்');return}btn.click();tool.classList.add('used');show(log);
+   log.querySelector('ol').append(el('li','',label));sync()};
+  let start=null,ghost=null;
+  const over=e=>{const r=stage.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom};
+  const end=()=>{if(ghost)ghost.remove();ghost=start=null;stage.classList.remove('drop')};
+  tool.onpointerdown=e=>{start=[e.clientX,e.clientY];tool.setPointerCapture(e.pointerId)};
+  tool.onpointermove=e=>{if(!start||btn.disabled)return;if(!ghost){if(Math.hypot(e.clientX-start[0],e.clientY-start[1])<8)return;ghost=tool.cloneNode(true);ghost.classList.add('ghost');document.body.append(ghost)}
+   ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';stage.classList.toggle('drop',over(e));
+   if(e.clientY<70)scrollBy(0,-12);else if(e.clientY>innerHeight-70)scrollBy(0,12)};
+  tool.onpointerup=e=>{if(!start)return;const go=!ghost||over(e);end();if(go)use()};
+  tool.onpointercancel=end;
+  tool.onclick=e=>{if(e.detail===0)use()};
+  btn.classList.add('lab-off');tools.push([btn,tool]);bar.append(tool)});
+ const guide=work.querySelector('.guide');
+ const msg=tools.length?'ஒளிரும் கருவியை இழுத்து கீழே உள்ள ஆய்வு மேடையில் விடுங்கள் (அல்லது தொடுங்கள்).':'கீழே உள்ள மேடையிலும் கட்டுப்பாடுகளிலும் செய்முறையைச் செய்யுங்கள்.';
+ guide.textContent=SL[id]?'நழுவத்தை வைத்து, குவியத்தைச் சரிசெய்து, உற்று நோக்கி அடையாளம் காணுங்கள்.':id===9?'பிரிக்கும் ஊசியால் எடுப்பது போல ஒவ்வொரு பாகத்தையும் விரலால் இழுத்துத் தாளில் ஒட்டுங்கள்.':msg;bar.classList.toggle('lab-off',!tools.length);
+
+ [split,table,calc,conc].forEach(e=>e&&e.classList.add('lab-off'));
+ let asked=false,askedR=false;
+ function sync(){
+  let hinted=false;
+  tools.forEach(([b,t])=>{const h=!hinted&&!b.disabled&&!t.classList.contains('used');if(h)hinted=true;t.classList.toggle('off',b.disabled);t.classList.toggle('hint',h)});
+  if(tb&&tb.innerHTML!==t0)show(table);
+  const hasR=concP.innerHTML!==r0;
+  if(!asked&&(hasR||calcB.innerHTML!==c0)){asked=true;(table||split).after(askCalc)}
+  if(hasR&&!askedR&&!calc.classList.contains('lab-off')){askedR=true;calc.after(next('அடுத்து: முடிவைக் காண்க ✅',()=>show(conc)))}
+ }
+ const askCalc=next('அடுத்து: கணக்கீடு 🧮',()=>{show(calc);sync()});
+ obs=new MutationObserver(sync);
+ obs.observe(shell,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['disabled']});
+ sync();
+}
+const orig=openExp;
+openExp=function(id){orig(id);build(id)};
+})();
+</script>
+<style id="bioman-theme">
+:root{--bg:#fdf4ff}
+body{background:linear-gradient(160deg,#fef9c3,#fce7f3 35%,#e0f2fe 70%,#dcfce7) fixed}
+.topbar{background:linear-gradient(90deg,#6d28d9,#db2777,#ea580c);border-bottom-color:#facc15}
+.brand h1{color:#fff}.brand p{color:#fef9c3}
+.tbtn{background:#1d4ed8}.tbtn:hover{background:#1e40af}
+.hero{background:linear-gradient(135deg,#fef08a,#fbcfe8,#bae6fd)}
+.hero h2{color:#6d28d9}.hero p{color:#1e293b}
+.pill:nth-child(2){background:#bae6fd}.pill:nth-child(3){background:#e9d5ff}.pill:nth-child(4){background:#bbf7d0}.pill:nth-child(5){background:#fecdd3}.pill.active{background:#4338ca}
+.card:nth-child(4n+1){background:#e0f2fe}.card:nth-child(4n+2){background:#fae8ff}.card:nth-child(4n+3){background:#dcfce7}.card:nth-child(4n){background:#ffedd5}
+.meta-box:nth-child(odd){background:#eff6ff}.meta-box:nth-child(even){background:#fdf2f8}
+.exp-shell{background:linear-gradient(180deg,#fffbeb,#f0fdfa)}
+footer.site-footer{background:linear-gradient(90deg,#065f46,#1d4ed8,#6d28d9);color:#fef08a;border-top-color:#facc15}
+.credit{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;width:100%;font-size:12px;font-weight:800;color:#fff}
+.topbar .credit{margin-top:6px}
+@media(max-width:600px){.topbar{position:static}}
+</style>
+</body>
+</html>
