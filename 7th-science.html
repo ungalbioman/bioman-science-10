@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bioman Blogs Tamil | 7-ஆம் வகுப்பு அறிவியல் – பருவம் வாரியான 1 மதிப்பெண் வினா-விடைகள்</title>
+<style>
+:root {
+  --bg: #f1f6f6;
+  --surface: #ffffff;
+  --surface-2: #eaf3f2;
+  --text: #0f2424;
+  --muted: #466363;
+  --border: #cde0de;
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --primary-soft: #ccfbf1;
+  --accent: #d97706;
+  --accent-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --info: #0369a1;
+  --info-soft: #e0f2fe;
+  --purple: #7e22ce;
+  --purple-soft: #f3e8ff;
+  --shadow: 0 2px 10px rgba(15, 36, 36, 0.06);
+  --radius: 14px;
+}
+[data-theme="dark"] {
+  --bg: #0c1616;
+  --surface: #152323;
+  --surface-2: #1d3030;
+  --text: #eaf5f4;
+  --muted: #98b8b6;
+  --border: #2a4242;
+  --primary: #14b8a6;
+  --primary-dark: #0d9488;
+  --primary-soft: #103835;
+  --accent: #f59e0b;
+  --accent-soft: #3a2a0b;
+  --danger: #f87171;
+  --danger-soft: #3b1518;
+  --info: #38bdf8;
+  --info-soft: #0c2c3d;
+  --purple: #c084fc;
+  --purple-soft: #2e1745;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.36);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Noto Sans Tamil", "Latha", "Vijaya", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+button, select, input { font-family: inherit; font-size: 0.95rem; }
+
+.topbar {
+  background: linear-gradient(135deg, #134e4a 0%, #0f766e 60%, #0d9488 100%);
+  color: #fff;
+  padding: 16px 16px 12px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 3px 14px rgba(0,0,0,0.16);
+}
+.topbar-inner { max-width: 960px; margin: 0 auto; }
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.brand-title h1 {
+  font-size: clamp(1.02rem, 3.2vw, 1.38rem);
+  font-weight: 800;
+  line-height: 1.3;
+}
+.brand-sub { font-size: 0.78rem; opacity: 0.92; margin-top: 2px; }
+.icon-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.icon-btn {
+  background: rgba(255,255,255,0.16);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.24);
+  border-radius: 10px;
+  padding: 7px 11px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.84rem;
+  min-height: 38px;
+}
+.icon-btn:hover { background: rgba(255,255,255,0.28); }
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: rgba(0,0,0,0.22);
+  padding: 4px;
+  border-radius: 12px;
+}
+.mode-tab {
+  background: transparent;
+  color: rgba(255,255,255,0.9);
+  border: none;
+  border-radius: 9px;
+  padding: 9px 6px;
+  font-weight: 700;
+  font-size: clamp(0.8rem, 2.5vw, 0.92rem);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.mode-tab.active {
+  background: #ffffff;
+  color: #134e4a;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+}
+
+.container { max-width: 960px; margin: 0 auto; padding: 14px 12px 60px; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.stat-num { font-size: 1.25rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+.stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.term-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+@media (max-width: 520px) {
+  .term-bar { grid-template-columns: repeat(2, 1fr); }
+}
+.term-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 8px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  min-height: 42px;
+  transition: all 0.16s;
+}
+.term-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.filter-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .filter-row { grid-template-columns: 1.2fr 1fr; }
+}
+.input-field, .select-field {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  min-height: 44px;
+}
+.input-field:focus, .select-field:focus { outline: none; border-color: var(--primary); }
+.chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 36px;
+  transition: all 0.15s;
+}
+.chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.chip:hover:not(.active) { border-color: var(--primary); }
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  min-height: 42px;
+  transition: all 0.16s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-accent { background: var(--accent); color: #fff; }
+.btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-sm { padding: 6px 11px; font-size: 0.8rem; min-height: 34px; border-radius: 8px; }
+
+.unit-banner {
+  background: linear-gradient(90deg, var(--primary-soft), var(--surface));
+  border-left: 5px solid var(--primary);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 18px 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.unit-banner h2 { font-size: 1.02rem; font-weight: 800; color: var(--text); }
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.badge-mcq { background: var(--primary-soft); color: var(--primary); }
+.badge-fill { background: var(--info-soft); color: var(--info); }
+.badge-tf { background: var(--accent-soft); color: var(--accent); }
+.badge-match { background: var(--purple-soft); color: var(--purple); }
+.badge-ar { background: var(--danger-soft); color: var(--danger); }
+.badge-term { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+.q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.q-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.star-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  color: var(--muted);
+  line-height: 1;
+}
+.star-btn.starred { color: #eab308; }
+.q-text { font-size: 0.98rem; font-weight: 600; margin-bottom: 10px; color: var(--text); }
+
+.opt-list { display: grid; grid-template-columns: 1fr; gap: 7px; margin-bottom: 10px; }
+@media (min-width: 600px) {
+  .opt-list.two-col { grid-template-columns: 1fr 1fr; }
+}
+.opt-btn {
+  text-align: left;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  transition: all 0.14s;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+.opt-btn.selected { border-color: var(--info); background: var(--info-soft); }
+.opt-btn.correct { border-color: var(--primary); background: var(--primary-soft); color: var(--text); font-weight: 700; }
+.opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--text); }
+.opt-key { font-weight: 800; color: var(--primary); flex-shrink: 0; }
+
+.ans-box {
+  background: var(--primary-soft);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  padding: 9px 12px;
+  margin-top: 8px;
+  font-size: 0.91rem;
+  color: var(--text);
+}
+.ans-box.hidden { display: none; }
+.ans-fix { margin-top: 4px; font-size: 0.87rem; color: var(--muted); }
+
+.table-wrap { overflow-x: auto; }
+.match-table, .report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 0.89rem;
+}
+.match-table th, .match-table td, .report-table th, .report-table td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+.match-table th, .report-table th { background: var(--surface-2); font-weight: 700; font-size: 0.82rem; }
+.match-select {
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.86rem;
+}
+.match-select.ok { border-color: var(--primary); background: var(--primary-soft); }
+.match-select.bad { border-color: var(--danger); background: var(--danger-soft); }
+
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 7px;
+  margin: 10px 0;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.unit-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+.unit-check input { width: 17px; height: 17px; accent-color: var(--primary); flex-shrink: 0; }
+
+.progress-wrap { background: var(--surface-2); border-radius: 999px; height: 10px; overflow: hidden; margin: 10px 0; }
+.progress-fill { background: var(--primary); height: 100%; width: 0%; transition: width 0.25s ease; }
+.quiz-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.timer-pill {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+.nav-pills { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0; }
+.nav-pill {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.nav-pill.current { border: 2px solid var(--primary); }
+.nav-pill.answered { background: var(--info-soft); border-color: var(--info); color: var(--info); }
+
+.result-hero {
+  text-align: center;
+  padding: 18px 12px;
+  background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.score-big { font-size: 2.2rem; font-weight: 900; color: var(--primary); }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+}
+.modal-box h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.modal-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f2424;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s;
+  z-index: 120;
+}
+.toast.show { opacity: 1; }
+.hidden { display: none !important; }
+.empty-state { text-align: center; padding: 36px 16px; color: var(--muted); }
+
+@media print {
+  .topbar, .no-print, .star-btn, .q-actions { display: none !important; }
+  body { background: #fff; color: #000; }
+  .container { max-width: 100%; padding: 0; }
+  .q-card { box-shadow: none; break-inside: avoid; border: 1px solid #bbb; margin-bottom: 8px; padding: 10px; }
+  .ans-box.hidden { display: none; }
+}
+
+.topbar{background:linear-gradient(135deg,#4c1d95,#be185d 55%,#c2410c)}
+.blog-name{font-size:1.1rem;font-weight:800;color:#fde047}
+.icon-btn{border:none;background:#0369a1}
+#btnPrint{background:#15803d}
+.mode-tab{color:#fff}
+.mode-tab:nth-child(1){background:#1d4ed8}.mode-tab:nth-child(2){background:#15803d}.mode-tab:nth-child(3){background:#b91c1c}
+.mode-tab.active{background:#fde047;color:#1f1147}
+.chip,.chip:hover:not(.active){color:#fff;border:2px solid transparent;background:#1d4ed8}
+.chip:nth-child(5n+2){background:#7e22ce}.chip:nth-child(5n+3){background:#be185d}.chip:nth-child(5n+4){background:#c2410c}.chip:nth-child(5n){background:#0f766e}
+.chip:hover:not(.active){filter:brightness(1.15)}
+.chip.active{background:#fde047;color:#1f1147;border-color:#b45309}
+.btn-primary,.btn-primary:hover{background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff}
+.btn-accent{background:linear-gradient(135deg,#c2410c,#db2777);color:#fff}
+.btn-outline,.btn-outline:hover{background:linear-gradient(135deg,#0369a1,#0f766e);color:#fff;border-color:transparent}
+.btn-danger{background:#dc2626;color:#fff}
+.site-footer{background:linear-gradient(135deg,#4c1d95,#be185d 55%,#c2410c);color:#fff;text-align:center;padding:16px 12px;font-weight:700;font-size:.85rem}
+.site-footer div:first-child{color:#fde047;font-size:1rem}
+@media print{.site-footer{display:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand-title">
+        <div class="blog-name">🧬 Bioman Blogs Tamil</div>
+        <h1>7-ஆம் வகுப்பு அறிவியல் – 1 மதிப்பெண் வினா-விடைகள்</h1>
+        <div class="brand-sub">தமிழ்நாடு சமச்சீர் கல்வி • 3 பருவங்கள் (19 பாடங்கள்)</div>
+      </div>
+      <div class="icon-actions">
+        <button class="icon-btn" id="btnTheme" type="button" title="இருள் / ஒளி நிலை">🌙</button>
+        <button class="icon-btn" id="btnPrint" type="button" title="அச்சிடு / PDF">🖨️ அச்சிடு</button>
+      </div>
+    </div>
+    <nav class="mode-tabs" role="tablist">
+      <button class="mode-tab active" data-mode="study" type="button">📖 படிப்பு முறை</button>
+      <button class="mode-tab" data-mode="practice" type="button">✍️ பயிற்சித் தேர்வு</button>
+      <button class="mode-tab" data-mode="exam" type="button">⏱️ நேரத் தேர்வு</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="stats-grid no-print" id="statsGrid"></section>
+
+  <!-- MODE 1: STUDY -->
+  <section id="viewStudy">
+    <div class="panel no-print">
+      <div class="term-bar" id="studyTermBar">
+        <button class="term-btn active" data-sterm="1" type="button">📘 பருவம் 1 (7)</button>
+        <button class="term-btn" data-sterm="2" type="button">📗 பருவம் 2 (6)</button>
+        <button class="term-btn" data-sterm="3" type="button">📙 பருவம் 3 (6)</button>
+        <button class="term-btn" data-sterm="all" type="button">📚 அனைத்துப் பருவம்</button>
+      </div>
+      <div class="filter-row">
+        <select class="select-field" id="studyUnitSelect" aria-label="பாடம் தேர்வு"></select>
+        <input class="input-field" id="studySearch" type="search" placeholder="🔍 வினா அல்லது விடை தேடு..." aria-label="தேடு">
+      </div>
+      <div class="chip-group" id="studyTypeChips"></div>
+      <div class="toolbar-row">
+        <span id="studyCountInfo" style="font-size:0.86rem;font-weight:700;color:var(--muted);"></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="btnToggleAllAns" type="button">👁️ அனைத்து விடைகளும் காட்டு</button>
+          <button class="btn btn-outline btn-sm" id="btnResetStudy" type="button">↺ மீட்டமை</button>
+        </div>
+      </div>
+    </div>
+    <div id="studyList"></div>
+  </section>
+
+  <!-- MODE 2: PRACTICE -->
+  <section id="viewPractice" class="hidden">
+    <div id="practiceSetup" class="panel">
+      <h2 style="font-size:1.05rem;margin-bottom:8px;">✍️ பருவம் வாரியான பயிற்சித் தேர்வு</h2>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">விரும்பும் பருவம் / பாடங்கள் மற்றும் வினா வகைகளைத் தேர்ந்தெடுத்து உடனடி விடையுடன் பயிற்சி செய்யலாம்.</p>
+      <div class="chip-group" id="pracQuickBtns">
+        <button class="chip active" data-quick="all" type="button">அனைத்து 3 பருவங்கள்</button>
+        <button class="chip" data-quick="1" type="button">பருவம் 1 (7 பாடங்கள்)</button>
+        <button class="chip" data-quick="2" type="button">பருவம் 2 (6 பாடங்கள்)</button>
+        <button class="chip" data-quick="3" type="button">பருவம் 3 (6 பாடங்கள்)</button>
+        <button class="chip" data-quick="none" type="button">அனைத்தும் நீக்கு</button>
+      </div>
+      <div class="unit-grid" id="pracUnitGrid"></div>
+      <div style="margin-top:10px;font-weight:700;font-size:0.88rem;">வினா வகைகள்:</div>
+      <div class="chip-group" id="pracTypeChips">
+        <button class="chip active" data-ptype="mcq" type="button">சரியான விடை</button>
+        <button class="chip active" data-ptype="tf" type="button">சரியா / தவறா</button>
+        <button class="chip active" data-ptype="fill" type="button">நிரப்புக</button>
+        <button class="chip active" data-ptype="match" type="button">பொருத்துக</button>
+        <button class="chip active" data-ptype="ar" type="button">ஒப்புமை &amp; கூற்று</button>
+      </div>
+      <div class="toolbar-row">
+        <label style="display:flex;align-items:center;gap:6px;font-size:0.88rem;font-weight:600;cursor:pointer;">
+          <input type="checkbox" id="pracShuffle" checked style="width:17px;height:17px;accent-color:var(--primary);"> வினாக்களை வரிசை மாற்று (Shuffle)
+        </label>
+        <button class="btn btn-primary" id="btnStartPractice" type="button">🚀 பயிற்சி தொடங்கு</button>
+      </div>
+    </div>
+    <div id="practiceRunner" class="hidden">
+      <div class="panel">
+        <div class="quiz-header">
+          <div style="font-weight:800;font-size:0.95rem;" id="pracProgressText">வினா 1 / 10</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="badge badge-mcq" id="pracScoreBadge">சரி: 0 | தவறு: 0</span>
+            <button class="btn btn-outline btn-sm" id="btnExitPractice" type="button">✕ வெளியேறு</button>
+          </div>
+        </div>
+        <div class="progress-wrap"><div class="progress-fill" id="pracProgressFill"></div></div>
+      </div>
+      <div id="pracCardHost"></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px;">
+        <button class="btn btn-outline" id="btnPracPrev" type="button">← முந்தையது</button>
+        <button class="btn btn-primary" id="btnPracNext" type="button">அடுத்தது →</button>
+      </div>
+    </div>
+    <div id="practiceResult" class="hidden panel"></div>
+  </section>
+
+  <!-- MODE 3: TIMED EXAM -->
+  <section id="viewExam" class="hidden">
+    <div id="examSetup" class="panel">
+      <h2 style="font-size:1.05rem;margin-bottom:8px;">⏱️ பருவம் வாரியான நேரத் தேர்வு</h2>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">சரியான விடை (MCQ) மற்றும் சரியா/தவறா வினாக்களில் தானியங்கி மதிப்பெண் மற்றும் பாடம் வாரியான அறிக்கை பெறலாம்.</p>
+      <div class="filter-row" style="margin-bottom:10px;">
+        <div>
+          <label style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:4px;">பருவம் தேர்வு:</label>
+          <select class="select-field" id="examTermSelect">
+            <option value="all">அனைத்து 3 பருவங்களும் (19 பாடங்கள்)</option>
+            <option value="1">பருவம் 1 மட்டும் (7 பாடங்கள்)</option>
+            <option value="2">பருவம் 2 மட்டும் (6 பாடங்கள்)</option>
+            <option value="3">பருவம் 3 மட்டும் (6 பாடங்கள்)</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:4px;">வினாக்களின் எண்ணிக்கை:</label>
+          <select class="select-field" id="examCountSelect">
+            <option value="10">10 வினாக்கள் (10 நிமிடம்)</option>
+            <option value="20" selected>20 வினாக்கள் (20 நிமிடம்)</option>
+            <option value="30">30 வினாக்கள் (30 நிமிடம்)</option>
+            <option value="50">50 வினாக்கள் (45 நிமிடம்)</option>
+          </select>
+        </div>
+      </div>
+      <div class="toolbar-row">
+        <span style="font-size:0.84rem;color:var(--muted);">ஒரு வினாவிற்கு 1 மதிப்பெண் • எதிர்மறை மதிப்பெண் இல்லை</span>
+        <button class="btn btn-primary" id="btnStartExam" type="button">⏱️ தேர்வு தொடங்கு</button>
+      </div>
+    </div>
+
+    <div id="examRunner" class="hidden">
+      <div class="panel">
+        <div class="quiz-header">
+          <div style="font-weight:800;" id="examProgressText">வினா 1 / 20</div>
+          <div class="timer-pill" id="examTimer">20:00</div>
+        </div>
+        <div class="nav-pills" id="examNavPills"></div>
+      </div>
+      <div id="examCardHost"></div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;">
+        <button class="btn btn-outline" id="btnExamPrev" type="button">← முந்தையது</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-accent" id="btnExamSubmitAsk" type="button">✅ தேர்வு சமர்ப்பி</button>
+          <button class="btn btn-primary" id="btnExamNext" type="button">அடுத்தது →</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="examResult" class="hidden"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <h3>தேர்வைச் சமர்ப்பிக்கவா?</h3>
+    <p id="modalMsg"></p>
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" id="btnModalCancel" type="button">ரத்து செய்</button>
+      <button class="btn btn-primary btn-sm" id="btnModalOk" type="button">சமர்ப்பி</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  const UNITS = [{"id":"T1-1","term":1,"unitNo":1,"title":"அளவீட்டியல்","mcq":[{"q":"பின்வருவனவற்றுள் எது வழி அளவு?","o":["நிறை","நேரம்","பரப்பு","நீளம்"],"a":2},{"q":"பின்வருவனவற்றுள் எது சரி?","o":["1L = 1cc","1L = 10cc","1L = 100cc","1L = 1000cc"],"a":3},{"q":"அடர்த்தியின் SI அலகு _______.","o":["கிகி/மீ²","கிகி/மீ³","கிகி/மீ","கி/மீ³"],"a":1},{"q":"சம நிறையுள்ள இரு கோளங்களின் கன அளவுகளின் விகிதம் 2:1 எனில் அவற்றின் அடர்த்தியின் விகிதம் _______.","o":["1:2","2:1","4:1","1:4"],"a":0},{"q":"ஒளி ஆண்டு என்பது எதன் அலகு?","o":["தொலைவு","நேரம்","அடர்த்தி","நீளம் மற்றும் நேரம்"],"a":0}],"fill":[{"q":"ஒழுங்கற்ற வடிவமுள்ள பொருள்களின் பருமனை அளக்க _______ விதி பயன்படுகிறது.","a":"நீர் இடப்பெயர்ச்சி"},{"q":"ஒரு கன மீட்டர் என்பது _______ கன சென்டிமீட்டர்.","a":"1,000,000 (10⁶)"},{"q":"பாதரசத்தின் அடர்த்தி _______.","a":"13,600 கிகி/மீ³ (13.6 கி/செமீ³)"},{"q":"ஒரு வானியல் அலகு என்பது _______.","a":"1.496 × 10¹¹ மீ"},{"q":"ஓர் இலையின் பரப்பை _______ பயன்படுத்தி கணக்கிடலாம்.","a":"வரைபடத் தாள்"}],"tf":[{"q":"ஒரு பொருளின் எல்லை அடைத்துக் கொள்ளும் இடமே அப்பொருளின் பரப்பளவு ஆகும்.","a":false,"fix":"ஒரு பொருளின் மேற்பரப்பின் அளவே அதன் பரப்பளவு ஆகும்."},{"q":"திரவங்களின் கன அளவை அளவிடும் முகவை மூலம் அளக்கலாம்.","a":true},{"q":"நீர் மண்ணெண்ணெயை விட அதிக அடர்த்தி கொண்டது.","a":true},{"q":"இரும்புக் குண்டு பாதரசத்தில் மிதக்கும்.","a":true},{"q":"ஓரலகு பருமனில் குறைந்த எண்ணிக்கையிலான மூலக்கூறுகளைக் கொண்ட பொருள் அடர்த்தி அதிகமுடைய பொருள் எனப்படும்.","a":false,"fix":"ஓரலகு பருமனில் குறைந்த எண்ணிக்கையிலான மூலக்கூறுகளைக் கொண்ட பொருள் அடர்த்தி குறைவுடைய பொருள் எனப்படும்."}],"match":[["பரப்பு","மீ²"],["தொலைவு","ஒளி ஆண்டு"],["அடர்த்தி","கிகி/மீ³"],["கன அளவு","மீ³"],["நிறை","கிகி"],["பரப்பு (கருவி/வடிவம்)","தள வடிவ பொருள்"],["நீளம்","கயிறு"],["அடர்த்தி (CGS)","கி/செமீ³"],["கன அளவு (கருவி)","அளவிடும் முகவை"],["நிறை (வரையறை)","பொருளின் அளவு"]],"ar":[{"q":"ஏறுவரிசையில் எழுதுக: 1L, 100cc, 10L, 10cc","a":"10cc, 100cc, 1L, 10L"},{"q":"அடர்த்தியின் ஏறுவரிசையில் எழுதுக: தாமிரம், அலுமினியம், தங்கம், இரும்பு","a":"அலுமினியம், இரும்பு, தாமிரம், தங்கம்"},{"q":"ஒப்புமை: பரப்பு : மீ² :: கன அளவு : _______","a":"மீ³"},{"q":"ஒப்புமை: திரவம் : லிட்டர் :: திடப்பொருள் : _______","a":"கிலோகிராம்"},{"q":"ஒப்புமை: நீர் : மண்ணெண்ணெய் :: _______ : அலுமினியம்","a":"இரும்பு"},{"q":"கூற்று: கல்லின் கன அளவை அளவிடும் முகவை மூலம் அளக்கலாம். | காரணம்: கல் ஒழுங்கற்ற வடிவமுடைய பொருள்.","a":"கூற்று மற்றும் காரணம் இரண்டும் சரி; காரணம் சரியான விளக்கம்."},{"q":"கூற்று: மரக்கட்டை நீரில் மிதக்கும். | காரணம்: நீர் ஒளி ஊடுருவும் திரவம்.","a":"கூற்று மற்றும் காரணம் இரண்டும் சரி; ஆனால் காரணம் சரியான விளக்கமல்ல."},{"q":"கூற்று: இரும்புக் குண்டு நீரில் மூழ்கும். | காரணம்: நீர் இரும்பை விட அடர்த்தி அதிகமுடையது.","a":"கூற்று சரி; ஆனால் காரணம் தவறு."}]},{"id":"T1-2","term":1,"unitNo":2,"title":"விசையும் இயக்கமும்","mcq":[{"q":"r ஆரம் கொண்ட வட்டப்பாதையில் பாதி வட்டம் கடந்தபின் இடப்பெயர்ச்சி _______.","o":["சுழி","r","2r","r/2"],"a":2},{"q":"கொடுக்கப்பட்டுள்ள திசைவேகம்–காலம் வரைபடத்திலிருந்து பொருள் எவ்வாறு இயங்குகிறது?","o":["சீரான இயக்கத்தில்","ஓய்வு நிலையில்","சீரற்ற இயக்கத்தில்","சீரான முடுக்கத்தில்"],"a":3},{"q":"சிறுவன் குடை இராட்டினத்தில் 10 மீ/வி மாறாத வேகத்தில் சுற்றி வருகிறான். இதன் மூலம் அறிவது:","o":["ஓய்வு நிலையில் உள்ளான்","முடுக்கப்படாத இயக்கம்","முடுக்கப்பட்ட இயக்கம்","மாறாத திசைவேகம்"],"a":2},{"q":"ஒரு பொருளின் சமநிலையை எவ்வாறு அதிகரிக்கலாம்?","o":["ஈர்ப்பு மையத்தின் உயரத்தினைக் குறைத்தல்","ஈர்ப்பு மையத்தின் உயரத்தினை அதிகரித்தல்","பொருளின் உயரத்தை அதிகரித்தல்","அடிப்பரப்பின் அகலத்தைக் குறைத்தல்"],"a":0}],"fill":[{"q":"இரு இடங்களுக்கு இடையே உள்ள மிகக் குறைந்த தூரம் _______ எனப்படும்.","a":"இடப்பெயர்ச்சி"},{"q":"திசைவேகம் மாறுபடும் வீதம் _______ ஆகும்.","a":"முடுக்கம்"},{"q":"ஒரு பொருளின் திசைவேகம் காலத்தைப் பொருத்து அதிகரித்தால் அது _______ முடுக்கம் பெற்றிருக்கிறது.","a":"நேர்"},{"q":"வேகம்–காலம் வரைபடத்தின் சாய்வு _______ மதிப்பினைத் தருகிறது.","a":"முடுக்கம்"},{"q":"ஒரு பொருள் நகர்த்தப்படும்போது _______ சமநிலையில் அதன் ஈர்ப்பு மைய நிலை மாறுவதில்லை.","a":"நடுநிலை"}],"tf":[],"match":[["இடப்பெயர்ச்சி","மீட்டர்"],["வெற்றிடத்தில் ஒளியின் திசைவேகம்","சீரான திசைவேகம்"],["கப்பலின் வேகம்","நாட்"],["ஒழுங்கான பொருள்களின் ஈர்ப்பு மையம்","வடிவியல் மையம்"],["சமநிலை","அகலமான அடிப்பரப்பு"]],"ar":[{"q":"ஒப்புமை: திசைவேகம் : மீ/விநாடி :: முடுக்கம் : _______","a":"மீ/விநாடி²"},{"q":"ஒப்புமை: அளவுகோலின் நீளம் : மீட்டர் :: வானூர்தியின் வேகம் : _______","a":"நாட்"},{"q":"ஒப்புமை: இடப்பெயர்ச்சி/காலம் : திசைவேகம் :: தொலைவு/காலம் : _______","a":"வேகம்"}]},{"id":"T1-3","term":1,"unitNo":3,"title":"நம்மைச் சுற்றியுள்ள பருப்பொருள்கள்","mcq":[{"q":"கீழ்க்கண்டவற்றுள் உலோகம் எது?","o":["இரும்பு","ஆக்சிஜன்","ஹீலியம்","தண்ணீர்"],"a":0},{"q":"ஆக்சிஜன், ஹைட்ரஜன், சல்பர் ஆகியவை எதற்கான உதாரணம்?","o":["உலோகம்","அலோகம்","உலோகப்போலிகள்","மந்த வாயுக்கள்"],"a":1},{"q":"ஒரு தனிமம் அல்லது சேர்மத்தின் மூலக்கூறைக் குறிக்கும் எளிய அறிவியல் முறை _______.","o":["கணித வாய்ப்பாடு","வேதியியல் வாய்ப்பாடு","கணிதக் குறியீடு","வேதியியல் குறியீடு"],"a":1},{"q":"அறை வெப்பநிலையில் திரவமாக உள்ள உலோகம் எது?","o":["குளோரின்","சல்பர்","பாதரசம்","வெள்ளி"],"a":2},{"q":"பளபளப்பான, வளையக்கூடிய, ஒளிரும் தன்மையுள்ள தனிமம் எது?","o":["அலோகம்","உலோகம்","உலோகப்போலிகள்","வாயுக்கள்"],"a":1}],"fill":[{"q":"பருப்பொருளின் தனித்துக் காணப்படக்கூடிய மிகச் சிறிய துகள் _______.","a":"அணு"},{"q":"ஒரு கார்பன் மற்றும் இரண்டு ஆக்சிஜன் அணுக்களைக் கொண்ட சேர்மம் _______.","a":"கார்பன் டை ஆக்சைடு"},{"q":"_______ மின்சாரத்தைக் கடத்தும் ஒரே அலோகம்.","a":"கிராஃபைட்"},{"q":"தனிமங்கள் _______ வகையான அணுக்களால் உருவாக்கப்பட்டுள்ளன.","a":"ஒரே"},{"q":"சில தனிமங்களின் _______ லத்தீன் அல்லது கிரேக்கப் பெயர்களிலிருந்து பெறப்படுகின்றன.","a":"குறியீடுகள்"},{"q":"இதுவரை அறியப்பட்ட தனிமங்களின் எண்ணிக்கை _______.","a":"118"},{"q":"தனிமங்கள் தூய பொருள்களின் _______ வடிவம்.","a":"எளிமையான"},{"q":"தனிமக் குறியீட்டின் முதல் எழுத்தை எப்போதும் _______ எழுத்தால் எழுத வேண்டும்.","a":"பெரிய"},{"q":"மூன்றுக்கும் மேற்பட்ட அணுக்களைக் கொண்டவை _______ மூலக்கூறுகள்.","a":"பல அணு"},{"q":"_______ வளிமண்டலத்தில் அதிகளவு காணப்படும் வாயு.","a":"நைட்ரஜன்"}],"tf":[{"q":"இரண்டு வேறுபட்ட தனிமங்கள் ஒரே விதமான அணுக்களைக் கொண்டிருக்கலாம்.","a":false,"fix":"இரண்டு வேறுபட்ட தனிமங்கள் வெவ்வேறு விதமான அணுக்களைக் கொண்டிருக்கும்."},{"q":"தனிமங்கள் மற்றும் சேர்மங்கள் தூய பொருள்களாகும்.","a":true},{"q":"அணுக்கள் தனித்து இருக்க முடியாது; மூலக்கூறுகளாகவே உள்ளன.","a":false,"fix":"மந்த வாயு அணுக்கள் தனித்து இருக்க முடியும்."},{"q":"NaCl என்பது ஒரு சோடியம் குளோரைடு மூலக்கூறைக் குறிக்கிறது.","a":true},{"q":"ஆர்கான் வாயு ஓரணு வாயுவாகும்.","a":true}],"match":[],"ar":[{"q":"ஒப்புமை: பாதரசம் : அறை வெப்பநிலையில் திரவம் :: ஆக்சிஜன் : _______","a":"அறை வெப்பநிலையில் வாயு"},{"q":"ஒப்புமை: மின்சாரத்தைக் கடத்தும் அலோகம் : _______ :: மின்சாரத்தைக் கடத்தும் உலோகம் : தாமிரம்","a":"கிராஃபைட்"},{"q":"ஒப்புமை: தனிமங்கள் : இணைந்து சேர்மங்களை உருவாக்குகின்றன :: சேர்மங்கள் : _______","a":"சிதைந்து தனிமங்களை உருவாக்குகின்றன"},{"q":"ஒப்புமை: அணுக்கள் : தனிமத்தின் அடிப்படைத் துகள் :: _______ : சேர்மத்தின் அடிப்படைத் துகள்","a":"மூலக்கூறுகள்"},{"q":"கூற்று: ஆக்சிஜன் ஒரு சேர்மம். | காரணம்: ஆக்சிஜனை எளிய வகையில் உடைக்க முடியாது.","a":"கூற்று தவறு; காரணம் சரி."},{"q":"கூற்று: ஹைட்ரஜன் ஒரு தனிமம். | காரணம்: ஹைட்ரஜனை எளிய வகையில் உடைக்க முடியாது.","a":"கூற்று மற்றும் காரணம் இரண்டும் சரி; காரணம் சரியான விளக்கம்."},{"q":"கூற்று: காற்று ஒரு சேர்மம். | காரணம்: காற்றில் கரியமில வாயு உள்ளது.","a":"கூற்று தவறு; காரணம் சரி."},{"q":"கூற்று: காற்று தனிமங்களின் கலவை. | காரணம்: நைட்ரஜன், ஆக்சிஜன், நியான் காற்றில் உள்ளன.","a":"கூற்று மற்றும் காரணம் இரண்டும் சரி; காரணம் சரியான விளக்கம்."},{"q":"கூற்று: பாதரசம் அறை வெப்பநிலையில் ஒரு திண்மம். | காரணம்: பாதரசம் ஒரு அலோகம்.","a":"கூற்று மற்றும் காரணம் இரண்டும் தவறு (பாதரசம் திரவ உலோகம்)."}]},{"id":"T1-4","term":1,"unitNo":4,"title":"அணு அமைப்பு","mcq":[{"q":"பருப்பொருளின் அடிப்படை அலகு _______ ஆகும்.","o":["தனிமம்","அணு","மூலக்கூறு","எலக்ட்ரான்"],"a":1},{"q":"அணுக்கருவைச் சுற்றி வரும் அடிப்படை அணுத்துகள் _______ ஆகும்.","o":["அணு","நியூட்ரான்","எலக்ட்ரான்","புரோட்டான்"],"a":2},{"q":"_______ நேர் மின்சுமையுடையது.","o":["புரோட்டான்","எலக்ட்ரான்","மூலக்கூறு","நியூட்ரான்"],"a":0},{"q":"ஓர் அணுவின் அணு எண் என்பது அதிலுள்ள _______ ஆகும்.","o":["நியூட்ரான் எண்ணிக்கை","புரோட்டான்களின் எண்ணிக்கை","புரோட்டான் + நியூட்ரான்","அணுக்களின் எண்ணிக்கை"],"a":1},{"q":"நியூக்ளியான்கள் என்பது _______ குறிக்கும்.","o":["புரோட்டான் + எலக்ட்ரான்","நியூட்ரான் + எலக்ட்ரான்","புரோட்டான்கள் மற்றும் நியூட்ரான்கள்","நியூட்ரான் + பாஸிட்ரான்"],"a":2}],"fill":[{"q":"ஒரு அணுவில் காணப்படும் மிகச்சிறிய துகள் _______.","a":"அணுக்கூறுகள் (அணுத்துகள்கள்)"},{"q":"அணுவின் உட்கருவில் _______ மற்றும் _______ இருக்கும்.","a":"புரோட்டான்கள், நியூட்ரான்கள்"},{"q":"அணுவின் உட்கருவை _______ சுற்றி வரும்.","a":"எலக்ட்ரான்கள்"},{"q":"கார்பன் இணைதிறன் 4, ஹைட்ரஜன் 1 எனில் மீத்தேனின் மூலக்கூறு வாய்ப்பாடு _______.","a":"CH₄"},{"q":"மெக்னீசியத்தின் வெளிவட்டப் பாதையில் 2 எலக்ட்ரான்கள் எனில் அதன் இணைதிறன் _______.","a":"இரண்டு (2)"}],"tf":[{"q":"ஒரு தனிமத்தின் அடிப்படை அலகு மூலக்கூறு ஆகும்.","a":false,"fix":"ஒரு தனிமத்தின் அடிப்படை அலகு அணு ஆகும்."},{"q":"எலக்ட்ரான்கள் நேர்மின்சுமை கொண்டவை.","a":false,"fix":"எலக்ட்ரான்கள் எதிர்மின்சுமை கொண்டவை."},{"q":"ஓர் அணு மின்சுமையற்ற நடுநிலைத் தன்மையைக் கொண்டது.","a":true},{"q":"அணுவின் உட்கருவைச் சுற்றி புரோட்டான்கள் காணப்படுகின்றன.","a":false,"fix":"அணுவின் உட்கருவைச் சுற்றி எலக்ட்ரான்கள் காணப்படுகின்றன."}],"match":[["இணைதிறன்","வெளிவட்டப்பாதையில் காணப்படும் எலக்ட்ரான்"],["மின்சுமையற்ற துகள்","நியூட்ரான்"],["இரும்பு","Fe"],["ஹைட்ரஜன்","ஒற்றை இணைதிறன்"],["நேர்மின்சுமை கொண்ட துகள்","புரோட்டான்"]],"ar":[{"q":"ஒப்புமை: சூரியன் : உட்கரு :: கோள்கள் : _______","a":"எலக்ட்ரான்கள்"},{"q":"ஒப்புமை: அணு எண் : _______ :: நிறை எண் : புரோட்டான்கள் மற்றும் நியூட்ரான்கள் எண்ணிக்கை","a":"புரோட்டான்கள் (அ) எலக்ட்ரான்கள் எண்ணிக்கை"},{"q":"ஒப்புமை: K : பொட்டாசியம் :: C : _______","a":"கார்பன்"},{"q":"கூற்று: ஓர் அணு மின்சுமையற்றது, நடுநிலையானது. | காரணம்: சம எண்ணிக்கையில் புரோட்டான்கள், எலக்ட்ரான்கள் உள்ளன.","a":"கூற்று மற்றும் காரணம் இரண்டும் சரி; காரணம் சரியான விளக்கம்."},{"q":"கூற்று: அணுவின் நிறை அதன் உட்கருவின் நிறையாகும். | காரணம்: உட்கரு மையத்தில் அமைந்துள்ளது.","a":"கூற்று மற்றும் காரணம் இரண்டும் சரி; ஆனால் காரணம் சரியான விளக்கமல்ல."},{"q":"கூற்று: புரோட்டான் மற்றும் நியூட்ரான்களின் எண்ணிக்கை அணு எண்ணாகும். | காரணம்: புரோட்டான் மற்றும் நியூட்ரான்களின் மொத்த எண்ணிக்கை நிறை எண்ணாகும்.","a":"கூற்று தவறு; காரணம் சரி."}]},{"id":"T1-5","term":1,"unitNo":5,"title":"தாவரங்களின் இனப்பெருக்கம் மற்றும் மாற்றுருக்கள்","mcq":[{"q":"இலைகளின் மூலம் உடல் வழி இனப்பெருக்கம் நடத்துவது _______.","o":["பிரையோபில்லம்","பூஞ்சை","வைரஸ்","பாக்டீரியா"],"a":0},{"q":"ஈஸ்ட்டின் பாலிலா இனப்பெருக்க முறை _______.","o":["ஸ்போர்கள்","துண்டாதல்","மகரந்தச் சேர்க்கை","மொட்டு விடுதல்"],"a":3},{"q":"ஒரு தாவரத்தின் இனப்பெருக்க உறுப்பு _______.","o":["வேர்","தண்டு","இலை","மலர்"],"a":3},{"q":"மகரந்தச் சேர்க்கையாளர்கள் என்பவை _______.","o":["காற்று","நீர்","பூச்சிகள்","மேற்கூறிய அனைத்தும்"],"a":3},{"q":"பற்றுவேர்கள் காணப்படும் தாவரம் _______.","o":["வெற்றிலை","மிளகு","இவை இரண்டும்","இவை இரண்டும் அன்று"],"a":2}],"fill":[{"q":"மலரின் ஆண் இனப்பெருக்க உறுப்பு _______.","a":"மகரந்தத்தாள்"},{"q":"_______ என்பது சூலக வட்டத்தின் பருத்த அடிப்பகுதியாகும்.","a":"சூற்பை"},{"q":"கருவுறுதலுக்குப் பின் சூல் _______ ஆக மாறுகிறது.","a":"விதை"},{"q":"சுவாச வேர்கள் _______ தாவரத்தில் காணப்படுகின்றன.","a":"அவிசினியா"},{"q":"வெங்காயம் மற்றும் பூண்டு _______ வகைக்கு எடுத்துக்காட்டுகளாகும்.","a":"தரைகீழ்த்தண்டு குமிழம்"}],"tf":[{"q":"முழுமையான மலர் நான்கு வட்டங்களைக் கொண்டது.","a":true},{"q":"அல்லி இதழ் சூலக முடியை அடையும் நிகழ்ச்சி மகரந்தச் சேர்க்கை.","a":false,"fix":"மகரந்தத்தூள் சூலக முடியை அடையும் நிகழ்ச்சியே மகரந்தச் சேர்க்கை."},{"q":"கூம்பு வடிவ வேருக்கு எடுத்துக்காட்டு கேரட்.","a":true},{"q":"இஞ்சி என்பது தரைகீழ் வேராகும்.","a":false,"fix":"இஞ்சி என்பது தரைகீழ்த் தண்டாகும்."},{"q":"சோற்றுக்கற்றாழை இலைகள் நீரைச் சேமிப்பதால் சதைப்பற்றுள்ளதாக உள்ளன.","a":true}],"match":[["அல்லி","பூச்சிகளை ஈர்க்கிறது"],["பெரணி","ஸ்போர்"],["இலைத் தொழில் தண்டு","சப்பாத்திக்கள்ளி"],["கொக்கி","பிக்னோனியா"],["தரைகீழ் ஓடு தண்டு","கிரைசாந்திமம்"]],"ar":[{"q":"கூற்று: மகரந்தச் சேர்க்கை மற்றும் கருவுறுதல் கனி மற்றும் விதையை உருவாக்கும். | காரணம்: கருவுறுதலுக்குப் பின் சூற்பை கனியாகவும் சூல் விதையாகவும் மாறும்.","a":"கூற்று மற்றும் காரணம் இரண்டும் சரி; காரணம் சரியான விளக்கம்."},{"q":"கூற்று: கூம்பு வடிவ வேருக்கு எடுத்துக்காட்டு கேரட். | காரணம்: இது வேற்றிட வேரின் மாறுபாடாகும்.","a":"கூற்று சரி; காரணம் தவறு."}]},{"id":"T1-6","term":1,"unitNo":6,"title":"உடல் நலமும் சுகாதாரமும்","mcq":[{"q":"ரவி நல்ல மனநிலையும் திடகாத்திரமான உடலும் பெற்றுள்ளான். இது எதைக் குறிக்கிறது?","o":["சுகாதாரம்","உடல்நலம்","சுத்தம்","செல்வம்"],"a":1},{"q":"தூக்கம் உடலுக்கு மட்டுமல்ல, இதற்கும் சிறந்தது:","o":["மகிழ்ச்சி","ஓய்வு","மனம்","சுற்றுச்சூழல்"],"a":2},{"q":"நாம் வாழுமிடம் இவ்வாறு இருக்க வேண்டும்:","o":["திறந்த","மூடியது","சுத்தமான","அசுத்தமான"],"a":2},{"q":"புகையிலை மெல்லுவதால் ஏற்படுவது _______.","o":["இரத்த சோகை","பற்குழிகள்","காசநோய்","நிமோனியா"],"a":1},{"q":"முதலுதவி என்பதன் நோக்கம் _______.","o":["பணம் சேமிக்க","வடுக்களைத் தடுக்க","மருத்துவப் பராமரிப்பைத் தடுக்க","வலி நிவாரணம்"],"a":3}],"fill":[{"q":"ஒரு குறிப்பிட்ட பகுதியில் ஒன்றாக வாழும் மக்களை _______ என அழைக்கிறோம்.","a":"சமூகம்"},{"q":"நான் பச்சை நிறத்தில் குப்பைகளோடு இருக்கக்கூடிய பெட்டி. நான் யார்? _______","a":"மக்கும் குப்பைத் தொட்டி"},{"q":"கண் உலகினைக் காணப் பயன்படும் _______ கருதப்படுகின்றன.","a":"சாளரங்களாக"},{"q":"மயிர்க்கால்கள் முடியை மென்மையாக வைத்திருக்க _______ உற்பத்தி செய்கின்றன.","a":"எண்ணெய்"},{"q":"காசநோய் என்பது _______ பாக்டீரியாவால் ஏற்படுகிறது.","a":"மைக்கோபாக்டீரியம் டியூபர்குலே"}],"tf":[{"q":"அனைத்து உணவுகளும் மூடப்பட்டிருக்க வேண்டும்.","a":true},{"q":"சின்னம்மை லுகோடெர்மா என்றும் அழைக்கப்படுகிறது.","a":false,"fix":"சின்னம்மை வேரிசெல்லா என்றும் அழைக்கப்படுகிறது."},{"q":"வயிற்றுப்புண் ஒரு தொற்றாநோய்.","a":true},{"q":"ரேபிஸ் இறப்பை ஏற்படுத்தக்கூடிய ஒரு அபாயகரமான நோயாகும்.","a":true},{"q":"முதல்நிலை தீக்காயத்தில் முழுத்தோல் பகுதியும் சேதமடைகிறது.","a":false,"fix":"முதல்நிலை தீக்காயத்தில் மேல்புறத்தோல் மட்டுமே சேதமடைகிறது."}],"match":[["ரேபிஸ்","ஹைட்ரோபோபியா"],["காலரா","கால் தசைப்பிடிப்பு"],["காசநோய்","மைக்கோபாக்டீரியம்"],["ஹெபடைடிஸ்","மஞ்சள்நிற சிறுநீர்"],["டைபாய்டு","சால்மோனெல்லா"]],"ar":[{"q":"ஒப்புமை: முதல்நிலைத் தீக்காயம் : மேற்புறத்தோல் :: இரண்டாம்நிலைத் தீக்காயம் : _______","a":"உட்தோல்"},{"q":"ஒப்புமை: டைபாய்டு : பாக்டீரியா :: ஹெபடைடிஸ் : _______","a":"வைரஸ்"},{"q":"ஒப்புமை: காசநோய் : காற்று :: காலரா : _______","a":"நீர்"},{"q":"கூற்று: வாய் சுகாதாரம் நன்றாக உள்ளது. | காரணம்: நல்ல பற்கள் மற்றும் ஆரோக்கியமான திசுக்களால் சூழப்பட்ட ஈறுகள்.","a":"கூற்று மற்றும் காரணம் இரண்டும் சரியானவை."},{"q":"கூற்று: சின்னம்மை ஒரு வைரஸ் தொற்று நோயாகும். | காரணம்: உடல் முழுவதும் தடிப்புகள், காய்ச்சல் மற்றும் அம்மை கொப்புளங்கள் போன்ற அறிகுறிகளைக் கிருமிகள் தோற்றுவிக்கின்றன.","a":"கூற்று மற்றும் காரணம் இரண்டும் சரியானவை."}]},{"id":"T1-7","term":1,"unitNo":7,"title":"கணினி காட்சித் தொடர்பு","mcq":[{"q":"அசைவூட்டம் எதற்கு உதாரணம்?","o":["ஒலித் தொடர்பு","காட்சித் தொடர்பு","வெக்டர் தொடர்பு","ராஸ்டர் தொடர்பு"],"a":1},{"q":"போட்டோஷாப் மென்பொருளை அதிகம் பயன்படுத்துபவர்கள் யார்?","o":["ஆசிரியர்","மருத்துவர்","வண்ணம் அடிப்பவர்","புகைப்படக் கலைஞர்கள்"],"a":3},{"q":"மைக்ரோசாப்ட் போட்டோ ஸ்டோரியில் நமது படங்களைப் பதிவேற்றப் பயன்படுத்தப்படும் தெரிவு எது?","o":["BEGIN A STORY","IMPORT PICTURES","SETTINGS","VIEW YOUR STORY"],"a":1},{"q":"கணினியில் உருவாக்கப்பட்ட தோற்றங்களை உண்மையான உருவம் போல் காட்டுவது கீழ்க்கண்டவற்றுள் எது?","o":["இங்க்ஸ்கேப்","போட்டோ ஸ்டோரி","மெய்நிகர் தொழில்நுட்பம்","அடோபி இல்லுஸ்ட்ரேட்டர்"],"a":2},{"q":"படப்புள்ளிகளை (Pixels) அடிப்படையாகக் கொண்டு உருவாக்கப்படுபவை யாவை?","o":["ராஸ்டர்","வெக்டர்","இரண்டும்","மேற்கண்ட எதுவுமில்லை"],"a":0},{"q":"சின்னங்கள் உருவாக்கப் பயன்படுத்தப்படும் மென்பொருள் எது?","o":["போட்டோஷாப்","இல்லுஸ்ட்ரேட்டர்","வெக்டார் வரைகலை","போட்டோ ஸ்டோரி"],"a":2}],"fill":[],"tf":[],"match":[["அசைவூட்டப் படங்கள்","காட்சித் தொடர்பு"],["ராஸ்டர்","படப் புள்ளிகள்"],["வெக்டர்","இல்லுஸ்ட்ரேட்டர்"],["மெய்நிகர் உண்மை","3D"],["காணொளிப் படக்கதை","மைக்ரோசாப்ட் போட்டோ ஸ்டோரி"]],"ar":[]},{"id":"T2-1","term":2,"unitNo":1,"title":"வெப்பம் மற்றும் வெப்பநிலை","mcq":[{"q":"வெப்பநிலையினை அளப்பதற்கான S.I அலகுமுறை _______.","o":["கெல்வின்","பாரன்ஹீட்","செல்சியஸ்","ஜூல்"],"a":0},{"q":"வெப்பநிலைமானியில் உள்ள குமிழானது வெப்பமான பொருளின் மீது வைக்கப்படும்போது அதில் உள்ள திரவம் _______.","o":["விரிவடைகிறது","சுருங்குகிறது","அதே நிலையில் உள்ளது","மேற்கூறிய ஏதுமில்லை"],"a":0},{"q":"மனிதனின் சராசரி உடல் வெப்பநிலை _______.","o":["0°C","37°C","98°C","100°C"],"a":1},{"q":"ஆய்வக வெப்பநிலைமானியில் பாதரசம் பொதுவாகப் பயன்படுத்தப்படக் காரணம் அது _______.","o":["பாதுகாப்பான திரவம்","தோற்றத்தில் வெள்ளி போன்று பளபளப்பாக உள்ளது","ஒரே சீராக விரிவடையக்கூடியது","விலை மலிவானது"],"a":2},{"q":"கீழே உள்ளவற்றில் எந்த இணை தவறானது? (K = °C + 273.15)","o":["-273.15°C, 0K","-123°C, +150.15K","+127°C, +400.15K","+450°C, +733.15K"],"a":3}],"fill":[{"q":"மருத்துவர்கள் _______ வெப்பநிலைமானியினைப் பயன்படுத்தி மனிதனின் உடல் வெப்பநிலையினை அளவிடுகின்றனர்.","a":"மருத்துவ"},{"q":"அறைவெப்ப நிலையில் பாதரசம் _______ நிலையில் காணப்படுகிறது.","a":"திரவ"},{"q":"வெப்ப ஆற்றலானது _______ பொருளில் இருந்து _______ பொருளுக்கு மாறுகிறது.","a":"உயர் வெப்பநிலையிலுள்ள, குறைந்த வெப்பநிலையிலுள்ள"},{"q":"-7°C வெப்பநிலையானது 0°C வெப்பநிலையினை விட _______.","a":"குறைவு"},{"q":"பொதுவாகப் பயன்படுத்தப்படும் ஆய்வக வெப்பநிலைமானி _______ வெப்பநிலைமானி ஆகும்.","a":"திரவ கண்ணாடி (பாதரச)"}],"tf":[],"match":[["மருத்துவ வெப்பநிலைமானி","உதறுதல்"],["சாதாரண மனிதனின் உடல் வெப்பநிலை","37°C"],["வெப்பம்","ஆற்றல்"],["நீரின் கொதிநிலை","100°C"],["நீரின் உறைநிலை","0°C"]],"ar":[]},{"id":"T2-2","term":2,"unitNo":2,"title":"மின்னோட்டவியல்","mcq":[{"q":"மின்சுற்றில் 'X' புள்ளியை விநாடிக்கு 10 அலகுகள் மின்னூட்டம் கடந்து சென்றால் மின்னோட்டத்தின் அளவு?","o":["10 ஆம்பியர்","1 ஆம்பியர்","10 வோல்ட்","1 வோல்ட்"],"a":0},{"q":"மின்சுற்றில் எந்த சாவியை (L, M அல்லது N) மூடினால் மின்விளக்கு எரியும்?","o":["சாவி L மட்டும்","சாவி M மட்டும்","சாவிகள் M மற்றும் N மட்டும்","சாவி L அல்லது M மற்றும் N"],"a":3},{"q":"0.25 ஆம்பியர் (A) மின்னோட்டத்தினை மில்லி ஆம்பியரில் கூறுக:","o":["2.5 mA","25 mA","250 mA","2500 mA"],"a":2}],"fill":[{"q":"மரபு மின்னோட்டத்தின் திசை, எலக்ட்ரானின் பாயும் திசைக்கு _______ அமையும்.","a":"எதிர்திசையில்"},{"q":"ஓரலகு கூலும் மின்னூட்டமானது ஏறக்குறைய _______ புரோட்டான்கள் அல்லது எலக்ட்ரான்களைக் கொண்டிருக்கும்.","a":"6.242 × 10¹⁸"},{"q":"மின்னோட்டத்தை அளக்க _______ என்ற கருவி பயன்படுத்தப்படுகிறது.","a":"அம்மீட்டர்"},{"q":"மின்கடத்துப்பொருட்களில், எலக்ட்ரான்கள் அணுக்களோடு _______ பிணைக்கப்பட்டிருக்கும்.","a":"தளர்வாக"},{"q":"மின்கடத்துத்திறனின் S.I. அலகு _______ ஆகும்.","a":"சீமென்ஸ் / மீட்டர் (S/m)"}],"tf":[{"q":"எலக்ட்ரான் ஓட்டத்தின் திசை, மரபு மின்னோட்டத்தின் திசையிலேயே அமைகிறது.","a":false,"fix":"எலக்ட்ரான் ஓட்டத்தின் திசை, மரபு மின்னோட்டத்தின் எதிர் திசையில் அமைகிறது."},{"q":"வீடுகளில் உள்ள மின் இணைப்பில், அதிக மின் பளு இருந்தால், மின் உருகு இழை உருகாது.","a":false,"fix":"அதிக மின் பளு இருந்தால், மின் உருகு இழை உருகும்."},{"q":"பக்க இணைப்பில், மின் சாதனங்கள் கிளைகளாகப் பிரிக்கப்படுகின்றன.","a":true},{"q":"மின்னோட்டத்தினை 'A' என்ற குறியீட்டால் குறிப்பிடுகிறோம்.","a":false,"fix":"மின்னோட்டத்தினை 'I' என்ற குறியீட்டால் குறிப்பிடுகிறோம்."},{"q":"குறை கடத்தியின் மின்கடத்துத்திறன், கடத்தி மற்றும் கடத்தாப்பொருளின் மின்கடத்துத்திறன் மதிப்புகளுக்கு இடையே அமையும்.","a":true}],"match":[["மின்கலம்","வேதி ஆற்றலை மின் ஆற்றலாக மாற்றும் சாதனம்"],["சாவி","மின்சுற்றைத் திறக்க அல்லது மூட பயன்படுகிறது"],["மின்சுற்று","மின்னோட்டம் செல்லும் ஒரு மூடிய பாதை"],["குறு சுற்று துண்டிப்பான்","அதிக மின் பளு"],["மின் உருகி","மின்சுற்றில் பயன்படுத்தப்படும் ஓர் பாதுகாப்பு சாதனம்"]],"ar":[{"q":"ஒப்புமை: நீர் : குழாய் :: மின்னோட்டம் : _______","a":"மின் கம்பி"},{"q":"ஒப்புமை: தாமிரம் : கடத்தி :: மரக்கட்டை : _______","a":"மின் அரிதிற்கடத்தி"},{"q":"ஒப்புமை: நீளம் : மீட்டர் அளவுகோல் :: மின்னோட்டம் : _______","a":"அம்மீட்டர்"},{"q":"ஒப்புமை: மில்லி ஆம்பியர் : 10⁻³ A :: மைக்ரோ ஆம்பியர் : _______","a":"10⁻⁶ A"},{"q":"கூற்று: தாமிரம், மின் கடத்துக்கம்பிகள் உருவாக்கப் பயன்படுகிறது. | காரணம்: தாமிரம் குறைந்த மின்தடையைக் கொண்டுள்ளது.","a":"கூற்று மற்றும் காரணம் இரண்டும் சரி; காரணம் சரியான விளக்கம்."},{"q":"கூற்று: அரிதிற்கடத்திகள் மின்னோட்டத்தைத் தன் வழியே அனுமதிப்பதில்லை. | காரணம்: அரிதிற்கடத்திகளில் கட்டுறா எலக்ட்ரான்கள் இல்லை.","a":"கூற்று மற்றும் காரணம் இரண்டும் சரி; காரணம் சரியான விளக்கம்."}]},{"id":"T2-3","term":2,"unitNo":3,"title":"நம்மைச் சுற்றி நிகழும் மாற்றங்கள்","mcq":[{"q":"கம்பளி நூலினைக் கொண்டு ஸ்வெட்டர் தயாரிக்கப்பட்டால் அம்மாற்றம் _______.","o":["இயற்பியல் மாற்றம்","வேதியியல் மாற்றம்","வெப்பம் கொள் மாற்றம்","வெப்ப உமிழ் மாற்றம்"],"a":0},{"q":"பின்வருவனவற்றுள் _______ வெப்பம் கொள் மாற்றங்களாகும்.","o":["குளிர்வடைதல் மற்றும் உருகுதல்","குளிர்வடைதல் மற்றும் உறைதல்","ஆவியாதல் மற்றும் உருகுதல்","ஆவியாதல் மற்றும் உறைதல்"],"a":2},{"q":"கீழ்க்காண்பவற்றில் _______ வேதியியல் மாற்றமாகும்.","o":["நீர் மேகங்களாவது","ஒரு மரத்தின் வளர்ச்சி","பசுஞ்சாணம் உயிர் எரிவாயுவாவது","பனிக்கூழ் கரைந்த நிலை பனிக்கூழாவது"],"a":2},{"q":"_______ என்பது கால-ஒழுங்கு மாற்றத்திற்கு ஒரு எடுத்துக்காட்டாகும்.","o":["பூகம்பம்","வானில் வானவில் தோன்றுவது","கடலில் அலைகள் தோன்றுவது","மழை பொழிவு"],"a":2},{"q":"_______ வேதிமாற்றம் அல்ல.","o":["அம்மோனியா நீரில் கரைவது","கார்பன்-டை-ஆக்ஸைடு நீரில் கரைவது","உலர் பனிக்கட்டி நீரில் கரைவது","துருவப் பனிக்குமிழ்கள் உருகுவது"],"a":3}],"fill":[{"q":"ஒரு பலூனினுள் வெப்பக் காற்றினை அடைப்பது _______ மாற்றமாகும்.","a":"இயற்பியல்"},{"q":"தங்க நாணயத்தினை ஒரு மோதிரமாக மாற்றுவது _______ மாற்றமாகும்.","a":"இயற்பியல்"},{"q":"ஒரு காஸ் சிலிண்டரின் திருகினைத் திருப்புவதன் மூலம் _______ எரிபொருள் _______ எரிபொருளாக மாறும். இது _______ மாற்றத்திற்கு எடுத்துக்காட்டாகும்.","a":"திரவ, வாயு, இயற்பியல்"},{"q":"உணவு கெட்டுப்போதல் என்பது _______ மாற்றமாகும்.","a":"வேதியியல்"},{"q":"சுவாசம் என்பது _______ மாற்றமாகும்.","a":"வேதியியல்"}],"tf":[{"q":"ஒரு துணியினை வெட்டுதல் என்பது கால ஒழுங்கு மாற்றத்திற்கு ஒரு எடுத்துக்காட்டாகும்.","a":false,"fix":"ஒரு துணியினை வெட்டுதல் என்பது கால ஒழுங்கற்ற மாற்றத்திற்கு எடுத்துக்காட்டாகும்."},{"q":"ஒரு குவளை நீரினைக் குளிர்சாதனப் பெட்டியின் அதிகுளிர் பகுதியில் வைத்து குளிர்விப்பது ஒரு வேதியியல் மாற்றமாகும்.","a":false,"fix":"இது ஒரு இயற்பியல் மாற்றமாகும்."},{"q":"ஒரு அவரைத் தாவரம் சூரிய ஒளியினைப் பெற்று, அவரை விதைகளாக மாறுவது ஒரு இயற்பியல் மற்றும் கால ஒழுங்கற்ற மாற்றமாகும்.","a":false,"fix":"இது ஒரு வேதியியல் மற்றும் கால ஒழுங்கு மாற்றமாகும்."},{"q":"ஒரு பொருளின் வேதியியல் பண்புகள் மாறாமல் இருந்து, அதன் நிலை அல்லது வடிவம் மாறுபட்டிருந்தால், அது கால ஒழுங்கு மாற்றமாகும்.","a":false,"fix":"அது இயற்பியல் மாற்றமாகும்."},{"q":"வெள்ளி நகையின் நிறம் மங்குதல் என்ற நிகழ்வு வெப்பம் கொள் மாற்றமாகும்.","a":false,"fix":"வெள்ளி நகையின் நிறம் மங்குதல் என்ற நிகழ்வு வெப்பம் உமிழ் மாற்றமாகும்."}],"match":[["உருகுதல்","திண்ம நிலையிலிருந்து திரவ நிலைக்கு மாறுதல் (பனிக்கட்டி நீராதல்)"],["குளிர்வித்தல்","வாயு நிலையிலிருந்து திரவ நிலைக்கு மாறுதல் (நீராவி நீர்த்துளிகள் ஆவது)"],["ஆவியாதல்","திரவ நிலையிலிருந்து வாயு நிலைக்கு மாறுதல் (நீரிலிருந்து நீராவி)"],["உறைதல்","திரவ நிலையிலிருந்து திண்ம நிலைக்கு மாறுதல் (பனிக்கட்டி உருவாவது)"],["கால ஒழுங்கு மாற்றம்","ஒழுங்கான கால இடைவெளியில் நடைபெறுவது (கடிகார முள் துடிப்பது)"],["கால ஒழுங்கற்ற மாற்றம்","ஒழுங்கற்ற கால இடைவெளியில் நடைபெறுவது (பூக்கள் சேகரித்தல்)"]],"ar":[{"q":"ஒப்புமை: இயற்பியல் மாற்றம் : கொதித்தல் :: வேதியியல் மாற்றம் : _______","a":"துருப்பிடித்தல்"},{"q":"ஒப்புமை: மரக்கட்டையிலிருந்து மரத்தூள் : _______ :: மரக்கட்டையிலிருந்து சாம்பல் : வேதியியல் மாற்றம்","a":"இயற்பியல் மாற்றம்"},{"q":"ஒப்புமை: காட்டுத்தீ : _______ :: ஒரு பள்ளியில் பாட வேளை மாறுபாடு : கால ஒழுங்கு மாற்றம்","a":"கால ஒழுங்கற்ற மாற்றம்"},{"q":"வாக்கியம்: பட்டாசு வெடித்தல் ஒரு இயற்பியல் மாற்றம். | காரணம்: இயற்பியல் மாற்றம் ஒரு மீள் மாற்றமாகும்.","a":"வாக்கியம் தவறு; காரணம் சரி (பட்டாசு வெடித்தல் வேதியியல் மாற்றம்)."},{"q":"வாக்கியம்: திரவ நிலை நீர் வெப்பப்படுத்துவதால் வாயு நிலைக்கு மாறுவது கொதித்தல் எனப்படும். | காரணம்: நீராவி குளிர்வடைந்து நீராக மாறுவது குளிர்வித்தல் எனப்படும்.","a":"வாக்கியம் மற்றும் காரணம் இரண்டும் சரி; ஆனால் காரணம் சரியான விளக்கமல்ல."},{"q":"வாக்கியம்: மரக்கட்டையை எரித்து கரியாக்குதல் ஒரு இயற்பியல் மாற்றமாகும். | காரணம்: கிடைக்கும் விளைபொருள்களை எளிதாக மீண்டும் மரக்கட்டையாக மாற்ற முடியும்.","a":"வாக்கியம் மற்றும் காரணம் இரண்டும் தவறு."},{"q":"வாக்கியம்: இரும்பிலிருந்து இரும்பு ஆக்ஸைடு உருவாவது ஒரு வேதியியல் மாற்றமாகும். | காரணம்: இரும்பிலிருந்து துரு உருவாக, அது காற்று மற்றும் நீருடன் வினைபுரிய வேண்டும்.","a":"வாக்கியம் மற்றும் காரணம் இரண்டும் சரி; காரணம் சரியான விளக்கம்."},{"q":"வாக்கியம்: ஒரு துளி பெட்ரோலினை விரலால் தொட்டால் குளிர்ச்சியான உணர்வு ஏற்படுகிறது. | காரணம்: மேற்கூறிய நிகழ்வு வெப்பம் கொள் மாற்றமாகும்.","a":"வாக்கியம் மற்றும் காரணம் இரண்டும் சரி; காரணம் சரியான விளக்கம்."}]},{"id":"T2-4","term":2,"unitNo":4,"title":"செல் உயிரியல்","mcq":[{"q":"உயிரினங்களின் அடிப்படையாக உள்ளது _______.","o":["செல்","புரோட்டோபிளாசம்","செல்லுலோஸ்","உட்கரு"],"a":0},{"q":"நான் ஒரு விலங்கு செல்லின் வெளிப்புற அடுக்கு. நான் யார்?","o":["செல் சுவர்","உட்கரு","செல் சவ்வு","உட்கரு சவ்வு"],"a":2},{"q":"செல்லின் மூளையாகச் செயல்படும் செல்லின் பாகம் எது?","o":["லைசோசோம்","ரைபோசோம்","மைட்டோகாண்ட்ரியா","உட்கரு"],"a":3},{"q":"_______ செல் பகுப்பிற்கு உதவுகிறது.","o":["எண்டோபிளாஸ்மிக் வலை","கோல்கை உறுப்புகள்","சென்ட்ரியோல்","உட்கரு"],"a":2},{"q":"செல்லின் பல்வேறு உறுப்புகளுக்குப் பொருத்தமான அறிவியல் சொல் _______.","o":["திசு","உட்கரு","செல்","செல் நுண்உறுப்பு"],"a":3}],"fill":[{"q":"செல்லில் உள்ள ஜெல்லி போன்ற பொருள் _______ என்று அழைக்கப்படுகிறது.","a":"சைட்டோபிளாசம்"},{"q":"நான் தாவரத்தில் சூரிய ஆற்றலை உணவாக மாற்றுவேன். நான் யார்? _______","a":"பசுங்கணிகம்"},{"q":"முதிர்ந்த இரத்தச் சிவப்பு செல்லில் _______ இல்லை.","a":"உட்கரு"},{"q":"ஒரு செல் உயிரினங்களை _______ மூலமே காண இயலும்.","a":"நுண்ணோக்கி"},{"q":"சைட்டோபிளாசம் + உட்கரு = _______.","a":"புரோட்டோபிளாசம்"}],"tf":[{"q":"விலங்கு செல்களில் செல் சுவர் உள்ளது.","a":false,"fix":"விலங்கு செல்களில் செல் சுவர் இல்லை."},{"q":"சால்மோனெல்லா என்பது ஒரு செல்லால் ஆன பாக்டீரியா ஆகும்.","a":true},{"q":"செல் சவ்வு அனைத்தையும் ஊடுருவ அனுமதிக்கக்கூடியது.","a":false,"fix":"செல் சவ்வு தேர்ந்தெடுக்கப்பட்ட பொருட்களை மட்டுமே ஊடுருவ அனுமதிக்கும்."},{"q":"தாவர செல்களில் மட்டுமே பசுங்கணிகங்கள் உள்ளன.","a":true},{"q":"மனித வயிறு ஒரு உறுப்பாகும்.","a":true},{"q":"ரைபோசோம் ஒரு சவ்வுடன் கொண்ட சிறிய நுண் உறுப்பு ஆகும்.","a":false,"fix":"ரைபோசோமில் சவ்வு கிடையாது."}],"match":[["கடத்தும் கால்வாய்","எண்டோபிளாச வலைப்பின்னல்"],["தற்கொலைப் பை","லைசோசோம்"],["கட்டுப்பாடு அறை","உட்கரு"],["ஆற்றல் மையம்","மைட்டோகாண்டிரியா"],["உணவு தயாரிப்பாளர்","பசுங்கணிகம்"]],"ar":[{"q":"ஒப்புமை: பாக்டீரியா : நுண்ணுயிரி :: மா மரம் : _______","a":"பேரியல் உயிரினம் (உயிரினம்)"},{"q":"ஒப்புமை: அடிப்போஸ் : திசு :: கண் : _______","a":"உறுப்பு"},{"q":"ஒப்புமை: செல் சுவர் : தாவரம் :: சென்ட்ரியோல் : _______","a":"விலங்கு"},{"q":"ஒப்புமை: பசுங்கணிகம் : ஒளிச்சேர்க்கை :: மைட்டோகாண்ட்ரியா : _______","a":"ஆற்றல் மையம் (செல் சுவாசம்)"},{"q":"கூற்று: திசு என்பது மாறுபட்ட செல்களைக் கொண்ட ஒரு குழு. | காரணம்: தசைத் திசு தசை செல்களால் ஆனது.","a":"கூற்று தவறு; ஆனால் காரணம் சரி (திசு என்பது ஒரே மாதிரியான செல்களின் குழு)."},{"q":"கூற்று: பெரும்பான்மை செல்களை நேரடியாக வெறும் கண் கொண்டு பார்க்க முடியாது. | காரணம்: செல்கள் மிக நுண்ணியது.","a":"கூற்று மற்றும் காரணம் இரண்டும் சரி; காரணம் சரியான விளக்கம்."}]},{"id":"T2-5","term":2,"unitNo":5,"title":"வகைப்பாட்டியலின் அடிப்படைகள்","mcq":[{"q":"கீழ்க்கண்டவற்றுள் வகைப்பாட்டியலுக்கு எது இன்றியமையாதது?","o":["ஒற்றுமை","வேறுபாடு","இரண்டும்","எதுவும் இல்லை"],"a":2},{"q":"ஏறத்தாழ புவியில் காணப்படும் சிற்றினங்களின் எண்ணிக்கை _______.","o":["8.7 மில்லியன்","8.6 மில்லியன்","8.5 மில்லியன்","8.8 மில்லியன்"],"a":0},{"q":"உயிரி உலகில் மிகப்பெரிய பிரிவு _______.","o":["வரிசை","பேருலகம்","தொகுதி","குடும்பம்"],"a":1},{"q":"ஐந்து உலக வகைப்பாடு யாரால் முன்மொழியப்பட்டது?","o":["அரிஸ்டாட்டில்","லின்னேயஸ்","விட்டேக்கர்","பிளேட்டோ"],"a":2},{"q":"புறாவின் இருசொற் பெயர் _______.","o":["ஹோமோ செப்பியன்ஸ்","ராட்டஸ் ராட்டஸ்","மாஞ்சிபெரா இண்டிகா","கொலம்பா லிவியா"],"a":3}],"fill":[{"q":"_______ 1623-ல் இருசொற் பெயரிடு முறையை அறிமுகப்படுத்தினார்.","a":"காஸ்பார்டு பாஹின்"},{"q":"சிற்றினம் என்பது _______ வகைப்பாட்டின் நிலை ஆகும்.","a":"அடிப்படை"},{"q":"_______ பச்சையமற்ற மற்றும் ஒளிச்சேர்க்கை தன்மையற்றது.","a":"பூஞ்சை"},{"q":"வெங்காயத்தின் இருசொற் பெயர் _______.","a":"அல்லியம் சட்டைவம்"},{"q":"_______ தந்தை, கரோலஸ் லின்னேயஸ் ஆவார்.","a":"தற்கால வகைப்பாட்டின்"}],"tf":[{"q":"உயிரினம் உருவாகுதல் மற்றும் பரிணாம முக்கியத்துவத்தை அறிய வகைப்பாட்டியல் உதவுகிறது.","a":true},{"q":"மீன்கள் நீரில் வாழும் முதுகெலும்புடையவை ஆகும்.","a":true},{"q":"1979 ஆம் ஆண்டு ஐந்து உலக வகைப்பாடு முன்மொழியப்பட்டது.","a":false,"fix":"1969 ஆம் ஆண்டு ஐந்து உலக வகைப்பாடு முன்மொழியப்பட்டது."},{"q":"உண்மையான உட்கரு புரோகேரியாட்டிக் செல்களில் காணப்படுகிறது.","a":false,"fix":"உண்மையான உட்கரு யூகேரியாட்டிக் செல்களில் காணப்படுகிறது."},{"q":"விலங்கு செல்கள் செல்சுவர் பெற்றவை.","a":false,"fix":"விலங்கு செல்கள் செல்சுவர் அற்றவை."}],"match":[["மொனிரா","பாக்டீரியா"],["புரோடிஸ்டா","யூக்ளினா"],["பூஞ்சை","மோல்டுகள்"],["ப்ளாண்டே","வேம்பு"],["அனிமேலியா","வண்ணத்துப் பூச்சி"]],"ar":[{"q":"கூற்று: இருசொல் பெயர் என்பது உலகளாவிய பெயராகும்; இது இரு பெயர்களைக் கொண்டது. | காரணம்: கரோலஸ் லின்னேயஸ் என்பவரால் முதன்முதலில் இது அறிமுகப்படுத்தப்பட்டது.","a":"கூற்று சரி; காரணம் தவறு (முதன்முதலில் அறிமுகப்படுத்தியவர் காஸ்பார்டு பாஹின்)."},{"q":"கூற்று: அடையாளம் காணுதல், வகைப்படுத்துதல், தொகுத்தல் ஆகியவை வகைப்பாட்டியலில் அவசியமானவை. | காரணம்: இவை வகைப்பாட்டியலின் அடிப்படைப் படிநிலைகள்.","a":"கூற்று மற்றும் காரணம் இரண்டும் சரி."}]},{"id":"T2-6","term":2,"unitNo":6,"title":"கணினி வரைகலை","mcq":[{"q":"Tux Paint எதற்காகப் பயன்படுகிறது?","o":["வண்ணம் தீட்ட","நிரல் அமைக்க","வருட","PDF ஆக மாற்ற"],"a":0},{"q":"Tux Paint மென்பொருளில் படம் வரையவும் திருத்தங்கள் செய்யவும் எந்தக் கருவிப்பட்டை (toolbar) பயன்படுகிறது?","o":["இடப்பக்க கருவிப் பட்டை","வலப்பக்க கருவிப்பட்டை","நடுப்பகுதி கருவிப்பட்டை","அடிப்பகுதி கருவிப்பட்டை"],"a":0},{"q":"முன்னர் செய்த செயலை நீக்கும் (Undo) குறுக்குவழி விசை எது?","o":["Ctrl + Z","Ctrl + R","Ctrl + Y","Ctrl + N"],"a":0},{"q":"Tux Math மென்பொருள் எதற்குப் பயன்படுகிறது?","o":["வண்ணம் தீட்ட","கணிதம் கற்க","நிரல் பற்றி அறிய","வரைகலையைக் கற்க"],"a":1},{"q":"Tux Math-இல், ஸ்பேஸ் கேடட் (Space Cadet) என்பது எதற்காகப் பயன்படுகிறது?","o":["எளிய கூட்டல்","வகுத்தல்","படம் வரைதல்","பெருக்கல்"],"a":0}],"fill":[],"tf":[],"match":[],"ar":[]},{"id":"T3-1","term":3,"unitNo":1,"title":"ஒளியியல்","mcq":[{"q":"ஒளியானது எப்பொழுதும் _______ செல்லும். இந்தப் பண்பு _______ என அழைக்கப்படுகிறது.","o":["வளைகோட்டில், நிழல்கள்","நேர்கோட்டில், நிழல்கள்","நேர்கோட்டில், எதிரொளிப்பு","வளைந்து பின் நேராக, நிழல்கள்"],"a":1},{"q":"ஆடியில் படும் ஒளியானது _______.","o":["ஊடுருவிச் செல்கிறது","எதிரொளிப்பு அடைகிறது","உட்கவரப்படுகிறது","விலகலடைகிறது"],"a":1},{"q":"_______ பரப்பு ஒளியை எதிரொளிக்கிறது.","o":["நீர்","குறுந்தகடு","கண்ணாடி","கல்"],"a":2},{"q":"ஒளி என்பது ஒரு வகை _______.","o":["பொருள்","ஆற்றல்","ஊடகம்","துகள்"],"a":1},{"q":"பளபளப்பான பரப்பில் பிம்பம் தெரியும், மர மேஜையில் தெரியாது, ஏனெனில் _______.","o":["ஒழுங்கான-மர மேஜை, ஒழுங்கற்ற-பளபளப்பான பரப்பு","ஒழுங்கான-பளபளப்பான பரப்பு, ஒழுங்கற்ற-மர மேஜை","இரண்டிலும் ஒழுங்கான","இரண்டிலும் ஒழுங்கற்ற"],"a":1},{"q":"பின்வருவனவற்றில் எது பகுதி ஒளி ஊடுருவும் பொருள்?","o":["கண்ணாடி","மரம்","நீர்","மேகம்"],"a":3},{"q":"ஒளியானது _______ எதிரொளிப்பு நடைபெறுகிறது.","o":["எதிரொளிக்கும் பரப்பை அடையும் போது","எதிரொளிக்கும் பரப்பை அணுகும் போது","எதிரொளிக்கும் பரப்பின் வழியே செல்லும் போது","மேற்கூறிய எதுவும் இல்லை"],"a":0},{"q":"கீழ்க்காணும் எப்பொருள் ஒளியை நன்கு எதிரொளிக்கும்?","o":["பிளாஸ்டிக் தட்டு","சமதள ஆடி","சுவர்","காகிதம்"],"a":1},{"q":"காலை 7 மணிக்கு நேர்குத்தாக நிற்க வைத்த மீட்டர் அளவுகோலின் நண்பகல் நிழல் _______.","o":["தோன்றாது","காலையை விட நீளமானது, எதிர்த்திசையில்","காலையை விடக் குறைவானது, அதே திசையில்","காலையை விடக் குறைவான நீளம் கொண்டது"],"a":3},{"q":"ஊசித்துளைக் காமிராவில் தோன்றும் பிம்பம் தலைகீழானது, ஏனெனில் _______.","o":["ஒளி நேர்க்கோட்டில் செல்லும்","துளையில் தலைகீழாகச் செல்கிறது","துளையின் வழியே செல்கிறது","எதிரொளிக்கப்படுகின்றன"],"a":0},{"q":"நிழல்கள் உருவாக்கத்தை விளக்கும் கூற்றுகள்: (அ) ஒளி நேர்கோட்டில் செல்லும் (ஆ) ஒளி ஊடுருவாப் பொருள் அனுமதிப்பதில்லை (இ) கண்ணாடியில் எதிரொளிப்பு (ஈ) இடவலமாற்றம்","o":["அ மற்றும் ஆ","அ மற்றும் ஈ","அ மற்றும் இ","அ மட்டும்"],"a":0}],"fill":[{"q":"ஒரு சமதள ஆடி உருவாக்கும் பிம்பம் _______ ஆகும்.","a":"நேரான, மாயபிம்பம்"},{"q":"_______ எதிரொளிப்பு பொருள்களைக் காண உதவுகிறது.","a":"ஒழுங்கற்ற"},{"q":"ஒளிக்கதிர்கள் பளபளப்பான பரப்பின் மீது விழும்போது அவை _______ அடைகின்றன.","a":"ஒழுங்கான எதிரொளிப்பு"},{"q":"சூரிய ஒளியானது _______ வண்ணங்களின் கலவை ஆகும்.","a":"ஏழு (VIBGYOR)"},{"q":"ஒரு வெள்ளொளி ஏழு வண்ணங்களாகப் பிரிகையடையும் நிகழ்வு _______ எனப்படும்.","a":"நிறப்பிரிகை"},{"q":"சந்திரன், சூரியனிடமிருந்து ஒளிக்கதிர்களை _______ செய்கிறது.","a":"எதிரொளிக்க"},{"q":"_______ பயன்படுத்தி சூரிய ஒளியில் உள்ள வண்ணங்களைப் பிரிக்கலாம்.","a":"முப்பட்டகம்"},{"q":"சொரசொரப்பான பரப்பின் மேல் _______ எதிரொளிப்பு நடைபெறுகிறது.","a":"ஒழுங்கற்ற"}],"tf":[{"q":"ஆடியின் முன் நிற்கும் போது வலக் கை, இடக் கை பிம்பங்கள் ஒரே மாதிரியாகத் தோன்றும்.","a":false,"fix":"இடவல மாற்றமாகத் தோன்றும்."},{"q":"சூரிய ஒளி நீர்த்துளிகளின் மூலம் நிறப்பிரிகை அடைந்து வானவில் தோன்றுகிறது.","a":true},{"q":"சமதள ஆடியின் பிம்பம் இடவலமாற்றம் அடைவதால் பெரிஸ்கோப் பிம்பமும் இடவலமாற்றம் அடைகிறது.","a":false,"fix":"பெரிஸ்கோப்பில் இரு ஆடிகள் உள்ளதால் இடவல மாற்றமின்றி நேராகத் தெரியும்."},{"q":"சூரிய ஒளியைக் கோள்கள் எதிரொளிப்பதால் அவற்றைக் காண முடிகிறது.","a":true},{"q":"புத்தகத்தின் மேற்பரப்பு ஒளியை எதிரொளிப்பதால் புத்தகத்தைக் காண முடிகிறது.","a":true},{"q":"ஊசித்துளைக் காமிராவில் தோன்றும் பிம்பம் நேர்மாறு பிம்பம் ஆகும்.","a":true},{"q":"ஊசித்துளைக் காமிராவின் பிம்ப அளவும் பொருளின் அளவும் சமம்.","a":false,"fix":"பிம்ப அளவும் பொருளின் அளவும் சமமல்ல; தொலைவிற்கு ஏற்ப மாறுபடும்."},{"q":"சமதள ஆடியில் தோன்றும் பிம்பம் தலைகீழ் மாற்றம் அடைகிறது.","a":false,"fix":"சமதள ஆடியில் தோன்றும் பிம்பம் இடவல மாற்றம் அடைகிறது."},{"q":"சமதள ஆடி ஒளி ஊடுருவாத ஒரு பொருள் ஆகும்.","a":true},{"q":"ஒரு பொருளின் நிழல் பொருள் இருக்கும் அதே பக்கத்தில் அமையும்.","a":false,"fix":"ஒரு பொருளின் நிழல் ஒளிமூலத்திற்கு எதிர்ப்பக்கத்தில் அமையும்."},{"q":"நம்மைச் சுற்றியுள்ள பொருள்களை ஒளியின் ஒழுங்கான எதிரொளிப்பின் மூலமே காண்கிறோம்.","a":false,"fix":"நம்மைச் சுற்றியுள்ள பொருள்களை ஒழுங்கற்ற எதிரொளிப்பின் மூலமே காண்கிறோம்."},{"q":"வெள்ளொளி முப்பட்டகம் வழியே செல்லும்போது ஏழு வண்ணங்களாகப் பிரிகை அடைகிறது.","a":true}],"match":[["நேர்கோட்டுப் பண்பு","ஊசித்துளைக் காமிரா"],["சமதள ஆடி","பெரிஸ்கோப்"],["மின்மினிப்பூச்சி","ஒளிரும் பொருள்"],["நிலா","ஒளிராப் பொருள்"],["அகன்ற ஒளி மூலம்","புறநிழல்"],["ஒழுங்கான எதிரொளிப்பு","பளபளப்பான பரப்பு"],["சூரியன்","முதன்மை ஒளிமூலம்"],["ஏழு வண்ணங்கள்","நிறப்பட்டை"]],"ar":[]},{"id":"T3-2","term":3,"unitNo":2,"title":"அண்டம் மற்றும் விண்வெளி","mcq":[{"q":"நிலவானது பூமியை ஒரு சுற்று சுற்றி வர _______ நாட்களாகும்.","o":["25","26","27","28"],"a":2},{"q":"இன்று கார்த்திகை நட்சத்திரத்திற்கு அருகில் நிலவு இருந்தால் 27 நாட்கள் கழித்து _______ நட்சத்திரத்திற்கு அருகில் இருக்கும்.","o":["பரணி","கார்த்திகை","ரோஹிணி","அஸ்வினி"],"a":3},{"q":"_______ தொலைநோக்கியைக் கண்டறிந்தார்.","o":["ஹான் லிப்பெர்ஷே","கலிலியோ","நிக்கோலஸ் காப்பர்நிக்கஸ்","தாலமி"],"a":0},{"q":"அனேக இளம் நட்சத்திரங்களைக் கொண்ட விண்மீன் திரள் _______.","o":["நீள்வட்ட","ஒழுங்கற்ற","குழுக்கள்","சுருள் விண்மீன் திரள்"],"a":3},{"q":"_______ துணைக்கோளை நிறுவியவுடன் ISRO 4 டன் எடையுடைய துணைக்கோள்களை ஏவும் திறன் பெறுகிறது.","o":["GSAT-13","GSAT-14","GSAT-17","GSAT-19"],"a":3}],"fill":[{"q":"வளர்பிறை என்பது _______.","a":"வளர்தல் (அ) வெளிச்சத்தில் விரிவடைதல்"},{"q":"சூரியமையக் கொள்கையை முன்மொழிந்தவர் _______.","a":"நிக்கோலஸ் காப்பர்நிக்கஸ்"},{"q":"அண்டத்தின் ஆதியைக் குறித்துக் கூறும் மாதிரி _______ ஆகும்.","a":"பெருவெடிப்பு மாதிரி (கோட்பாடு)"},{"q":"ஆகாயத்தின் பெரும் பகுதியை அடக்கியுள்ள விண்மீன் மண்டலம் _______ ஆகும்.","a":"உர்சா மேஜர்"},{"q":"இந்தியா ஏவிய முதல் செயற்கைக்கோள் _______ ஆகும்.","a":"ஆர்யபட்டா"}],"tf":[{"q":"முழு நிலவு நாளன்று சூரியன் மேற்கில் மறையும் பொழுது நிலவு மேற்கில் தோன்றும்.","a":false,"fix":"முழு நிலவு நாளன்று நிலவு கிழக்கில் தோன்றும்."},{"q":"நிலவானது பாதியை விடக் குறைவாக ஒளிரும் நிலைக்குப் பிறை நிலவு என்று பெயர்.","a":true},{"q":"கலிலியோ புவி மையக் கொள்கையை வழிமொழிந்தார்.","a":false,"fix":"கலிலியோ சூரிய மையக் கொள்கையை ஆதரித்தார்."},{"q":"நமது பால்வெளித் திரளானது நீள்வட்ட விண்மீன் திரள் ஆகும்.","a":false,"fix":"நமது பால்வெளித் திரளானது கோடிட்ட சுருள் விண்மீன் திரள் ஆகும்."},{"q":"நமது சூரியக் குடும்பத்திலுள்ள வெள்ளிக் கோளுக்கு நிலவு கிடையாது.","a":true}],"match":[["ரோகிணி","SLV-3"],["GSAT-14","GSLV-D5"],["GSAT-19","GSLV-Mark III"],["சந்திரயான்-2","GSLV-Mark III M1"],["மங்கள்யான்","PSLV-XL C25"]],"ar":[{"q":"ஒப்புமை: பழைய நட்சத்திரங்கள் : நீள்வட்ட விண்மீன் திரள் :: புது நட்சத்திரங்கள் : _______","a":"சுருள் விண்மீன் திரள்"},{"q":"ஒப்புமை: அருகிலுள்ள விண்மீன் திரள் : ஆண்ட்ரமெடா :: அருகிலுள்ள நட்சத்திரம் : _______","a":"ஆல்ஃபா சென்டாரி"}]},{"id":"T3-3","term":3,"unitNo":3,"title":"பலபடி வேதியியல்","mcq":[{"q":"மனிதனால் உருவாக்கப்பட்ட முதல் இழை _______ ஆகும்.","o":["நைலான்","பாலியெஸ்டர்","ரேயான்","பஞ்சு"],"a":2},{"q":"வலுவான இழை _______ ஆகும்.","o":["ரேயான்","நைலான்","அக்ரிலிக்","பாலியெஸ்டர்"],"a":1},{"q":"ஓர் இயற்கை இழையினைச் சுடரில் காட்டினால் அவ்விழை _______.","o":["உருகும்","எரிதல்","ஒன்றும் ஏற்படுவதில்லை","வெடித்தல்"],"a":1},{"q":"கம்பளியைப் போன்ற பண்புகளைக் கொண்ட செயற்கை இழை _______ ஆகும்.","o":["நைலான்","பாலியெஸ்டர்","அக்ரிலிக்","PVC"],"a":2},{"q":"நெகிழியின் சிறந்த பயன்பாடென்பது _______ என்ற பயன்பாட்டில் அறியலாம்.","o":["இரத்தப்பைகள்","நெகிழிக் கருவிகள்","நெகிழி உறிஞ்சுக் குழாய்கள்","நெகிழி கேரி பைகள்"],"a":0},{"q":"_______ என்பது மட்கும் தன்மையற்ற ஒரு பொருள்.","o":["காகிதம்","நெகிழி புட்டி","பருத்தி துணி","கம்பளி"],"a":1},{"q":"PET என்பது _______ இன் சுருக்கெழுத்தாகும்.","o":["பாலியெஸ்டர்","பாலியெஸ்டர் மற்றும் டெரிலின்","பாலிஎத்திலின்டெரிப்தாலேட்","பாலித்தின்டெரிலின்"],"a":2}],"fill":[{"q":"_______ என்பது பாலியெஸ்டர் துணிக்கு ஓர் எடுத்துக்காட்டு ஆகும்.","a":"பாலிகாட் (அ) PET"},{"q":"பல்வகை நெகிழிகளை இனம்காண _______ பயன்படுகின்றன.","a":"ரெசின் குறியீடு"},{"q":"சிறிய அலகுகளான பல ஒற்றைப்படிகளின் தொடர்ச்சியான சங்கிலித் தொடர் அமைப்பு _______ ஆகும்.","a":"பலபடி"},{"q":"முழுமையான இயற்கை இழையின் எடுத்துக்காட்டு _______ ஆகும்.","a":"பருத்தி"},{"q":"கக்கூன்களைக் கொதிக்க வைத்துப் பெறும் இயற்கை இழை _______ ஆகும்.","a":"பட்டு"}],"tf":[{"q":"அதிக அளவிலான நெகிழிகள் சுற்றுச்சூழலைப் பாதிக்கின்றன.","a":true},{"q":"மறுத்தல் (தவிர்த்தல்) என்பது நெகிழியைக் கையாளும் சிறந்த முறையாகும்.","a":true},{"q":"செயற்கை இழைகளான ஆடைகளை அணிந்து சமையறையில் வேலை செய்வது சிறந்ததே.","a":false,"fix":"இயற்கை இழை ஆடைகளை அணிந்து சமையறையில் வேலை செய்வதே சிறந்தது."},{"q":"வீரியம் குறைந்த நெகிழிகள் சிதைந்து மைக்ரோநெகிழிகள் என்ற சிறிய துகள்களாகும்.","a":true},{"q":"பருத்தி என்பது ஓர் இயற்கையான பாலிமர் ஆகும்.","a":true}],"match":[["நைலான்","இழை"],["PVC","வெப்பத்தால் இளகும் நெகிழி"],["பேக்லைட்","வெப்பத்தால் இறுகும் நெகிழி"],["டெஃப்லான்","ஒட்டாத சமையல்கலன்கள்"],["ரேயான்","மரக்கூழ்"]],"ar":[{"q":"ஒப்புமை: பருத்தி : இயற்கை :: பாலியெஸ்டர் : _______","a":"செயற்கை"},{"q":"ஒப்புமை: PLA கரண்டி : மட்கும் தன்மை :: நெகிழி ஸ்பூன் : _______","a":"மட்காத் தன்மை"},{"q":"ஒப்புமை: நைலான் : வெப்பத்தால் உருகும் :: பட்டு : _______","a":"வெப்பத்தால் எரியும்"},{"q":"வாக்கியம்: மண்ணில் புதைக்கப்பட்ட காய்கறித் தோல்கள் இரு வாரங்களில் மறைகின்றன. | காரணம்: அவை மட்கும் தன்மை கொண்டவை.","a":"கூற்றும் காரணமும் சரி; காரணம் சரியான விளக்கம்."},{"q":"வாக்கியம்: நைலான் ஆடைகள் சிதைய அதிக காலமாகும், பருத்தி ஆறு மாதங்களில் சிதையும். | காரணம்: நைலான் பெட்ரோலியப் பொருள்களால் ஆனதால் மட்காது; பருத்தி மட்கும்.","a":"கூற்றும் காரணமும் சரி; காரணம் சரியான விளக்கம்."},{"q":"வாக்கியம்: நெகிழிப் பொருள்களைத் தவிர்ப்பது நல்லது. | காரணம்: நெகிழிகள் சுற்றுச்சூழலை மாசுபடுத்துகின்றன.","a":"கூற்றும் காரணமும் சரி; காரணம் சரியான விளக்கம்."}]},{"id":"T3-4","term":3,"unitNo":4,"title":"அன்றாட வாழ்வில் வேதியியல்","mcq":[{"q":"நிமோனியா, மூச்சுக்குழாய் அழற்சி சிகிச்சையில் பயனுள்ள மருந்து _______.","o":["ஸ்ட்ரெப்டோமைசின்","குளோரோம்பெனிகால்","பென்சிலின்","சல்பாகுனிடின்"],"a":2},{"q":"ஆஸ்பிரின் ஒரு _______.","o":["ஆண்டிபயாடிக்","ஆண்டிபைரடிக்","மயக்க மருந்து","சைக்கீடெலிக்"],"a":1},{"q":"_______ என்பது வயிற்று அமிலத்தை நடுநிலையாக்குகிறது.","o":["அமிலநீக்கி","ஆண்டிபயாடிக்","வலிநிவாரணி","ஆண்டிஹிஸ்டமின்"],"a":0},{"q":"ஒரு பொருள் தீப்பிடிக்கத் தேவையான மிகக் குறைந்த வெப்பநிலை _______.","o":["கொதிநிலை","உருகுநிலை","சிக்கலான வெப்பநிலை","எரிவெப்பநிலை"],"a":3},{"q":"மெழுகுவத்தியின் சுடரில் வெப்பமான பகுதி எது?","o":["நீலம்","மஞ்சள்","கருப்பு","உள் பகுதி"],"a":0}],"fill":[{"q":"பென்சிலினை முதன்முதலில் கண்டுபிடித்தவர் _______.","a":"அலெக்சாண்டர் ஃப்ளெமிங்"},{"q":"உலக ORS தினம் _______.","a":"ஜூலை 29"},{"q":"எரிதல் என்பது ஒரு வேதிவினை; இதில் பொருள் _______ உடன் வினைபுரிகிறது.","a":"ஆக்ஸிஜன்"},{"q":"நீரில் நனைந்த காகிதத்தின் எரிவெப்பநிலை _______.","a":"அதிகம்"},{"q":"எண்ணெய்யால் உற்பத்தி செய்யப்படும் நெருப்பை _______ ஆல் கட்டுப்படுத்த முடியாது.","a":"நீர்"}],"tf":[{"q":"சளி, புளூ வைரஸ்களுக்கு ஆண்டிபயாடிக்குகள் வேலை செய்யும்.","a":false,"fix":"சளி, புளூ வைரஸ்களுக்கு ஆண்டிபயாடிக்குகள் வேலை செய்யாது."},{"q":"வலி நிவாரணி என்பது காய்ச்சலின் போது வெப்பநிலையைக் குறைக்கும் பொருட்கள்.","a":false,"fix":"ஆண்டிபைரடிக் (காய்ச்சல் மருந்து) வெப்பநிலையைக் குறைக்கும்."},{"q":"அனைத்து எரிபொருள்களும் சுடரை உருவாக்குகின்றன.","a":false,"fix":"அனைத்து எரிபொருள்களும் சுடரை உருவாக்குவதில்லை."},{"q":"எரிதலுக்கு ஆக்ஸிஜன் அவசியம்.","a":true},{"q":"மரம், நிலக்கரியை எரிப்பதால் காற்று மாசுபடுகிறது.","a":true}],"match":[["ஆண்டிபைரடிக்","உடல் வெப்பநிலையைக் குறைக்கும்"],["வலி நிவாரணி","வலியைக் குறைக்கும்"],["ஆன்டாசிட்","அலுமினியம் ஹைட்ராக்சைடு"],["பாஸ்பரஸ்","தன்னிச்சையான எரிப்பு"],["கார்பன் டைஆக்சைடு","சுவாச பிரச்சனைக்கு வழி வகுக்கிறது"]],"ar":[{"q":"ஒப்புமை: சுடரின் உள் மண்டலம் : _______ :: சுடரின் வெளி மண்டலம் : _______","a":"குறைந்த வெப்பம் (கருப்பு), அதிக வெப்பம் (நீலம்)"},{"q":"ஒப்புமை: டிஞ்சர் : _______ :: ஹிஸ்டமைன் : _______","a":"ஆண்டிசெப்டிக், ஒவ்வாமை பாதிப்பு"},{"q":"மனிதனில் கண்டறியப்பட்ட முதல் வைரஸ் நோய் எது? (மஞ்சள் காய்ச்சல் / டெங்கு காய்ச்சல்)","a":"மஞ்சள் காய்ச்சல்"},{"q":"ORS விரிவாக்கம்:","a":"Oral Rehydration Solution (வாய்வழி நீரேற்று கரைசல்)"},{"q":"கிருமிநாசினியாகவும் ஆண்டிசெப்டிக்காகவும் பயன்படும் மருந்து:","a":"ஃபீனால்"},{"q":"டெட்டாலின் முக்கிய கூறுகள்:","a":"குளோரோசைலினால் மற்றும் ஆல்ஃபா டெர்பினியால்"},{"q":"எரிபொருளின் கலோரிஃபிக் மதிப்பின் அலகு:","a":"kJ/kg (கிலோ ஜூல் / கிலோகிராம்)"}]},{"id":"T3-5","term":3,"unitNo":5,"title":"அன்றாட வாழ்வில் விலங்குகள்","mcq":[{"q":"_______ தினசரி கால்நடைகளிலிருந்து நமக்குக் கிடைக்கும் முக்கியமான பொருளாகும்.","o":["முட்டை","பால்","இவை இரண்டும்","இவை எதுவும் அல்ல"],"a":1},{"q":"முட்டையில் _______ அதிகம் உள்ளது.","o":["புரதம்","கார்போஹைட்ரேட்","கொழுப்பு","அமிலம்"],"a":0},{"q":"வெள்ளாடு மற்றும் செம்மறி ஆடுகளின் எந்த பாகம் ஆடைகள் தயாரிக்க உதவுகிறது?","o":["கால்","கை","உரோமம்","தலை"],"a":2},{"q":"பட்டுப் பூச்சிகளை வளர்ப்பதும், பட்டு இழைகளை உருவாக்குவதும் இவ்வாறு அழைக்கப்படுகிறது:","o":["ஹார்ட்டிகல்சர்","ஃபுளோரிகல்சர்","அக்ரிகல்சர்","செரிகல்சர்"],"a":3},{"q":"பிரித்தெடுப்பவரின் நோய் என்றழைக்கப்படுவது _______.","o":["ஆஸ்துமா","ஆந்தராக்ஸ்","டைஃபாய்டு","காலரா"],"a":1}],"fill":[{"q":"புரதம் மற்றும் _______ பாலில் அதிகம் உள்ளது.","a":"கால்சியம்"},{"q":"தேன் கூட்டிலிருந்து _______ எடுக்கப்படுகிறது.","a":"தேன்"},{"q":"ஆந்தராக்ஸ் நோயை உண்டாக்குவது _______.","a":"பேசில்லஸ் ஆந்த்ராசிஸ்"},{"q":"இயற்கை இழைகளிலேயே வலிமையான இழை _______.","a":"பட்டு"},{"q":"அமைதிபட்டு _______ ஆம் ஆண்டு உருவாக்கப்பட்டது.","a":"1992"}],"tf":[{"q":"இயற்கையின் மிகப் பெரிய கொடை விலங்குகள்.","a":true},{"q":"குதிரையின் உரோமம் ஓவியம் தீட்டும் தூரிகைகளில் பயன்படுத்தப்படுகிறது.","a":true},{"q":"பட்டுப்பூச்சி கம்பளி இழைகளைத் தருகிறது.","a":false,"fix":"பட்டுப்பூச்சி பட்டு இழைகளைத் தருகிறது."},{"q":"அஹிம்சைப் பட்டின் மறுபெயர் மல்பெரி பட்டு.","a":false,"fix":"அஹிம்சைப் பட்டின் மறுபெயர் அமைதிப் பட்டு."},{"q":"ஆந்த்ராக்ஸைக் குணப்படுத்தும் சிறந்த மருந்து பெனிசிலின்.","a":true}],"match":[["கூட்டுப் புழு","பட்டுப் பூச்சி"],["அமைதிப் பட்டு","ஆந்திரப் பிரதேசம்"],["பிராய்லர்","கோழிப்பண்ணை"],["இனிப்பான திரவம்","தேன்"],["ஆடு","இறைச்சி"]],"ar":[{"q":"கூற்று: விலங்குகளின் உரோமங்களிலிருந்து இழைகள் எடுக்கப்படுகின்றன. | காரணம்: ஆடு, யாக், அல்பாகா மற்றும் முயல் கம்பளி இழைகளைத் தருகின்றன.","a":"கூற்றும் காரணமும் சரி."},{"q":"கூற்று: பெனிசிலின் மற்றும் சிப்ரோஃப்ளோக்சாசின். | காரணம்: இந்த மருந்துகள் பசு அம்மையினைக் குணமாக்கும்.","a":"கூற்று சரி; காரணம் தவறு (இவை ஆந்த்ராக்ஸ் நோயைக் குணப்படுத்தும்)."}]},{"id":"T3-6","term":3,"unitNo":6,"title":"காட்சித் தொடர்பியல்","mcq":[{"q":"தேர்ந்தெடுத்த உரையை நகலெடுக்க _______ விசைப்பலகைக் குறுக்குவழி பயன்படுகிறது.","o":["Ctrl + C","Ctrl + V","Ctrl + X","Ctrl + A"],"a":0},{"q":"தேர்ந்தெடுத்த உரையை வெட்ட _______ விசைப்பலகைக் குறுக்குவழி பயன்படுகிறது.","o":["Ctrl + C","Ctrl + V","Ctrl + X","Ctrl + A"],"a":2},{"q":"லிப்ரே ஆஃபீஸ் ரைட்டரில் எத்தனை வகையான பக்க அமைவுகள் (Page Orientations) உள்ளன?","o":["1","2","3","4"],"a":1},{"q":"திரையில் ரூலர் தெரியாவிட்டால் _______ கிளிக் செய்ய வேண்டும்.","o":["View → Ruler","View → Task","File → Save","Edit → Paste"],"a":0},{"q":"ஆவணத்தைச் சேமிக்க _______ மெனு பயன்படுகிறது.","o":["File → Open","File → Print","File → Save","File → Close"],"a":2}],"fill":[],"tf":[],"match":[],"ar":[]}];
+  const TAMIL_OPT = ["அ", "ஆ", "இ", "ஈ"];
+  const TYPE_LABELS = {
+    mcq: "சரியான விடை",
+    fill: "நிரப்புக",
+    tf: "சரியா / தவறா",
+    match: "பொருத்துக",
+    ar: "ஒப்புமை & கூற்று"
+  };
+
+  const ALL_ITEMS = [];
+  UNITS.forEach(u => {
+    u.mcq.forEach((q, idx) => {
+      ALL_ITEMS.push({ uid: `${u.id}_mcq_${idx}`, unitKey: u.id, term: u.term, unitNo: u.unitNo, unitTitle: u.title, type: "mcq", num: idx + 1, ...q });
+    });
+    u.fill.forEach((q, idx) => {
+      ALL_ITEMS.push({ uid: `${u.id}_fill_${idx}`, unitKey: u.id, term: u.term, unitNo: u.unitNo, unitTitle: u.title, type: "fill", num: idx + 1, ...q });
+    });
+    u.tf.forEach((q, idx) => {
+      ALL_ITEMS.push({ uid: `${u.id}_tf_${idx}`, unitKey: u.id, term: u.term, unitNo: u.unitNo, unitTitle: u.title, type: "tf", num: idx + 1, ...q });
+    });
+    if (u.match && u.match.length > 0) {
+      ALL_ITEMS.push({ uid: `${u.id}_match_0`, unitKey: u.id, term: u.term, unitNo: u.unitNo, unitTitle: u.title, type: "match", num: 1, pairs: u.match });
+    }
+    u.ar.forEach((q, idx) => {
+      ALL_ITEMS.push({ uid: `${u.id}_ar_${idx}`, unitKey: u.id, term: u.term, unitNo: u.unitNo, unitTitle: u.title, type: "ar", num: idx + 1, ...q });
+    });
+  });
+
+  function loadStore(key, fallback) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  }
+  function saveStore(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  const state = {
+    mode: "study",
+    theme: loadStore("tn7sci_theme", "light"),
+    bookmarks: new Set(loadStore("tn7sci_bookmarks", [])),
+    study: {
+      term: "1",
+      unitKey: "T1-1",
+      type: "all",
+      search: "",
+      showAllAns: false,
+      revealed: new Set()
+    },
+    prac: {
+      selectedUnits: new Set(UNITS.map(u => u.id)),
+      selectedTypes: new Set(["mcq", "tf", "fill", "match", "ar"]),
+      items: [],
+      idx: 0,
+      results: {},
+      running: false
+    },
+    exam: {
+      items: [],
+      idx: 0,
+      answers: {},
+      timerId: null,
+      secondsLeft: 0,
+      totalSeconds: 0,
+      running: false
+    }
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀️" : "🌙";
+  }
+
+  function renderStats() {
+    const c = { mcq: 0, fill: 0, tf: 0, matchPairs: 0, ar: 0 };
+    UNITS.forEach(u => {
+      c.mcq += u.mcq.length;
+      c.fill += u.fill.length;
+      c.tf += u.tf.length;
+      c.matchPairs += u.match.length;
+      c.ar += u.ar.length;
+    });
+    const totalQ = c.mcq + c.fill + c.tf + c.matchPairs + c.ar;
+    document.getElementById("statsGrid").innerHTML = `
+      <div class="stat-card"><div class="stat-num">${totalQ}</div><div class="stat-label">மொத்த 1-மதிப்பெண்</div></div>
+      <div class="stat-card"><div class="stat-num">${c.mcq}</div><div class="stat-label">சரியான விடை</div></div>
+      <div class="stat-card"><div class="stat-num">${c.fill}</div><div class="stat-label">கோடிட்ட இடம்</div></div>
+      <div class="stat-card"><div class="stat-num">${c.tf}</div><div class="stat-label">சரியா / தவறா</div></div>
+      <div class="stat-card"><div class="stat-num">${c.matchPairs}</div><div class="stat-label">பொருத்துக இணை</div></div>
+      <div class="stat-card"><div class="stat-num">${c.ar}</div><div class="stat-label">ஒப்புமை &amp; கூற்று</div></div>
+    `;
+  }
+
+  function switchMode(newMode) {
+    if (state.exam.running && newMode !== "exam") {
+      clearInterval(state.exam.timerId);
+      state.exam.timerId = null;
+      state.exam.running = false;
+      document.getElementById("examRunner").classList.add("hidden");
+      document.getElementById("examSetup").classList.remove("hidden");
+    }
+    state.mode = newMode;
+    document.querySelectorAll(".mode-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.mode === newMode));
+    document.getElementById("viewStudy").classList.toggle("hidden", newMode !== "study");
+    document.getElementById("viewPractice").classList.toggle("hidden", newMode !== "practice");
+    document.getElementById("viewExam").classList.toggle("hidden", newMode !== "exam");
+  }
+
+  // ============ STUDY MODE ============
+  function populateStudyUnitSelect() {
+    const sel = document.getElementById("studyUnitSelect");
+    const filteredUnits = state.study.term === "all"
+      ? UNITS
+      : UNITS.filter(u => String(u.term) === String(state.study.term));
+
+    const labelAll = state.study.term === "all"
+      ? `📚 அனைத்து 3 பருவங்கள் (19 பாடங்கள்)`
+      : `📘 பருவம் ${state.study.term} – அனைத்துப் பாடங்கள் (${filteredUnits.length})`;
+    const opts = [`<option value="all">${labelAll}</option>`];
+
+    filteredUnits.forEach(u => {
+      const cnt = u.mcq.length + u.fill.length + u.tf.length + (u.match.length ? 1 : 0) + u.ar.length;
+      opts.push(`<option value="${u.id}">பருவம் ${u.term} • அலகு ${u.unitNo}: ${escapeHtml(u.title)} (${cnt})</option>`);
+    });
+    sel.innerHTML = opts.join("");
+    if (state.study.unitKey !== "all" && !filteredUnits.some(u => u.id === state.study.unitKey)) {
+      state.study.unitKey = "all";
+    }
+    sel.value = state.study.unitKey;
+  }
+
+  function initStudyControls() {
+    document.querySelectorAll("#studyTermBar .term-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.sterm === String(state.study.term));
+    });
+    populateStudyUnitSelect();
+
+    const types = [
+      ["all", "அனைத்து வகை"],
+      ["mcq", "சரியான விடை"],
+      ["fill", "நிரப்புக"],
+      ["tf", "சரியா / தவறா"],
+      ["match", "பொருத்துக"],
+      ["ar", "ஒப்புமை & கூற்று"],
+      ["starred", "⭐ குறித்தவை"]
+    ];
+    document.getElementById("studyTypeChips").innerHTML = types.map(([k, lbl]) =>
+      `<button class="chip ${state.study.type === k ? "active" : ""}" data-stype="${k}" type="button">${lbl}</button>`
+    ).join("");
+  }
+
+  function getFilteredStudyItems() {
+    const q = state.study.search.trim().toLowerCase();
+    return ALL_ITEMS.filter(item => {
+      if (state.study.term !== "all" && String(item.term) !== String(state.study.term)) return false;
+      if (state.study.unitKey !== "all" && item.unitKey !== state.study.unitKey) return false;
+      if (state.study.type === "starred") {
+        if (!state.bookmarks.has(item.uid)) return false;
+      } else if (state.study.type !== "all" && item.type !== state.study.type) {
+        return false;
+      }
+      if (q) {
+        let hay = `${item.unitTitle} ${item.q || ""} ${item.a || ""} ${item.fix || ""}`;
+        if (item.o) hay += " " + item.o.join(" ");
+        if (item.pairs) hay += " " + item.pairs.map(p => p.join(" ")).join(" ");
+        if (!hay.toLowerCase().includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderStudyCard(item) {
+    const isStar = state.bookmarks.has(item.uid);
+    const isRev = state.study.showAllAns || state.study.revealed.has(item.uid);
+    let bodyHtml = "";
+
+    if (item.type === "mcq") {
+      bodyHtml = `
+        <div class="q-text">${item.num}. ${escapeHtml(item.q)}</div>
+        <div class="opt-list two-col">
+          ${item.o.map((opt, idx) => {
+            const cls = isRev && idx === item.a ? "opt-btn correct" : "opt-btn";
+            return `<button class="${cls}" data-study-pick="${item.uid}" data-idx="${idx}" type="button"><span class="opt-key">${TAMIL_OPT[idx]})</span><span>${escapeHtml(opt)}</span></button>`;
+          }).join("")}
+        </div>
+        <div class="ans-box ${isRev ? "" : "hidden"}"><strong>சரியான விடை:</strong> ${TAMIL_OPT[item.a]}) ${escapeHtml(item.o[item.a])}</div>`;
+    } else if (item.type === "fill") {
+      bodyHtml = `
+        <div class="q-text">${item.num}. ${escapeHtml(item.q)}</div>
+        <div class="ans-box ${isRev ? "" : "hidden"}"><strong>விடை:</strong> ${escapeHtml(item.a)}</div>`;
+    } else if (item.type === "tf") {
+      bodyHtml = `
+        <div class="q-text">${item.num}. ${escapeHtml(item.q)}</div>
+        <div class="opt-list two-col">
+          <button class="opt-btn ${isRev && item.a === true ? "correct" : ""}" data-study-tf="${item.uid}" data-val="true" type="button"><span class="opt-key">✔</span><span>சரி</span></button>
+          <button class="opt-btn ${isRev && item.a === false ? "correct" : ""}" data-study-tf="${item.uid}" data-val="false" type="button"><span class="opt-key">✘</span><span>தவறு</span></button>
+        </div>
+        <div class="ans-box ${isRev ? "" : "hidden"}">
+          <strong>விடை:</strong> ${item.a ? "சரி" : "தவறு"}
+          ${item.fix ? `<div class="ans-fix"><strong>சரியான கூற்று:</strong> ${escapeHtml(item.fix)}</div>` : ""}
+        </div>`;
+    } else if (item.type === "match") {
+      bodyHtml = `
+        <div class="q-text">பொருத்துக (${item.pairs.length} இணைகள்)</div>
+        <div class="table-wrap">
+          <table class="match-table">
+            <thead><tr><th>வ.எண்</th><th>பகுதி அ</th><th>பகுதி ஆ (சரியான இணை)</th></tr></thead>
+            <tbody>
+              ${item.pairs.map((p, i) => `
+                <tr>
+                  <td style="width:44px;font-weight:700;">${i + 1}</td>
+                  <td>${escapeHtml(p[0])}</td>
+                  <td>${isRev ? `<strong style="color:var(--primary);">${escapeHtml(p[1])}</strong>` : `<span style="color:var(--muted);">விடை என்பதை அழுத்தவும்</span>`}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>`;
+    } else if (item.type === "ar") {
+      bodyHtml = `
+        <div class="q-text">${item.num}. ${escapeHtml(item.q)}</div>
+        <div class="ans-box ${isRev ? "" : "hidden"}"><strong>விடை:</strong> ${escapeHtml(item.a)}</div>`;
+    }
+
+    return `
+      <article class="q-card" data-uid="${item.uid}">
+        <div class="q-head">
+          <div class="q-meta">
+            <span class="badge badge-${item.type}">${TYPE_LABELS[item.type]}</span>
+            <span class="badge badge-term">பருவம் ${item.term} • அலகு ${item.unitNo}</span>
+          </div>
+          <div class="q-actions" style="display:flex;align-items:center;gap:4px;">
+            <button class="btn btn-outline btn-sm" data-toggle-ans="${item.uid}" type="button">${isRev ? "🙈 மறை" : "👁️ விடை"}</button>
+            <button class="star-btn ${isStar ? "starred" : ""}" data-star="${item.uid}" type="button" title="முக்கிய வினா குறி">${isStar ? "★" : "☆"}</button>
+          </div>
+        </div>
+        ${bodyHtml}
+      </article>`;
+  }
+
+  function renderStudy() {
+    const items = getFilteredStudyItems();
+    document.getElementById("studyCountInfo").textContent = `காட்டப்படும் வினாக்கள்: ${items.length}`;
+    document.getElementById("btnToggleAllAns").textContent = state.study.showAllAns ? "🙈 அனைத்து விடைகளும் மறை" : "👁️ அனைத்து விடைகளும் காட்டு";
+
+    const host = document.getElementById("studyList");
+    if (items.length === 0) {
+      host.innerHTML = `<div class="panel empty-state">இந்தத் தேடலுக்குப் பொருந்தும் வினாக்கள் இல்லை. வடிப்பானை மாற்றி முயற்சிக்கவும்.</div>`;
+      return;
+    }
+
+    let html = "";
+    let lastUnitKey = "";
+    items.forEach(item => {
+      if (item.unitKey !== lastUnitKey) {
+        lastUnitKey = item.unitKey;
+        html += `<div class="unit-banner"><h2>பருவம் ${item.term} – அலகு ${item.unitNo}: ${escapeHtml(item.unitTitle)}</h2><span class="badge badge-term">பருவம் ${item.term}</span></div>`;
+      }
+      html += renderStudyCard(item);
+    });
+    host.innerHTML = html;
+  }
+
+  // ============ PRACTICE MODE ============
+  function renderPracUnitGrid() {
+    document.getElementById("pracUnitGrid").innerHTML = UNITS.map(u => `
+      <label class="unit-check">
+        <input type="checkbox" data-punit="${u.id}" ${state.prac.selectedUnits.has(u.id) ? "checked" : ""}>
+        <span><strong>ப${u.term} • ${u.unitNo}.</strong> ${escapeHtml(u.title)}</span>
+      </label>`).join("");
+  }
+
+  function startPractice(customItems) {
+    let list = customItems;
+    if (!list) {
+      list = ALL_ITEMS.filter(it => state.prac.selectedUnits.has(it.unitKey) && state.prac.selectedTypes.has(it.type));
+      if (document.getElementById("pracShuffle").checked) list = shuffleArr(list);
+    }
+    if (list.length === 0) {
+      showToast("குறைந்தது ஒரு பாடம் மற்றும் ஒரு வினா வகையைத் தேர்ந்தெடுக்கவும்.");
+      return;
+    }
+    state.prac.items = list;
+    state.prac.idx = 0;
+    state.prac.results = {};
+    state.prac.running = true;
+    document.getElementById("practiceSetup").classList.add("hidden");
+    document.getElementById("practiceResult").classList.add("hidden");
+    document.getElementById("practiceRunner").classList.remove("hidden");
+    renderPracticeQuestion();
+  }
+
+  function renderPracticeQuestion() {
+    const total = state.prac.items.length;
+    const item = state.prac.items[state.prac.idx];
+    const res = state.prac.results[item.uid];
+
+    let okCount = 0, badCount = 0;
+    Object.values(state.prac.results).forEach(r => r.correct ? okCount++ : badCount++);
+    document.getElementById("pracProgressText").textContent = `வினா ${state.prac.idx + 1} / ${total}`;
+    document.getElementById("pracScoreBadge").textContent = `சரி: ${okCount} | தவறு: ${badCount}`;
+    const pct = total > 0 ? Math.round(((state.prac.idx + 1) / total) * 100) : 0;
+    document.getElementById("pracProgressFill").style.width = `${pct}%`;
+
+    document.getElementById("btnPracPrev").disabled = state.prac.idx === 0;
+    document.getElementById("btnPracNext").textContent = state.prac.idx === total - 1 ? "முடிவைக் காண்க ✓" : "அடுத்தது →";
+
+    let body = "";
+    if (item.type === "mcq") {
+      body = `
+        <div class="q-text">${escapeHtml(item.q)}</div>
+        <div class="opt-list">
+          ${item.o.map((opt, i) => {
+            let cls = "opt-btn";
+            if (res) {
+              if (i === item.a) cls += " correct";
+              else if (i === res.picked) cls += " wrong";
+            }
+            return `<button class="${cls}" data-prac-mcq="${i}" ${res ? "disabled" : ""} type="button"><span class="opt-key">${TAMIL_OPT[i]})</span><span>${escapeHtml(opt)}</span></button>`;
+          }).join("")}
+        </div>
+        ${res ? `<div class="ans-box">${res.correct ? "✅ மிகச் சரி!" : "❌ தவறு."} <strong>சரியான விடை:</strong> ${TAMIL_OPT[item.a]}) ${escapeHtml(item.o[item.a])}</div>` : ""}`;
+    } else if (item.type === "tf") {
+      body = `
+        <div class="q-text">${escapeHtml(item.q)}</div>
+        <div class="opt-list two-col">
+          <button class="opt-btn ${res ? (item.a === true ? "correct" : (res.picked === true ? "wrong" : "")) : ""}" data-prac-tf="true" ${res ? "disabled" : ""} type="button"><span class="opt-key">✔</span><span>சரி</span></button>
+          <button class="opt-btn ${res ? (item.a === false ? "correct" : (res.picked === false ? "wrong" : "")) : ""}" data-prac-tf="false" ${res ? "disabled" : ""} type="button"><span class="opt-key">✘</span><span>தவறு</span></button>
+        </div>
+        ${res ? `<div class="ans-box">${res.correct ? "✅ மிகச் சரி!" : "❌ தவறு."} <strong>விடை:</strong> ${item.a ? "சரி" : "தவறு"}${item.fix ? `<div class="ans-fix"><strong>சரியான கூற்று:</strong> ${escapeHtml(item.fix)}</div>` : ""}</div>` : ""}`;
+    } else if (item.type === "fill" || item.type === "ar") {
+      const revealed = res && res.revealed;
+      body = `
+        <div class="q-text">${escapeHtml(item.q)}</div>
+        ${!revealed ? `<button class="btn btn-primary btn-sm" id="btnPracRevealSelf" type="button">👁️ விடையைக் காட்டு</button>` : `
+          <div class="ans-box"><strong>சரியான விடை:</strong> ${escapeHtml(item.a)}</div>
+          ${res.graded ? `<div style="margin-top:8px;font-weight:700;color:${res.correct ? "var(--primary)" : "var(--danger)"};">${res.correct ? "✅ சரியாகப் பதிலளித்தேன் எனக் குறிக்கப்பட்டது" : "📌 மீண்டும் பயிற்சி செய்யக் குறிக்கப்பட்டது"}</div>` : `
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button class="btn btn-primary btn-sm" data-prac-self="true" type="button">✅ நான் சரியாகச் சொன்னேன்</button>
+              <button class="btn btn-danger btn-sm" data-prac-self="false" type="button">❌ தவறு / மீண்டும் படிப்பேன்</button>
+            </div>`}`}
+      `;
+    } else if (item.type === "match") {
+      if (!item._shuffledRight) item._shuffledRight = shuffleArr(item.pairs.map(p => p[1]));
+      const picks = (res && res.picks) || [];
+      const checked = Boolean(res && res.checked);
+      body = `
+        <div class="q-text">சரியான இணைகளைத் தேர்ந்தெடுத்துப் பொருத்துக:</div>
+        <div class="table-wrap">
+          <table class="match-table">
+            <thead><tr><th>பகுதி அ</th><th>பகுதி ஆ தேர்வு</th></tr></thead>
+            <tbody>
+              ${item.pairs.map((p, i) => {
+                const chosen = picks[i] || "";
+                const cls = checked ? (chosen === p[1] ? "match-select ok" : "match-select bad") : "match-select";
+                return `<tr>
+                  <td><strong>${i + 1}.</strong> ${escapeHtml(p[0])}</td>
+                  <td>
+                    <select class="${cls}" data-prac-match="${i}" ${checked ? "disabled" : ""}>
+                      <option value="">-- தேர்வு செய் --</option>
+                      ${item._shuffledRight.map(r => `<option value="${escapeHtml(r)}" ${chosen === r ? "selected" : ""}>${escapeHtml(r)}</option>`).join("")}
+                    </select>
+                    ${checked && chosen !== p[1] ? `<div style="font-size:0.8rem;color:var(--primary);margin-top:3px;">சரி: ${escapeHtml(p[1])}</div>` : ""}
+                  </td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+        ${!checked ? `<button class="btn btn-primary btn-sm" id="btnPracCheckMatch" type="button" style="margin-top:8px;">✅ விடையைச் சரிபார்</button>` : `
+          <div class="ans-box">${res.correct ? "✅ அனைத்து இணைகளும் மிகச் சரி!" : `📌 ${res.matchRight} / ${item.pairs.length} இணைகள் சரியாகப் பொருந்தின.`}</div>`}
+      `;
+    }
+
+    document.getElementById("pracCardHost").innerHTML = `
+      <div class="q-card">
+        <div class="q-head">
+          <div class="q-meta">
+            <span class="badge badge-${item.type}">${TYPE_LABELS[item.type]}</span>
+            <span class="badge badge-term">பருவம் ${item.term} • அலகு ${item.unitNo}: ${escapeHtml(item.unitTitle)}</span>
+          </div>
+        </div>
+        ${body}
+      </div>`;
+  }
+
+  function finishPractice() {
+    state.prac.running = false;
+    document.getElementById("practiceRunner").classList.add("hidden");
+    const host = document.getElementById("practiceResult");
+    host.classList.remove("hidden");
+
+    const total = state.prac.items.length;
+    let correct = 0;
+    const wrongItems = [];
+    state.prac.items.forEach(it => {
+      const r = state.prac.results[it.uid];
+      if (r && r.correct) correct++;
+      else wrongItems.push(it);
+    });
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+    host.innerHTML = `
+      <div class="result-hero">
+        <div style="font-size:0.9rem;color:var(--muted);font-weight:700;">பயிற்சித் தேர்வு முடிவு</div>
+        <div class="score-big">${correct} / ${total} (${pct}%)</div>
+        <div style="margin-top:6px;font-size:0.9rem;">${pct >= 80 ? "🎉 அருமை! மிகச் சிறப்பான செயல்பாடு!" : pct >= 50 ? "👍 நல்ல முயற்சி! தவறான வினாக்களை மீண்டும் பயிற்சி செய்யுங்கள்." : "📚 கவலை வேண்டாம்! தவறான வினாக்களை மீண்டும் படித்து முயற்சிக்கவும்."}</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+        ${wrongItems.length > 0 ? `<button class="btn btn-accent" id="btnRetryWrongPrac" type="button">🔁 தவறான ${wrongItems.length} வினாக்களை மீண்டும் முயற்சி</button>` : ""}
+        <button class="btn btn-primary" id="btnNewPrac" type="button">✍️ புதிய பயிற்சி தொடங்கு</button>
+      </div>`;
+
+    const retryBtn = document.getElementById("btnRetryWrongPrac");
+    if (retryBtn) retryBtn.addEventListener("click", () => startPractice(wrongItems));
+    document.getElementById("btnNewPrac").addEventListener("click", () => {
+      host.classList.add("hidden");
+      document.getElementById("practiceSetup").classList.remove("hidden");
+    });
+  }
+
+  // ============ TIMED EXAM MODE ============
+  function startExam() {
+    const term = document.getElementById("examTermSelect").value;
+    const count = parseInt(document.getElementById("examCountSelect").value, 10) || 20;
+    const mins = count === 50 ? 45 : count;
+
+    let pool = ALL_ITEMS.filter(it => (it.type === "mcq" || it.type === "tf") && (term === "all" || String(it.term) === term));
+    pool = shuffleArr(pool).slice(0, Math.min(count, pool.length));
+    if (pool.length === 0) { showToast("தேர்ந்தெடுத்த பருவத்தில் வினாக்கள் இல்லை."); return; }
+
+    clearInterval(state.exam.timerId);
+    state.exam.items = pool;
+    state.exam.idx = 0;
+    state.exam.answers = {};
+    state.exam.totalSeconds = mins * 60;
+    state.exam.secondsLeft = mins * 60;
+    state.exam.running = true;
+
+    document.getElementById("examSetup").classList.add("hidden");
+    document.getElementById("examResult").classList.add("hidden");
+    document.getElementById("examRunner").classList.remove("hidden");
+
+    updateExamTimerDisplay();
+    state.exam.timerId = setInterval(() => {
+      state.exam.secondsLeft--;
+      updateExamTimerDisplay();
+      if (state.exam.secondsLeft <= 0) {
+        clearInterval(state.exam.timerId);
+        state.exam.timerId = null;
+        showToast("⏰ நேரம் முடிந்தது! தேர்வு தானாகச் சமர்ப்பிக்கப்பட்டது.");
+        submitExam();
+      }
+    }, 1000);
+
+    renderExamQuestion();
+  }
+
+  function updateExamTimerDisplay() {
+    const s = Math.max(0, state.exam.secondsLeft);
+    const mm = String(Math.floor(s / 60)).padStart(2, "0");
+    const ss = String(s % 60).padStart(2, "0");
+    document.getElementById("examTimer").textContent = `⏱️ ${mm}:${ss}`;
+  }
+
+  function renderExamQuestion() {
+    const total = state.exam.items.length;
+    const item = state.exam.items[state.exam.idx];
+    const picked = state.exam.answers[item.uid];
+
+    document.getElementById("examProgressText").textContent = `வினா ${state.exam.idx + 1} / ${total}`;
+    document.getElementById("btnExamPrev").disabled = state.exam.idx === 0;
+    document.getElementById("btnExamNext").disabled = state.exam.idx === total - 1;
+
+    document.getElementById("examNavPills").innerHTML = state.exam.items.map((it, i) => {
+      const cls = ["nav-pill"];
+      if (i === state.exam.idx) cls.push("current");
+      if (state.exam.answers[it.uid] !== undefined) cls.push("answered");
+      return `<button class="${cls.join(" ")}" data-exam-jump="${i}" type="button">${i + 1}</button>`;
+    }).join("");
+
+    let optsHtml = "";
+    if (item.type === "mcq") {
+      optsHtml = `<div class="opt-list">${item.o.map((opt, i) => `
+        <button class="opt-btn ${picked === i ? "selected" : ""}" data-exam-pick="${i}" type="button">
+          <span class="opt-key">${TAMIL_OPT[i]})</span><span>${escapeHtml(opt)}</span>
+        </button>`).join("")}</div>`;
+    } else {
+      optsHtml = `<div class="opt-list two-col">
+        <button class="opt-btn ${picked === true ? "selected" : ""}" data-exam-tf="true" type="button"><span class="opt-key">✔</span><span>சரி</span></button>
+        <button class="opt-btn ${picked === false ? "selected" : ""}" data-exam-tf="false" type="button"><span class="opt-key">✘</span><span>தவறு</span></button>
+      </div>`;
+    }
+
+    document.getElementById("examCardHost").innerHTML = `
+      <div class="q-card">
+        <div class="q-head">
+          <div class="q-meta">
+            <span class="badge badge-${item.type}">${TYPE_LABELS[item.type]}</span>
+            <span class="badge badge-term">பருவம் ${item.term} • அலகு ${item.unitNo}: ${escapeHtml(item.unitTitle)}</span>
+          </div>
+        </div>
+        <div class="q-text">${state.exam.idx + 1}. ${escapeHtml(item.q)}</div>
+        ${optsHtml}
+      </div>`;
+  }
+
+  function submitExam() {
+    clearInterval(state.exam.timerId);
+    state.exam.timerId = null;
+    state.exam.running = false;
+    document.getElementById("examRunner").classList.add("hidden");
+
+    const total = state.exam.items.length;
+    const elapsed = state.exam.totalSeconds - Math.max(0, state.exam.secondsLeft);
+    const em = Math.floor(elapsed / 60), es = elapsed % 60;
+
+    let score = 0;
+    const unitStats = {};
+    const wrongItems = [];
+    const reviewHtml = [];
+
+    state.exam.items.forEach((it, idx) => {
+      if (!unitStats[it.unitKey]) unitStats[it.unitKey] = { label: `பருவம் ${it.term} • அலகு ${it.unitNo}: ${it.unitTitle}`, ok: 0, total: 0 };
+      unitStats[it.unitKey].total++;
+
+      const picked = state.exam.answers[it.uid];
+      const isOk = picked === it.a;
+      if (isOk) { score++; unitStats[it.unitKey].ok++; }
+      else wrongItems.push(it);
+
+      const userAnsText = picked === undefined
+        ? "விடையளிக்கப்படவில்லை"
+        : (it.type === "mcq" ? `${TAMIL_OPT[picked]}) ${it.o[picked]}` : (picked ? "சரி" : "தவறு"));
+      const rightAnsText = it.type === "mcq" ? `${TAMIL_OPT[it.a]}) ${it.o[it.a]}` : (it.a ? "சரி" : "தவறு");
+
+      reviewHtml.push(`
+        <div class="q-card">
+          <div class="q-head">
+            <div class="q-meta">
+              <span class="badge ${isOk ? "badge-mcq" : "badge-ar"}">${isOk ? "✅ சரி" : "❌ தவறு"}</span>
+              <span class="badge badge-term">பருவம் ${it.term} • அலகு ${it.unitNo}</span>
+            </div>
+          </div>
+          <div class="q-text">${idx + 1}. ${escapeHtml(it.q)}</div>
+          <div style="font-size:0.88rem;margin-bottom:4px;"><strong>உங்கள் விடை:</strong> ${escapeHtml(userAnsText)}</div>
+          <div class="ans-box"><strong>சரியான விடை:</strong> ${escapeHtml(rightAnsText)}${it.fix ? `<div class="ans-fix"><strong>சரியான கூற்று:</strong> ${escapeHtml(it.fix)}</div>` : ""}</div>
+        </div>`);
+    });
+
+    const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+    const unitRows = Object.keys(unitStats).sort().map(k => {
+      const u = unitStats[k];
+      const upct = u.total > 0 ? Math.round((u.ok / u.total) * 100) : 0;
+      return `<tr><td>${escapeHtml(u.label)}</td><td>${u.ok} / ${u.total}</td><td><strong>${upct}%</strong></td></tr>`;
+    }).join("");
+
+    const resHost = document.getElementById("examResult");
+    resHost.classList.remove("hidden");
+    resHost.innerHTML = `
+      <div class="panel">
+        <div class="result-hero">
+          <div style="font-size:0.9rem;color:var(--muted);font-weight:700;">நேரத் தேர்வு மதிப்பெண் அறிக்கை</div>
+          <div class="score-big">${score} / ${total} (${pct}%)</div>
+          <div style="font-size:0.86rem;color:var(--muted);margin-top:4px;">எடுத்துக்கொண்ட நேரம்: ${em} நிமிடம் ${es} வினாடி</div>
+        </div>
+        <h3 style="font-size:0.98rem;margin-bottom:6px;">📊 பருவம் &amp; பாடம் வாரியான மதிப்பெண்</h3>
+        <div class="table-wrap">
+          <table class="report-table">
+            <thead><tr><th>பாடம்</th><th>மதிப்பெண்</th><th>சதவீதம்</th></tr></thead>
+            <tbody>${unitRows}</tbody>
+          </table>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center;">
+          ${wrongItems.length > 0 ? `<button class="btn btn-accent" id="btnExamToPrac" type="button">🔁 தவறான ${wrongItems.length} வினாக்களைப் பயிற்சி செய்</button>` : ""}
+          <button class="btn btn-primary" id="btnExamAgain" type="button">⏱️ புதிய நேரத் தேர்வு</button>
+        </div>
+      </div>
+      <h3 style="font-size:1rem;margin:14px 0 8px;">📝 முழு விடைப் பரிசீலனை</h3>
+      ${reviewHtml.join("")}`;
+
+    const toPrac = document.getElementById("btnExamToPrac");
+    if (toPrac) {
+      toPrac.addEventListener("click", () => { switchMode("practice"); startPractice(wrongItems); });
+    }
+    document.getElementById("btnExamAgain").addEventListener("click", () => {
+      resHost.classList.add("hidden");
+      document.getElementById("examSetup").classList.remove("hidden");
+    });
+  }
+
+  // ============ EVENT WIRING ============
+  document.getElementById("btnTheme").addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    saveStore("tn7sci_theme", state.theme);
+    applyTheme();
+  });
+  document.getElementById("btnPrint").addEventListener("click", () => window.print());
+  document.querySelectorAll(".mode-tab").forEach(btn => btn.addEventListener("click", () => switchMode(btn.dataset.mode)));
+
+  document.getElementById("studyTermBar").addEventListener("click", e => {
+    const btn = e.target.closest("[data-sterm]");
+    if (!btn) return;
+    state.study.term = btn.dataset.sterm;
+    state.study.unitKey = "all";
+    document.querySelectorAll("#studyTermBar .term-btn").forEach(b => b.classList.toggle("active", b === btn));
+    populateStudyUnitSelect();
+    renderStudy();
+  });
+
+  document.getElementById("studyUnitSelect").addEventListener("change", e => {
+    state.study.unitKey = e.target.value;
+    renderStudy();
+  });
+
+  document.getElementById("studySearch").addEventListener("input", e => {
+    state.study.search = e.target.value;
+    if (state.study.search.trim().length > 0) {
+      state.study.term = "all";
+      state.study.unitKey = "all";
+      document.querySelectorAll("#studyTermBar .term-btn").forEach(b => b.classList.toggle("active", b.dataset.sterm === "all"));
+      populateStudyUnitSelect();
+    }
+    renderStudy();
+  });
+
+  document.getElementById("studyTypeChips").addEventListener("click", e => {
+    const btn = e.target.closest("[data-stype]");
+    if (!btn) return;
+    state.study.type = btn.dataset.stype;
+    if (state.study.type === "starred") {
+      state.study.term = "all";
+      state.study.unitKey = "all";
+      document.querySelectorAll("#studyTermBar .term-btn").forEach(b => b.classList.toggle("active", b.dataset.sterm === "all"));
+      populateStudyUnitSelect();
+    }
+    document.querySelectorAll("#studyTypeChips .chip").forEach(c => c.classList.toggle("active", c === btn));
+    renderStudy();
+  });
+
+  document.getElementById("btnToggleAllAns").addEventListener("click", () => {
+    state.study.showAllAns = !state.study.showAllAns;
+    if (!state.study.showAllAns) state.study.revealed.clear();
+    renderStudy();
+  });
+
+  document.getElementById("btnResetStudy").addEventListener("click", () => {
+    state.study.term = "1";
+    state.study.unitKey = "T1-1";
+    state.study.type = "all";
+    state.study.search = "";
+    state.study.showAllAns = false;
+    state.study.revealed.clear();
+    document.getElementById("studySearch").value = "";
+    initStudyControls();
+    renderStudy();
+  });
+
+  document.getElementById("studyList").addEventListener("click", e => {
+    const starBtn = e.target.closest("[data-star]");
+    if (starBtn) {
+      const uid = starBtn.dataset.star;
+      if (state.bookmarks.has(uid)) { state.bookmarks.delete(uid); showToast("குறிப்பு நீக்கப்பட்டது"); }
+      else { state.bookmarks.add(uid); showToast("⭐ முக்கிய வினாவாகச் சேமிக்கப்பட்டது"); }
+      saveStore("tn7sci_bookmarks", Array.from(state.bookmarks));
+      renderStudy();
+      return;
+    }
+    const togBtn = e.target.closest("[data-toggle-ans]");
+    if (togBtn) {
+      const uid = togBtn.dataset.toggleAns;
+      if (state.study.revealed.has(uid)) state.study.revealed.delete(uid);
+      else state.study.revealed.add(uid);
+      renderStudy();
+      return;
+    }
+    const mcqBtn = e.target.closest("[data-study-pick]");
+    if (mcqBtn) {
+      const uid = mcqBtn.dataset.studyPick;
+      const idx = parseInt(mcqBtn.dataset.idx, 10);
+      const item = ALL_ITEMS.find(x => x.uid === uid);
+      if (item) {
+        state.study.revealed.add(uid);
+        showToast(idx === item.a ? "✅ சரியான விடை!" : `❌ தவறு! சரியான விடை: ${TAMIL_OPT[item.a]}) ${item.o[item.a]}`);
+        renderStudy();
+      }
+      return;
+    }
+    const tfBtn = e.target.closest("[data-study-tf]");
+    if (tfBtn) {
+      const uid = tfBtn.dataset.studyTf;
+      const val = tfBtn.dataset.val === "true";
+      const item = ALL_ITEMS.find(x => x.uid === uid);
+      if (item) {
+        state.study.revealed.add(uid);
+        showToast(val === item.a ? "✅ சரியான விடை!" : `❌ தவறு! சரியான விடை: ${item.a ? "சரி" : "தவறு"}`);
+        renderStudy();
+      }
+    }
+  });
+
+  // Practice setup
+  document.getElementById("pracQuickBtns").addEventListener("click", e => {
+    const btn = e.target.closest("[data-quick]");
+    if (!btn) return;
+    const q = btn.dataset.quick;
+    state.prac.selectedUnits.clear();
+    if (q === "all") UNITS.forEach(u => state.prac.selectedUnits.add(u.id));
+    else if (q !== "none") UNITS.filter(u => String(u.term) === q).forEach(u => state.prac.selectedUnits.add(u.id));
+    document.querySelectorAll("#pracQuickBtns .chip").forEach(c => c.classList.toggle("active", c === btn));
+    renderPracUnitGrid();
+  });
+
+  document.getElementById("pracUnitGrid").addEventListener("change", e => {
+    const cb = e.target.closest("[data-punit]");
+    if (!cb) return;
+    const id = cb.dataset.punit;
+    if (cb.checked) state.prac.selectedUnits.add(id);
+    else state.prac.selectedUnits.delete(id);
+  });
+
+  document.getElementById("pracTypeChips").addEventListener("click", e => {
+    const btn = e.target.closest("[data-ptype]");
+    if (!btn) return;
+    const t = btn.dataset.ptype;
+    if (state.prac.selectedTypes.has(t)) state.prac.selectedTypes.delete(t);
+    else state.prac.selectedTypes.add(t);
+    btn.classList.toggle("active", state.prac.selectedTypes.has(t));
+  });
+
+  document.getElementById("btnStartPractice").addEventListener("click", () => startPractice(null));
+  document.getElementById("btnExitPractice").addEventListener("click", () => {
+    state.prac.running = false;
+    document.getElementById("practiceRunner").classList.add("hidden");
+    document.getElementById("practiceSetup").classList.remove("hidden");
+  });
+  document.getElementById("btnPracPrev").addEventListener("click", () => {
+    if (state.prac.idx > 0) { state.prac.idx--; renderPracticeQuestion(); }
+  });
+  document.getElementById("btnPracNext").addEventListener("click", () => {
+    if (state.prac.idx < state.prac.items.length - 1) { state.prac.idx++; renderPracticeQuestion(); }
+    else finishPractice();
+  });
+
+  document.getElementById("pracCardHost").addEventListener("click", e => {
+    const item = state.prac.items[state.prac.idx];
+    if (!item) return;
+    const mcq = e.target.closest("[data-prac-mcq]");
+    if (mcq) {
+      const picked = parseInt(mcq.dataset.pracMcq, 10);
+      state.prac.results[item.uid] = { picked, correct: picked === item.a };
+      renderPracticeQuestion();
+      return;
+    }
+    const tf = e.target.closest("[data-prac-tf]");
+    if (tf) {
+      const picked = tf.dataset.pracTf === "true";
+      state.prac.results[item.uid] = { picked, correct: picked === item.a };
+      renderPracticeQuestion();
+      return;
+    }
+    if (e.target.id === "btnPracRevealSelf") {
+      state.prac.results[item.uid] = { revealed: true, graded: false, correct: false };
+      renderPracticeQuestion();
+      return;
+    }
+    const selfBtn = e.target.closest("[data-prac-self]");
+    if (selfBtn) {
+      const ok = selfBtn.dataset.pracSelf === "true";
+      state.prac.results[item.uid] = { revealed: true, graded: true, correct: ok };
+      renderPracticeQuestion();
+      return;
+    }
+    if (e.target.id === "btnPracCheckMatch") {
+      const selects = document.querySelectorAll("[data-prac-match]");
+      const picks = [];
+      let right = 0;
+      selects.forEach((sel, i) => {
+        picks[i] = sel.value;
+        if (sel.value === item.pairs[i][1]) right++;
+      });
+      state.prac.results[item.uid] = { picks, checked: true, matchRight: right, correct: right === item.pairs.length };
+      renderPracticeQuestion();
+    }
+  });
+
+  // Exam events
+  document.getElementById("btnStartExam").addEventListener("click", startExam);
+  document.getElementById("btnExamPrev").addEventListener("click", () => {
+    if (state.exam.idx > 0) { state.exam.idx--; renderExamQuestion(); }
+  });
+  document.getElementById("btnExamNext").addEventListener("click", () => {
+    if (state.exam.idx < state.exam.items.length - 1) { state.exam.idx++; renderExamQuestion(); }
+  });
+  document.getElementById("examNavPills").addEventListener("click", e => {
+    const btn = e.target.closest("[data-exam-jump]");
+    if (!btn) return;
+    state.exam.idx = parseInt(btn.dataset.examJump, 10);
+    renderExamQuestion();
+  });
+  document.getElementById("examCardHost").addEventListener("click", e => {
+    const item = state.exam.items[state.exam.idx];
+    if (!item) return;
+    const mcq = e.target.closest("[data-exam-pick]");
+    if (mcq) { state.exam.answers[item.uid] = parseInt(mcq.dataset.examPick, 10); renderExamQuestion(); return; }
+    const tf = e.target.closest("[data-exam-tf]");
+    if (tf) { state.exam.answers[item.uid] = tf.dataset.examTf === "true"; renderExamQuestion(); }
+  });
+
+  const modal = document.getElementById("confirmModal");
+  document.getElementById("btnExamSubmitAsk").addEventListener("click", () => {
+    const answered = Object.keys(state.exam.answers).length;
+    const total = state.exam.items.length;
+    const left = total - answered;
+    document.getElementById("modalMsg").textContent = left > 0
+      ? `நீங்கள் ${answered} / ${total} வினாக்களுக்கு விடையளித்துள்ளீர்கள் (${left} வினாக்கள் மீதமுள்ளன). இப்போதே சமர்ப்பிக்கவா?`
+      : `அனைத்து ${total} வினாக்களுக்கும் விடையளித்துவிட்டீர்கள். தேர்வைச் சமர்ப்பித்து மதிப்பெண் அறிக்கையைப் பார்க்கவா?`;
+    modal.classList.add("open");
+  });
+  document.getElementById("btnModalCancel").addEventListener("click", () => modal.classList.remove("open"));
+  document.getElementById("btnModalOk").addEventListener("click", () => { modal.classList.remove("open"); submitExam(); });
+
+  applyTheme();
+  renderStats();
+  initStudyControls();
+  renderStudy();
+  renderPracUnitGrid();
+})();
+</script>
+<footer class="site-footer"><div>Bioman Blogs Tamil</div><div>Created by Bioman, P.G. ASSIST, KAMAK HSS, Krishnaperi</div></footer>
+</body>
+</html>
