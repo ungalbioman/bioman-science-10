@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9ஆம் வகுப்பு அறிவியல் - MCQ Online Quiz</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Tamil"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            leaf: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            },
+            gold: {
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Tamil', 'Inter', system-ui, sans-serif;
+    }
+    .option-btn {
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-leaf-700 text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
+          9
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
+            Bioman Blogs Tamil
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+            9ஆம் வகுப்பு அறிவியல் | ஒரு மதிப்பெண் MCQ பயிற்சி &amp; தேர்வு
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="themeToggleBtn" type="button" aria-label="Theme Toggle" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-medium transition">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6">
+    <!-- SETUP SCREEN -->
+    <section id="setupScreen" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-r from-leaf-800 to-leaf-700 text-white p-5 sm:p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold-500 text-slate-950 text-xs font-bold mb-2">
+            25 அலகுகள் | 107 புத்தகப் பின் வினாக்கள்
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold">பாடங்களைத் தேர்ந்தெடுத்துத் தொடங்குங்கள்</h2>
+          <p class="text-leaf-100 text-sm mt-1">
+            இயற்பியல், வேதியியல், உயிரியல் மற்றும் கணினி அறிவியல் (அலகு 1–25) வினாக்களில் பயிற்சி செய்யுங்கள்.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 bg-white/10 rounded-xl px-4 py-3 shrink-0">
+          <div class="text-center">
+            <div id="totalSelectedCount" class="text-2xl font-bold text-gold-400">107</div>
+            <div class="text-xs text-leaf-100">தேர்ந்தெடுக்கப்பட்ட வினாக்கள்</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left: Unit Selection -->
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-base font-bold text-slate-800 dark:text-slate-100">அலகுகளைத் தேர்ந்தெடுக்கவும்</h3>
+            <div class="flex items-center gap-2 text-xs">
+              <button id="selectAllBtn" type="button" class="px-3 py-1.5 rounded-lg bg-leaf-50 dark:bg-leaf-900/40 text-leaf-700 dark:text-leaf-300 font-semibold hover:bg-leaf-100 dark:hover:bg-leaf-900/60 transition">
+                அனைத்தையும் தேர்ந்தெடு
+              </button>
+              <button id="clearAllBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                நீக்கு
+              </button>
+            </div>
+          </div>
+
+          <!-- Subject Filter Tabs -->
+          <div id="subjectTabs" class="flex flex-wrap gap-2">
+            <button type="button" data-subject="all" class="subject-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-leaf-700 text-white transition">
+              அனைத்தும்
+            </button>
+            <button type="button" data-subject="இயற்பியல்" class="subject-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+              இயற்பியல்
+            </button>
+            <button type="button" data-subject="வேதியியல்" class="subject-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+              வேதியியல்
+            </button>
+            <button type="button" data-subject="உயிரியல்" class="subject-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+              உயிரியல்
+            </button>
+            <button type="button" data-subject="கணினி அறிவியல்" class="subject-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+              கணினி அறிவியல்
+            </button>
+          </div>
+
+          <!-- Units List -->
+          <div id="unitsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Right: Mode & Options -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-5">
+          <div class="space-y-5">
+            <div>
+              <h3 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-3">தேர்வு முறை</h3>
+              <div class="space-y-2.5">
+                <label class="flex items-start gap-3 p-3 rounded-xl border-2 border-leaf-600 bg-leaf-50/60 dark:bg-leaf-900/20 cursor-pointer transition" id="practiceModeCard">
+                  <input type="radio" name="quizMode" value="practice" checked class="mt-1 accent-leaf-700" />
+                  <div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-white">பயிற்சி முறை (Practice)</div>
+                    <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                      விடையளித்தவுடன் சரியான விடை உடனுக்குடன் காட்டப்படும். நேர வரம்பு இல்லை.
+                    </div>
+                  </div>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-leaf-500 cursor-pointer transition" id="examModeCard">
+                  <input type="radio" name="quizMode" value="exam" class="mt-1 accent-leaf-700" />
+                  <div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-white">தேர்வு முறை (Exam Mode)</div>
+                    <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                      வினாவுக்கு 1 நிமிடம் நேர வரம்பு. இறுதியில் முழு மதிப்பெண் அறிக்கை.
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="text-sm font-medium text-slate-700 dark:text-slate-300">வினாக்களைக் கலக்கு (Shuffle)</span>
+                <input type="checkbox" id="shuffleToggle" checked class="w-4 h-4 accent-leaf-700 rounded" />
+              </label>
+
+              <div>
+                <label for="limitSelect" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                  வினாக்களின் எண்ணிக்கை
+                </label>
+                <select id="limitSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-leaf-600">
+                  <option value="all">தேர்ந்தெடுத்த அனைத்தும்</option>
+                  <option value="10">10 வினாக்கள்</option>
+                  <option value="20">20 வினாக்கள்</option>
+                  <option value="30">30 வினாக்கள்</option>
+                  <option value="50">50 வினாக்கள்</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div id="setupError" class="hidden text-xs font-semibold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 px-3 py-2 rounded-lg">
+              குறைந்தது ஒரு அலகையாவது தேர்ந்தெடுக்கவும்.
+            </div>
+            <button id="startQuizBtn" type="button" class="w-full py-3.5 px-4 rounded-xl bg-leaf-700 hover:bg-leaf-800 text-white font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+              <span>தேர்வைத் தொடங்கு</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="hidden space-y-5">
+      <!-- Top Status Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="quizSubjectBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-leaf-100 dark:bg-leaf-900/50 text-leaf-800 dark:text-leaf-300">
+              உயிரியல்
+            </span>
+            <span id="quizUnitBadge" class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">
+              அலகு 17: விலங்குலகம்
+            </span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="timerOrScoreBox" class="px-3 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-sm font-bold">
+              மதிப்பெண்: 0
+            </div>
+            <button id="exitQuizBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              வெளியேறு
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span id="questionCounter">வினா 1 / 10</span>
+            <span id="answeredCounter">விடையளித்தவை: 0</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-leaf-600 transition-all duration-300" style="width: 10%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Question & Palette Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Question Card -->
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+          <div id="questionText" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
+            வினா ஏற்றப்படுகிறது...
+          </div>
+
+          <div id="optionsContainer" class="space-y-3"></div>
+
+          <!-- Instant Feedback Banner (Practice Mode) -->
+          <div id="feedbackBanner" class="hidden rounded-xl p-4 text-sm border"></div>
+
+          <!-- Navigation -->
+          <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <button id="prevBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition">
+              ← முந்தைய வினா
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="nextBtn" type="button" class="px-5 py-2.5 rounded-xl bg-leaf-700 hover:bg-leaf-800 text-white text-sm font-bold transition">
+                அடுத்த வினா →
+              </button>
+              <button id="submitQuizBtn" type="button" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-slate-950 text-sm font-bold shadow-sm transition">
+                சமர்ப்பி
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Palette -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4 h-fit">
+          <h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">வினா எண்கள்</h4>
+          <div id="paletteGrid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-2"></div>
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-leaf-600 inline-block"></span> விடையளித்தது / சரி</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span> விடையளிக்காதது</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultsScreen" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm text-center space-y-4">
+        <div id="resultEmoji" class="text-4xl">🏆</div>
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white">தேர்வு முடிவுகள்</h2>
+        <p id="resultSubtitle" class="text-sm text-slate-600 dark:text-slate-400">உங்கள் செயல்திறன் சுருக்கம்</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div class="p-4 rounded-xl bg-leaf-50 dark:bg-leaf-900/30 border border-leaf-200 dark:border-leaf-800">
+            <div id="resScore" class="text-2xl font-bold text-leaf-700 dark:text-leaf-300">0 / 0</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">மதிப்பெண்</div>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+            <div id="resPercent" class="text-2xl font-bold text-amber-700 dark:text-amber-300">0%</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">சதவீதம்</div>
+          </div>
+          <div class="p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800">
+            <div id="resWrong" class="text-2xl font-bold text-red-600 dark:text-red-400">0</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">தவறானவை / விடாதவை</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div id="resTime" class="text-2xl font-bold text-slate-800 dark:text-slate-200">00:00</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">எடுத்துக்கொண்ட நேரம்</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
+          <button id="retryWrongBtn" type="button" class="hidden px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-slate-950 text-sm font-bold shadow-sm transition">
+            தவறான வினாக்களை மட்டும் மீண்டும் செய்
+          </button>
+          <button id="toggleReviewBtn" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            விடைகளைப் பார்
+          </button>
+          <button id="newQuizBtn" type="button" class="px-5 py-2.5 rounded-xl bg-leaf-700 hover:bg-leaf-800 text-white text-sm font-bold transition">
+            புதிய தேர்வு
+          </button>
+        </div>
+      </div>
+
+      <!-- Unit-wise Breakdown -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+        <h3 class="text-base font-bold text-slate-800 dark:text-slate-100">அலகு வாரியான மதிப்பெண் அறிக்கை</h3>
+        <div id="unitReportContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Answer Review List -->
+      <div id="reviewContainer" class="hidden space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-8 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+    <div class="max-w-5xl mx-auto px-4 py-4 text-center text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
+      Created by Bioman, P.G. ASSIST, KAMAK HSS, Krishnaperi
+    </div>
+  </footer>
+
+  <script>
+    const QUESTION_BANK = [
+      // அலகு 1: அளவீடு (இயற்பியல்)
+      {
+        id: 'u1_1',
+        subject: 'இயற்பியல்',
+        unitNum: 1,
+        unitName: 'அலகு 1: அளவீடு',
+        q: 'சரியான ஒன்றைத் தேர்ந்தெடு.',
+        options: ['மி.மீ < செ.மீ < மீ < கி.மீ', 'மி.மீ > செ.மீ > மீ > கி.மீ', 'கி.மீ < மீ < செ.மீ < மி.மீ', 'மி.மீ > மீ > செ.மீ > கி.மீ'],
+        answer: 0
+      },
+      {
+        id: 'u1_2',
+        subject: 'இயற்பியல்',
+        unitNum: 1,
+        unitName: 'அலகு 1: அளவீடு',
+        q: 'அளவுகோல், அளவிடும் நாடா மற்றும் மீட்டர் அளவுகோல் ஆகியவை கீழ்க்கண்ட எந்த அளவை அளவிடப் பயன்படுகின்றன?',
+        options: ['நிறை', 'எடை', 'காலம்', 'நீளம்'],
+        answer: 3
+      },
+      {
+        id: 'u1_3',
+        subject: 'இயற்பியல்',
+        unitNum: 1,
+        unitName: 'அலகு 1: அளவீடு',
+        q: 'ஒரு மெட்ரிக் டன் என்பது',
+        options: ['100 குவின்டால்', '10 குவின்டால்', '1/10 குவின்டால்', '1/100 குவின்டால்'],
+        answer: 1
+      },
+      {
+        id: 'u1_4',
+        subject: 'இயற்பியல்',
+        unitNum: 1,
+        unitName: 'அலகு 1: அளவீடு',
+        q: 'கீழ்க்கண்டவற்றுள் எது நிறையை அளவிடும் கருவியல்ல?',
+        options: ['சுருள் தராசு', 'பொதுத் தராசு', 'இயற்பியல் தராசு', 'எண்ணியல் தராசு'],
+        answer: 0
+      },
+      {
+        id: 'u1_5',
+        subject: 'இயற்பியல்',
+        unitNum: 1,
+        unitName: 'அலகு 1: அளவீடு',
+        q: 'கூற்று (A): ஒரு பையின் நிறை 10 கி.கி என்பது அறிவியல் பூர்வமாக சரியான வெளிப்படுத்துதல் ஆகும். காரணம் (R): அன்றாட வாழ்வில் நாம் நிறை என்ற வார்த்தைக்குப் பதிலாக எடை என்ற வார்த்தையைப் பயன்படுத்துகிறோம்.',
+        options: [
+          'A மற்றும் R இரண்டும் சரி. ஆனால் R என்பது சரியான விளக்கம் அல்ல.',
+          'A மற்றும் R இரண்டும் சரி. மேலும் R என்பது சரியான விளக்கம்.',
+          'A சரி ஆனால் R தவறு',
+          'A தவறு ஆனால் R சரி'
+        ],
+        answer: 1
+      },
+      {
+        id: 'u1_6',
+        subject: 'இயற்பியல்',
+        unitNum: 1,
+        unitName: 'அலகு 1: அளவீடு',
+        q: 'கூற்று (A): 0°C = 273.16 K நாம் அதை முழு எண்ணாக 273 K என எடுத்துக் கொள்கிறோம். காரணம் (R): செல்சியஸ் அளவை கெல்வின் அளவிற்கு மாற்றும் போது 273 ஐக் கூட்டினால் போதுமானது.',
+        options: [
+          'A மற்றும் R இரண்டும் சரி. ஆனால் R என்பது சரியான விளக்கம் அல்ல.',
+          'A மற்றும் R இரண்டும் சரி. மேலும் R என்பது சரியான விளக்கம்.',
+          'A சரி ஆனால் R தவறு',
+          'A தவறு ஆனால் R சரி'
+        ],
+        answer: 1
+      },
+      {
+        id: 'u1_7',
+        subject: 'இயற்பியல்',
+        unitNum: 1,
+        unitName: 'அலகு 1: அளவீடு',
+        q: 'கூற்று (A): இரண்டு வான் பொருட்களுக்கு இடையே உள்ள தொலைவு ஒளி ஆண்டு என்ற அலகினால் அளக்கப்படுகிறது. காரணம் (R): ஒளியானது தொடர்ந்து ஒரு ஆண்டு செல்லக்கூடிய தொலைவு ஓர் ஒளி ஆண்டு எனப்படும்.',
+        options: [
+          'A மற்றும் R இரண்டும் சரி. ஆனால் R என்பது சரியான விளக்கம் அல்ல.',
+          'A மற்றும் R இரண்டும் சரி. மேலும் R என்பது சரியான விளக்கம்.',
+          'A சரி ஆனால் R தவறு',
+          'A தவறு ஆனால் R சரி'
+        ],
+        answer: 1
+      },
+
+      // அலகு 2: இயக்கம் (இயற்பியல்)
+      {
+        id: 'u2_1',
+        subject: 'இயற்பியல்',
+        unitNum: 2,
+        unitName: 'அலகு 2: இயக்கம்',
+        q: 'திசைவேகம் - காலம் வரைபடம் உள்ளடக்கும் பரப்பளவு எதனைப் பிரதிபலிக்கிறது?',
+        options: ['நகரும் பொருளின் திசைவேகம்', 'நகரும் பொருள் அடைந்த இடப்பெயர்ச்சி', 'நகரும் பொருளின் வேகம்', 'நகரும் பொருளின் முடுக்கம்'],
+        answer: 1
+      },
+      {
+        id: 'u2_2',
+        subject: 'இயற்பியல்',
+        unitNum: 2,
+        unitName: 'அலகு 2: இயக்கம்',
+        q: 'கீழ்க்கண்டவற்றில் எது பெரும்பாலும் சீரான வட்ட இயக்கம் அல்ல?',
+        options: ['சூரியனைச் சுற்றி வரும் பூமியின் இயக்கம்', 'வட்டப் பாதையில் சுற்றி வரும் பொம்மை ரயிலின் இயக்கம்', 'வட்டப் பாதையில் செல்லும் பந்தய மகிழுந்து', 'கடிகாரத்தில் மணி முள்ளின் இயக்கம்'],
+        answer: 2
+      },
+      {
+        id: 'u2_3',
+        subject: 'இயற்பியல்',
+        unitNum: 2,
+        unitName: 'அலகு 2: இயக்கம்',
+        q: 'துணி துவைக்கும் இயந்திரத்தில் ஆடையை உலர்த்தப் பயன்படும் விசை',
+        options: ['மையநோக்கு விசை', 'மையவிலக்கு விசை', 'புவிஈர்ப்பு விசை', 'நிலை மின்னியல் விசை'],
+        answer: 1
+      },
+      {
+        id: 'u2_4',
+        subject: 'இயற்பியல்',
+        unitNum: 2,
+        unitName: 'அலகு 2: இயக்கம்',
+        q: 'முடுக்கத்தின் அலகு',
+        options: ['மீ/விநாடி', 'மீ/விநாடி²', 'மீ விநாடி', 'மீ விநாடி²'],
+        answer: 1
+      },
+
+      // அலகு 3: பாய்மங்கள் (இயற்பியல்)
+      {
+        id: 'u3_1',
+        subject: 'இயற்பியல்',
+        unitNum: 3,
+        unitName: 'அலகு 3: பாய்மங்கள்',
+        q: 'நீரில் மூழ்கியிருக்கும் காற்றுக்குமிழி மேலே எழும்பும் போது, அதன் அளவு',
+        options: ['குறையும்', 'அதிகரிக்கும்', 'அதே அளவில் இருக்கும்', 'குறையும் அல்லது அதிகரிக்கும்'],
+        answer: 1
+      },
+      {
+        id: 'u3_2',
+        subject: 'இயற்பியல்',
+        unitNum: 3,
+        unitName: 'அலகு 3: பாய்மங்கள்',
+        q: 'வளிமண்டலத்தில் மேகங்கள் மிதப்பதற்கு அவற்றின் குறைந்த .......... காரணமாகும்.',
+        options: ['அடர்த்தி', 'அழுத்தம்', 'திசைவேகம்', 'நிறை'],
+        answer: 0
+      },
+      {
+        id: 'u3_3',
+        subject: 'இயற்பியல்',
+        unitNum: 3,
+        unitName: 'அலகு 3: பாய்மங்கள்',
+        q: 'அழுத்த சமையற்கலனில் (Pressure cooker) உணவு விரைவாக சமைக்கப்படுவதற்குக் காரணம், அதனுடைய',
+        options: [
+          'அதிகரிக்கப்பட்ட அழுத்தம் கொதி நிலையைக் குறைக்கிறது',
+          'அதிகரிக்கப்பட்ட அழுத்தம் கொதி நிலையை உயர்த்துகிறது',
+          'குறைக்கப்பட்ட அழுத்தம் கொதி நிலையை உயர்த்துகிறது',
+          'அதிகரிக்கப்பட்ட அழுத்தம் உருகு நிலையைக் குறைக்கிறது'
+        ],
+        answer: 1
+      },
+
+      // அலகு 4: மின்னூட்டமும் மின்னோட்டமும் (இயற்பியல்)
+      {
+        id: 'u4_1',
+        subject: 'இயற்பியல்',
+        unitNum: 4,
+        unitName: 'அலகு 4: மின்னூட்டமும் மின்னோட்டமும்',
+        q: 'ஒரு பொருளில் நேர் மின்னூட்டம் தோன்றுவதன் காரணம்',
+        options: ['எலக்ட்ரான்களின் ஏற்பு', 'புரோட்டான்களின் ஏற்பு', 'எலக்ட்ரான்களின் இழப்பு', 'புரோட்டான்களின் இழப்பு'],
+        answer: 2
+      },
+      {
+        id: 'u4_2',
+        subject: 'இயற்பியல்',
+        unitNum: 4,
+        unitName: 'அலகு 4: மின்னூட்டமும் மின்னோட்டமும்',
+        q: 'சீப்பினால் தலைமுடியைக் கோதுவதனால்',
+        options: ['மின்னூட்டங்கள் உருவாக்கப்படுகின்றன', 'மின்னூட்டங்கள் இடம் பெயர்கின்றன', 'அ அல்லது ஆ', 'இரண்டும் அல்ல'],
+        answer: 1
+      },
+      {
+        id: 'u4_3',
+        subject: 'இயற்பியல்',
+        unitNum: 4,
+        unitName: 'அலகு 4: மின்னூட்டமும் மின்னோட்டமும்',
+        q: 'மின்முலாம் பூசுதல் எதற்கு எடுத்துக்காட்டு?',
+        options: ['வெப்ப விளைவு', 'வேதி விளைவு', 'பாய்வு விளைவு', 'காந்த விளைவு'],
+        answer: 1
+      },
+
+      // அலகு 5: காந்தவியல் மற்றும் மின்காந்தவியல் (இயற்பியல்)
+      {
+        id: 'u5_1',
+        subject: 'இயற்பியல்',
+        unitNum: 5,
+        unitName: 'அலகு 5: காந்தவியல் மற்றும் மின்காந்தவியல்',
+        q: 'காந்தப்பாய அடர்த்தியின் அலகு',
+        options: ['வெபர்', 'வெபர் / மீட்டர்', 'வெபர் / மீட்டர்²', 'வெபர் மீட்டர்²'],
+        answer: 2
+      },
+      {
+        id: 'u5_2',
+        subject: 'இயற்பியல்',
+        unitNum: 5,
+        unitName: 'அலகு 5: காந்தவியல் மற்றும் மின்காந்தவியல்',
+        q: 'பின்வருவனவற்றுள் காந்தத்தால் கவரப்படும் பொருள்',
+        options: ['மரப்பொருள்கள்', 'ஏதேனும் ஓர் உலோகம்', 'தாமிரம்', 'இரும்பு மற்றும் எஃகு'],
+        answer: 3
+      },
+
+      // அலகு 6: ஒளி (இயற்பியல்)
+      {
+        id: 'u6_1',
+        subject: 'இயற்பியல்',
+        unitNum: 6,
+        unitName: 'அலகு 6: ஒளி',
+        q: 'டார்ச் விளக்கில் எதிரொளிப்பானாகப் பயன்படுவது',
+        options: ['குழியாடி', 'குவியாடி', 'சமதள ஆடி', 'கண்ணாடி'],
+        answer: 0
+      },
+      {
+        id: 'u6_2',
+        subject: 'இயற்பியல்',
+        unitNum: 6,
+        unitName: 'அலகு 6: ஒளி',
+        q: 'பெரிதான, மாய பிம்பங்களை உருவாக்குவது',
+        options: ['குழியாடி', 'குவியாடி', 'சமதள ஆடி', 'எதுவுமில்லை'],
+        answer: 0
+      },
+      {
+        id: 'u6_3',
+        subject: 'இயற்பியல்',
+        unitNum: 6,
+        unitName: 'அலகு 6: ஒளி',
+        q: 'எதிரொளிக்கும் பகுதி வெளிப்புறமாக வளைந்திருப்பின், அது',
+        options: ['குழியாடி', 'குவியாடி', 'சமதள ஆடி', 'முப்பட்டகம்'],
+        answer: 1
+      },
+      {
+        id: 'u6_4',
+        subject: 'இயற்பியல்',
+        unitNum: 6,
+        unitName: 'அலகு 6: ஒளி',
+        q: 'முப்பட்டகம் ஒன்றின் வழியே ஒளிக்கற்றை பாயும்போது, அது',
+        options: ['எதிரொளிக்கப்படுகிறது', 'விலகலடைகிறது மற்றும் நிறப்பிரிகை அடைகிறது', 'விலகல் மட்டும் அடைகிறது', 'நிறப்பிரிகை மட்டும் அடைகிறது'],
+        answer: 1
+      },
+
+      // அலகு 7: வெப்பம் (இயற்பியல்)
+      {
+        id: 'u7_1',
+        subject: 'இயற்பியல்',
+        unitNum: 7,
+        unitName: 'அலகு 7: வெப்பம்',
+        q: 'கலோரி என்பது எதனுடைய அலகு?',
+        options: ['வெப்பம்', 'வேலை', 'வெப்பநிலை', 'உணவு'],
+        answer: 0
+      },
+      {
+        id: 'u7_2',
+        subject: 'இயற்பியல்',
+        unitNum: 7,
+        unitName: 'அலகு 7: வெப்பம்',
+        q: 'வெப்பநிலையின் SI அலகு',
+        options: ['ஃபாரன்ஹீட்', 'ஜூல்', 'செல்சியஸ்', 'கெல்வின்'],
+        answer: 3
+      },
+      {
+        id: 'u7_3',
+        subject: 'இயற்பியல்',
+        unitNum: 7,
+        unitName: 'அலகு 7: வெப்பம்',
+        q: 'ஒரே நீளமுள்ள இரண்டு உருளை வடிவிலுள்ள கம்பிகளின் குறுக்கு வெட்டுப் பரப்பின் விகிதம் 2:1. இரண்டு கம்பிகளும் ஒரே மாதிரியான பொருளினால் செய்யப்பட்டிருந்தால் எந்தக் கம்பி வெப்பத்தை அதிகம் கடத்தும்?',
+        options: ['இரண்டும்', 'கம்பி - 2', 'கம்பி - 1', 'எதுவும் இல்லை'],
+        answer: 2
+      },
+      {
+        id: 'u7_4',
+        subject: 'இயற்பியல்',
+        unitNum: 7,
+        unitName: 'அலகு 7: வெப்பம்',
+        q: 'மூலக்கூறுகளின் இயக்கமின்றி வெப்பமானது ஒரு மூலக்கூறில் இருந்து அருகில் இருக்கும் மற்றொரு மூலக்கூறுக்கு வெப்பத்தைக் கடத்தும் முறையின் பெயர் என்ன?',
+        options: ['வெப்பக்கதிர்வீச்சு', 'வெப்பக்கடத்தல்', 'வெப்பச்சலனம்', 'ஆ மற்றும் இ'],
+        answer: 1
+      },
+
+      // அலகு 8: ஒலி (இயற்பியல்)
+      {
+        id: 'u8_1',
+        subject: 'இயற்பியல்',
+        unitNum: 8,
+        unitName: 'அலகு 8: ஒலி',
+        q: 'இசைக் கச்சேரிகளில் ஜால்ரா எனும் இசைக்கருவியை இசைக்கும் போது எது அதிர்வடையும்?',
+        options: ['நீட்டிக்கப்பட்ட கம்பி', 'காற்றுத்தம்பம்', 'நீட்டிக்கப்பட்ட சவ்வு', 'உலோகத் தகடு'],
+        answer: 3
+      },
+      {
+        id: 'u8_2',
+        subject: 'இயற்பியல்',
+        unitNum: 8,
+        unitName: 'அலகு 8: ஒலி',
+        q: 'காற்றில் எப்பொழுது ஒலி பயணிக்கும்?',
+        options: [
+          'காற்றில் ஈரப்பதம் இல்லாதபோது',
+          'துகள்கள் ஒரு இடத்திலிருந்து மற்றொரு இடத்திற்கு நகரும்போது',
+          'துகள்களும் அதிர்வுகளும் ஒரு இடத்திலிருந்து வேறிடத்திற்கு நகரும்போது',
+          'அதிர்வுகள் நகரும்போது'
+        ],
+        answer: 3
+      },
+
+      // அலகு 9: அண்டம் (இயற்பியல்)
+      {
+        id: 'u9_1',
+        subject: 'இயற்பியல்',
+        unitNum: 9,
+        unitName: 'அலகு 9: அண்டம்',
+        q: 'சூரிய மையக் கொள்கையை முன்மொழிந்தவர் யார்?',
+        options: ['டைக்கோ பிராஹே', 'ஆர்க்கிமிடிஸ்', 'நிகோலஸ் கோபர்நிக்கஸ்', 'டாலமி'],
+        answer: 2
+      },
+      {
+        id: 'u9_2',
+        subject: 'இயற்பியல்',
+        unitNum: 9,
+        unitName: 'அலகு 9: அண்டம்',
+        q: 'இவற்றுள் எது வெளிப்புற சூரியமண்டலத்தில் உள்ள கோள் அல்ல?',
+        options: ['புதன்', 'சனி', 'யுரேனஸ்', 'நெஃப்டியூன்'],
+        answer: 0
+      },
+      {
+        id: 'u9_3',
+        subject: 'இயற்பியல்',
+        unitNum: 9,
+        unitName: 'அலகு 9: அண்டம்',
+        q: 'செரஸ் என்பது _________',
+        options: ['விண்கல்', 'விண்மீன்', 'கோள்', 'சிறுகோள்'],
+        answer: 3
+      },
+
+      // அலகு 10: நம்மைச் சுற்றியுள்ள பொருட்கள் (வேதியியல்)
+      {
+        id: 'u10_1',
+        subject: 'வேதியியல்',
+        unitNum: 10,
+        unitName: 'அலகு 10: நம்மைச் சுற்றியுள்ள பொருட்கள்',
+        q: 'மிக அதிக வேகத்தில் சுழலச் செய்து, கனமான பொருட்களிலிருந்து லேசான பொருட்களைப் பிரித்தெடுக்கும் முறை',
+        options: ['வடிகட்டல்', 'வண்டல்', 'சாய்த்து வடித்தல்', 'மைய விலக்கம்'],
+        answer: 3
+      },
+      {
+        id: 'u10_2',
+        subject: 'வேதியியல்',
+        unitNum: 10,
+        unitName: 'அலகு 10: நம்மைச் சுற்றியுள்ள பொருட்கள்',
+        q: 'பின்வருவனவற்றுள் …………….. ஒரு கலவை.',
+        options: ['சாதாரண உப்பு', 'தூய வெள்ளி', 'கார்பன் டை ஆக்ஸைடு', 'சாறு'],
+        answer: 3
+      },
+      {
+        id: 'u10_3',
+        subject: 'வேதியியல்',
+        unitNum: 10,
+        unitName: 'அலகு 10: நம்மைச் சுற்றியுள்ள பொருட்கள்',
+        q: 'ஒரு துளி மையினை நாம் நீரில் கலக்கும்போது நமக்குக் கிடைப்பது',
+        options: ['பலபடித்தான கலவை', 'சேர்மம்', 'ஒரு படித்தான கலவை', 'தொங்கல்'],
+        answer: 2
+      },
+
+      // அலகு 11: அணு அமைப்பு (வேதியியல்)
+      {
+        id: 'u11_1',
+        subject: 'வேதியியல்',
+        unitNum: 11,
+        unitName: 'அலகு 11: அணு அமைப்பு',
+        q: 'தவறான ஒன்றைக் கண்டுபிடி.',
+        options: ['₈O¹⁸, ₁₇Cl³⁷', '₁₈Ar⁴⁰, ₇N¹⁴', '₁₄Si³⁰, ₁₅P³¹', '₂₀Ca⁴⁰, ₁₉K³⁹'],
+        answer: 2
+      },
+      {
+        id: 'u11_2',
+        subject: 'வேதியியல்',
+        unitNum: 11,
+        unitName: 'அலகு 11: அணு அமைப்பு',
+        q: 'நியூட்ரான் எண்ணிக்கையின் மாற்றம், அந்த அணுவை இவ்வாறு மாற்றுகிறது.',
+        options: ['ஒரு அயனி', 'ஒரு ஐசோடோப்', 'ஒரு ஐசோபார்', 'வேறு தனிமம்'],
+        answer: 1
+      },
+      {
+        id: 'u11_3',
+        subject: 'வேதியியல்',
+        unitNum: 11,
+        unitName: 'அலகு 11: அணு அமைப்பு',
+        q: 'நியூக்ளியான் குறிப்பது',
+        options: ['புரோட்டான் + எலக்ட்ரான்', 'நியூட்ரான் மட்டும்', 'எலக்ட்ரான் + நியூட்ரான்', 'புரோட்டான் + நியூட்ரான்'],
+        answer: 3
+      },
+
+      // அலகு 12: தனிமங்களின் வகைப்பாட்டு அட்டவணை (வேதியியல்)
+      {
+        id: 'u12_1',
+        subject: 'வேதியியல்',
+        unitNum: 12,
+        unitName: 'அலகு 12: தனிமங்களின் வகைப்பாட்டு அட்டவணை',
+        q: 'டாப்ரீனீர் மும்மை விதியோடு தொடர்பு கொண்டிருந்தால் நியூலாந்தோடு தொடர்புடையது எது?',
+        options: ['நவீன தனிம அட்டவணை', 'ஹுண்ட்ஸ் விதி', 'எண்ம விதி', 'பௌலீயின் விலக்கல் கோட்பாடு'],
+        answer: 2
+      },
+      {
+        id: 'u12_2',
+        subject: 'வேதியியல்',
+        unitNum: 12,
+        unitName: 'அலகு 12: தனிமங்களின் வகைப்பாட்டு அட்டவணை',
+        q: 'நவீன தனிம அட்டவணை ஒரு தனிமத்தின் இயற்பியல் மற்றும் வேதியியல் பண்புகள் அவற்றின் ……………… இன் ஆவர்த்தன செயல்பாடாகும் எனக் கூறுகிறது.',
+        options: ['அணு எண்', 'அணு நிறை', 'ஒத்த தன்மை', 'முரண்பாடு'],
+        answer: 0
+      },
+
+      // அலகு 13: வேதிப்பிணைப்பு (வேதியியல்)
+      {
+        id: 'u13_1',
+        subject: 'வேதியியல்',
+        unitNum: 13,
+        unitName: 'அலகு 13: வேதிப்பிணைப்பு',
+        q: 'கார்பன் அணுவில் உள்ள இணைதிறன் எலக்ட்ரான்களின் எண்ணிக்கை',
+        options: ['2', '4', '3', '5'],
+        answer: 1
+      },
+      {
+        id: 'u13_2',
+        subject: 'வேதியியல்',
+        unitNum: 13,
+        unitName: 'அலகு 13: வேதிப்பிணைப்பு',
+        q: 'சோடியத்தின் அணு எண் 11. அது ............. நெருக்கமான மந்த வாயுவின் நிலையான எலக்ட்ரான் அமைப்பைப் பெறுகிறது.',
+        options: ['ஒரு எலக்ட்ரானை ஏற்று', 'இரண்டு எலக்ட்ரான்களை ஏற்று', 'ஒரு எலக்ட்ரானை இழந்து', 'இரண்டு எலக்ட்ரான்களை இழந்து'],
+        answer: 2
+      },
+      {
+        id: 'u13_3',
+        subject: 'வேதியியல்',
+        unitNum: 13,
+        unitName: 'அலகு 13: வேதிப்பிணைப்பு',
+        q: 'வேதிவினைகளில் எலக்ட்ரான்களை ஏற்று எதிர் அயனியாக மாறக்கூடிய தனிமம்',
+        options: ['பொட்டாசியம்', 'கால்சியம்', 'புளூரின்', 'இரும்பு'],
+        answer: 2
+      },
+
+      // அலகு 14: அமிலங்கள், காரங்கள் மற்றும் உப்புகள் (வேதியியல்)
+      {
+        id: 'u14_1',
+        subject: 'வேதியியல்',
+        unitNum: 14,
+        unitName: 'அலகு 14: அமிலங்கள், காரங்கள் மற்றும் உப்புகள்',
+        q: 'Zn + 2HCl → ZnCl₂ + ______ ↑',
+        options: ['H₂', 'O₂', 'CO₂', 'Cl₂'],
+        answer: 0
+      },
+      {
+        id: 'u14_2',
+        subject: 'வேதியியல்',
+        unitNum: 14,
+        unitName: 'அலகு 14: அமிலங்கள், காரங்கள் மற்றும் உப்புகள்',
+        q: 'ஆப்பிளில் உள்ள அமிலம் மாலிக் அமிலம்; ஆரஞ்சில் உள்ள அமிலம் ______',
+        options: ['சிட்ரிக் அமிலம்', 'அஸ்கார்பிக் அமிலம்', 'டார்டாரிக் அமிலம்', 'ஆக்சாலிக் அமிலம்'],
+        answer: 1
+      },
+      {
+        id: 'u14_3',
+        subject: 'வேதியியல்',
+        unitNum: 14,
+        unitName: 'அலகு 14: அமிலங்கள், காரங்கள் மற்றும் உப்புகள்',
+        q: 'தாவரங்கள் மற்றும் விலங்குகளில் உள்ளவை கரிம அமிலங்கள்; பாறைகளிலும், கனிமப் பொருள்களிலும் இருக்கும் அமிலம் ______',
+        options: ['கனிம அமிலம்', 'வலிமை குறைந்த அமிலம்', 'கரிம அமிலம்', 'அமில நீக்கி'],
+        answer: 0
+      },
+      {
+        id: 'u14_4',
+        subject: 'வேதியியல்',
+        unitNum: 14,
+        unitName: 'அலகு 14: அமிலங்கள், காரங்கள் மற்றும் உப்புகள்',
+        q: 'அமிலமானது நீல லிட்மஸ் தாளை ______ ஆக மாற்றும்.',
+        options: ['பச்சை', 'சிவப்பு', 'ஆரஞ்சு', 'மஞ்சள்'],
+        answer: 1
+      },
+
+      // அலகு 15: கார்பனும் அவற்றின் சேர்மங்களும் (வேதியியல்)
+      {
+        id: 'u15_1',
+        subject: 'வேதியியல்',
+        unitNum: 15,
+        unitName: 'அலகு 15: கார்பனும் அவற்றின் சேர்மங்களும்',
+        q: 'ஒரு தனிமம் வேறுபட்ட அமைப்பையும், ஒரே மூலக்கூறு வாய்ப்பாட்டையும் கொண்டிருப்பது',
+        options: ['மாற்றியம்', 'புறவேற்றுமை வடிவம்', 'சங்கிலித் தொடராக்கம்', 'படிகமாக்கல்'],
+        answer: 0
+      },
+      {
+        id: 'u15_2',
+        subject: 'வேதியியல்',
+        unitNum: 15,
+        unitName: 'அலகு 15: கார்பனும் அவற்றின் சேர்மங்களும்',
+        q: 'கார்பன் அதிகப்படியான கரிமச் சேர்மங்களை உருவாக்கக் காரணம்',
+        options: ['புறவேற்றுமை வடிவம்', 'மாற்றியம்', 'நான்கு இணைதிறன்', 'சங்கிலித் தொடராக்கம்'],
+        answer: 3
+      },
+
+      // அலகு 16: பயன்பாட்டு வேதியியல் (வேதியியல்)
+      {
+        id: 'u16_1',
+        subject: 'வேதியியல்',
+        unitNum: 16,
+        unitName: 'அலகு 16: பயன்பாட்டு வேதியியல்',
+        q: 'பென்சிலின் எனப்படும் எதிர் நுண்ணுயிரி ………………… லிருந்து பெறப்படுகிறது.',
+        options: ['தாவரங்கள்', 'நுண்ணுயிரிகள்', 'விலங்குகள்', 'சூரிய ஒளி'],
+        answer: 1
+      },
+      {
+        id: 'u16_2',
+        subject: 'வேதியியல்',
+        unitNum: 16,
+        unitName: 'அலகு 16: பயன்பாட்டு வேதியியல்',
+        q: '1% அயோடோபார்ம் …………………………. ஆக பயன்படுத்தப்படுகிறது.',
+        options: ['எதிர் நுண்ணுயிரி', 'மலேரியா மருந்து', 'புரைத்தடுப்பான்', 'அமில நீக்கி'],
+        answer: 2
+      },
+
+      // அலகு 17: விலங்குலகம் (உயிரியல்)
+      {
+        id: 'u17_1',
+        subject: 'உயிரியல்',
+        unitNum: 17,
+        unitName: 'அலகு 17: விலங்குலகம்',
+        q: 'பின்வரும் தொகுதிகளில் கடல் வாழ் உயிரினங்களை மட்டும் கண்டறிக.',
+        options: ['மெல்லுடலிகள்', 'துளையுடலிகள்', 'குழியுடலிகள்', 'முட்தோலிகள்'],
+        answer: 3
+      },
+      {
+        id: 'u17_2',
+        subject: 'உயிரியல்',
+        unitNum: 17,
+        unitName: 'அலகு 17: விலங்குலகம்',
+        q: 'மீசோகிளியா காணப்படுவது',
+        options: ['துளையுடலிகள்', 'குழியுடலிகள்', 'வளைதசையுடலிகள்', 'கணுக்காலிகள்'],
+        answer: 1
+      },
+      {
+        id: 'u17_3',
+        subject: 'உயிரியல்',
+        unitNum: 17,
+        unitName: 'அலகு 17: விலங்குலகம்',
+        q: 'பின்வரும் ஜோடிகளில் எது குளிர் இரத்தப்பிராணி அல்ல?',
+        options: ['மீன்கள் மற்றும் இரு வாழ்விகள்', 'இருவாழ்விகள் மற்றும் பறவைகள்', 'பறவைகள் மற்றும் பாலூட்டிகள்', 'ஊர்வன மற்றும் பாலூட்டிகள்'],
+        answer: 2
+      },
+      {
+        id: 'u17_4',
+        subject: 'உயிரியல்',
+        unitNum: 17,
+        unitName: 'அலகு 17: விலங்குலகம்',
+        q: 'நான்கு அறைகளையுடைய இதயம் கொண்ட விலங்கினைக் கண்டறிக.',
+        options: ['பல்லி', 'பாம்பு', 'முதலை', 'ஓணான்'],
+        answer: 2
+      },
+      {
+        id: 'u17_5',
+        subject: 'உயிரியல்',
+        unitNum: 17,
+        unitName: 'அலகு 17: விலங்குலகம்',
+        q: 'மண்டையோடற்ற உயிரிகள் எவ்வாறு அழைக்கப்படுகின்றன?',
+        options: ['ஏக்ரேனியா', 'ஏசெபாலியா', 'ஏப்டீரியா', 'ஏசீலோமேட்டா'],
+        answer: 0
+      },
+      {
+        id: 'u17_6',
+        subject: 'உயிரியல்',
+        unitNum: 17,
+        unitName: 'அலகு 17: விலங்குலகம்',
+        q: 'இரு பாலின (Hermaphrodite) உயிரிகள் எவை?',
+        options: [
+          'ஹைடிரா, நாடாப்புழு, மண்புழு, ஆம்பியாக்சஸ்',
+          'ஹைடிரா, நாடாப்புழு, மண்புழு, அசிடியன்',
+          'ஹைடிரா, நாடாப்புழு, மண்புழு, பலனோகிளாசஸ்',
+          'ஹைடிரா, நாடாப்புழு, அஸ்காரிஸ், மண்புழு'
+        ],
+        answer: 1
+      },
+      {
+        id: 'u17_7',
+        subject: 'உயிரியல்',
+        unitNum: 17,
+        unitName: 'அலகு 17: விலங்குலகம்',
+        q: 'குளிர் இரத்தப் பிராணிகள் எவை?',
+        options: [
+          'மீன், தவளை, பல்லி, மனிதன்',
+          'மீன், தவளை, பல்லி, மாடு',
+          'மீன், தவளை, பல்லி, பாம்பு',
+          'மீன், தவளை, பல்லி, காகம்'
+        ],
+        answer: 2
+      },
+      {
+        id: 'u17_8',
+        subject: 'உயிரியல்',
+        unitNum: 17,
+        unitName: 'அலகு 17: விலங்குலகம்',
+        q: 'காற்றுறைகள் மற்றும் காற்றெலும்புகள் காணப்படுவது எதில்?',
+        options: ['மீன்', 'தவளை', 'பறவை', 'வௌவால்'],
+        answer: 2
+      },
+      {
+        id: 'u17_9',
+        subject: 'உயிரியல்',
+        unitNum: 17,
+        unitName: 'அலகு 17: விலங்குலகம்',
+        q: 'நாடாப்புழுவின் கழிவு நீக்க உறுப்பு எது?',
+        options: ['உடல் செல்கள்', 'நெஃப்ரீடியா', 'உடற்பரப்பு', 'சொலினோசைட்டுகள்'],
+        answer: 0
+      },
+      {
+        id: 'u17_10',
+        subject: 'உயிரியல்',
+        unitNum: 17,
+        unitName: 'அலகு 17: விலங்குலகம்',
+        q: 'குழல் போன்ற உணவுக்குழலைக் கொண்டது எது?',
+        options: ['ஹைடிரா', 'மண்புழு', 'நட்சத்திர மீன்', 'அஸ்காரிஸ் (உருளைப்புழு)'],
+        answer: 3
+      },
+
+      // அலகு 18: திசுக்களின் அமைப்பு (உயிரியல்)
+      {
+        id: 'u18_1',
+        subject: 'உயிரியல்',
+        unitNum: 18,
+        unitName: 'அலகு 18: திசுக்களின் அமைப்பு',
+        q: 'கீழ்கண்ட எது ஒரு கூட்டுத் திசுவாகும்?',
+        options: ['ஸ்கீளிரன்கைமா', 'சைலம்', 'கோலன்கைமா', 'பாரன்கைமா'],
+        answer: 1
+      },
+      {
+        id: 'u18_2',
+        subject: 'உயிரியல்',
+        unitNum: 18,
+        unitName: 'அலகு 18: திசுக்களின் அமைப்பு',
+        q: 'ஏரேன்கைமா எதில் கண்டறியப்படுகிறது?',
+        options: ['வறண்ட தாவரம்', 'சதுப்புநில தாவரம்', 'தொற்று தாவரம்', 'நீர்வாழ் தாவரம்'],
+        answer: 3
+      },
+      {
+        id: 'u18_3',
+        subject: 'உயிரியல்',
+        unitNum: 18,
+        unitName: 'அலகு 18: திசுக்களின் அமைப்பு',
+        q: 'மிருதுவான தசை காணப்படுவது',
+        options: ['தமனி', 'சிரை', 'கர்ப்பப்பை', 'அவை அனைத்திலும்'],
+        answer: 3
+      },
+
+      // அலகு 19: தாவர உலகம் - தாவர செயலியல் (உயிரியல்)
+      {
+        id: 'u19_1',
+        subject: 'உயிரியல்',
+        unitNum: 19,
+        unitName: 'அலகு 19: தாவர உலகம் - தாவர செயலியல்',
+        q: 'ஏறும் கொடிகள் தங்களுக்கு பொருத்தமான ஆதரவைக் கண்டறிய உதவும் இயக்க அசைவுகள்',
+        options: ['ஒளி சார்பசைவு', 'புவி சார்பசைவு', 'தொடு சார்பசைவு', 'வேதி சார்பசைவு'],
+        answer: 2
+      },
+      {
+        id: 'u19_2',
+        subject: 'உயிரியல்',
+        unitNum: 19,
+        unitName: 'அலகு 19: தாவர உலகம் - தாவர செயலியல்',
+        q: 'ஒளிச்சேர்க்கையின் போது நடைபெறுவது',
+        options: [
+          'CO₂ இழுக்கப்பட்டு O₂ வெளியேற்றப்படுகிறது.',
+          'நீர் ஒடுக்கமடைதல் மற்றும் CO₂ ஆக்ஸிகரணம் அடைதல்',
+          'நீர் மற்றும் CO₂ இரண்டுமே ஆக்ஸிகரணம் அடைதல்',
+          'CO₂ மற்றும் நீர் இரண்டுமே உற்பத்தி செய்யப்படுகின்றன.'
+        ],
+        answer: 0
+      },
+      {
+        id: 'u19_3',
+        subject: 'உயிரியல்',
+        unitNum: 19,
+        unitName: 'அலகு 19: தாவர உலகம் - தாவர செயலியல்',
+        q: 'நீர் தூண்டலுக்கு ஏற்ப தாவர வேர் வளைவது ……………… எனப்படும்.',
+        options: ['நடுக்கமுறு வளைதல்', 'ஒளிசார்பசைவு', 'நீர்சார்பசைவு', 'ஒளியுறு வளைதல்'],
+        answer: 2
+      },
+      {
+        id: 'u19_4',
+        subject: 'உயிரியல்',
+        unitNum: 19,
+        unitName: 'அலகு 19: தாவர உலகம் - தாவர செயலியல்',
+        q: 'இளம் நாற்றுகளை இருட்டறையில் வைக்க வேண்டும். பிறகு அதன் அருகில் எரியும் மெழுகுவர்த்தியினை சில நாட்களுக்கு வைக்க வேண்டும். இளம் நாற்றுகளின் மேல் முனைப்பகுதி எரியும் மெழுகுவர்த்தியை நோக்கி வளையும். இவ்வகை வளைதல் எதற்கு எடுத்துக்காட்டு?',
+        options: ['வேதி சார்பசைவு', 'நடுக்கமுறு வளைதல்', 'ஒளி சார்பசைவு', 'புவிஈர்ப்பு சார்பசைவு'],
+        answer: 2
+      },
+      {
+        id: 'u19_5',
+        subject: 'உயிரியல்',
+        unitNum: 19,
+        unitName: 'அலகு 19: தாவர உலகம் - தாவர செயலியல்',
+        q: 'தாவரத்தின் வேர் ……………………… ஆகும். (I. நேர் ஒளிசார்பசைவு ஆனால் எதிர் புவி ஈர்ப்பு சார்பசைவு, II. நேர் புவிஈர்ப்பு சார்பசைவு ஆனால் எதிர் ஒளி சார்பசைவு, III. எதிர் ஒளி சார்பசைவு ஆனால் நேர் நீர்சார்பசைவு, IV. எதிர் நீர் சார்பசைவு ஆனால் நேர் ஒளி சார்பசைவு)',
+        options: ['I மற்றும் II', 'II மற்றும் III', 'III மற்றும் IV', 'I மற்றும் IV'],
+        answer: 1
+      },
+      {
+        id: 'u19_6',
+        subject: 'உயிரியல்',
+        unitNum: 19,
+        unitName: 'அலகு 19: தாவர உலகம் - தாவர செயலியல்',
+        q: 'வெப்பத் தூண்டுதலுக்கு ஏற்ப தாவர உறுப்பு திசை சாரா தூண்டல் அசைவுகளை உருவாக்குவது ………… எனப்படும்.',
+        options: ['வெப்ப சார்பசைவு', 'வெப்பமுறு வளைதல்', 'வேதி சார்பசைவு', 'நடுக்கமுறு வளைதல்'],
+        answer: 1
+      },
+      {
+        id: 'u19_7',
+        subject: 'உயிரியல்',
+        unitNum: 19,
+        unitName: 'அலகு 19: தாவர உலகம் - தாவர செயலியல்',
+        q: 'இலையில் காணப்படும் பச்சையம் ………………………. க்கு தேவைப்படும்.',
+        options: ['ஒளிச்சேர்க்கை', 'நீராவிப்போக்கு', 'சார்பசைவு', 'திசை சாரா தூண்டல் அசைவு'],
+        answer: 0
+      },
+      {
+        id: 'u19_8',
+        subject: 'உயிரியல்',
+        unitNum: 19,
+        unitName: 'அலகு 19: தாவர உலகம் - தாவர செயலியல்',
+        q: 'நீராவிப் போக்கு ……………………………… ல் நடைபெறும்.',
+        options: ['பழம்', 'விதை', 'மலர்', 'இலைத்துளை'],
+        answer: 3
+      },
+
+      // அலகு 20: விலங்குகளின் உறுப்பு மண்டலங்கள் (உயிரியல்)
+      {
+        id: 'u20_1',
+        subject: 'உயிரியல்',
+        unitNum: 20,
+        unitName: 'அலகு 20: விலங்குகளின் உறுப்பு மண்டலங்கள்',
+        q: 'மூச்சுக்குழலின் துளைக்குள் உணவானது நுழைவதைத் தடுப்பது ______ ஆகும்.',
+        options: ['குரல்வளை முனை', 'கடின அண்ணம்', 'மிருதுவான அண்ணம்', 'குரல்வளை மூடி'],
+        answer: 3
+      },
+      {
+        id: 'u20_2',
+        subject: 'உயிரியல்',
+        unitNum: 20,
+        unitName: 'அலகு 20: விலங்குகளின் உறுப்பு மண்டலங்கள்',
+        q: 'பித்த நீர் ______ செரிக்க உதவுகிறது.',
+        options: ['புரதங்கள்', 'கார்போஹைட்ரேட்டுகள்', 'சர்க்கரை', 'கொழுப்புகள்'],
+        answer: 3
+      },
+      {
+        id: 'u20_3',
+        subject: 'உயிரியல்',
+        unitNum: 20,
+        unitName: 'அலகு 20: விலங்குகளின் உறுப்பு மண்டலங்கள்',
+        q: 'மனிதனின் இரைப்பையில் பெரும்பாலும் செரிப்பவை',
+        options: ['கார்போஹைட்ரேட்கள்', 'புரதங்கள்', 'கொழுப்பு', 'சுக்ரோஸ்'],
+        answer: 1
+      },
+
+      // அலகு 21: ஊட்டச்சத்து மற்றும் ஆரோக்கியம் (உயிரியல்)
+      {
+        id: 'u21_1',
+        subject: 'உயிரியல்',
+        unitNum: 21,
+        unitName: 'அலகு 21: ஊட்டச்சத்து மற்றும் ஆரோக்கியம்',
+        q: 'மனித உடலின் சில தேவைகளைப் பூர்த்தி செய்ய குறைந்த அளவே (மைக்ரோ) தேவைப்படும் ஊட்டச்சத்து.',
+        options: ['கார்போஹைட்ரேட்', 'புரோட்டீன்', 'வைட்டமின்', 'கொழுப்பு'],
+        answer: 2
+      },
+      {
+        id: 'u21_2',
+        subject: 'உயிரியல்',
+        unitNum: 21,
+        unitName: 'அலகு 21: ஊட்டச்சத்து மற்றும் ஆரோக்கியம்',
+        q: 'சிட்ரஸ் வகை பழங்களை உணவில் சேர்த்துக் கொள்வதன் மூலம் "ஸ்கர்வி" நோயைக் குணப்படுத்த முடியும் என்று கூறியவர்.',
+        options: ['ஜேம்ஸ் லிண்ட்', 'லூயிஸ் பாஸ்டர்', 'சார்லஸ் டார்வின்', 'ஐசக் நியூட்டன்'],
+        answer: 0
+      },
+      {
+        id: 'u21_3',
+        subject: 'உயிரியல்',
+        unitNum: 21,
+        unitName: 'அலகு 21: ஊட்டச்சத்து மற்றும் ஆரோக்கியம்',
+        q: 'வெங்காயம், உருளைக்கிழங்கு போன்றவை முளை கட்டுவதைத் தடுக்கும் முறை',
+        options: ['அதிக குளிர் நிலையில் பாதுகாத்தல்', 'கதிர்வீச்சு முறை', 'உப்பினைச் சேர்த்தல்', 'கலன்களில் அடைத்தல்'],
+        answer: 1
+      },
+      {
+        id: 'u21_4',
+        subject: 'உயிரியல்',
+        unitNum: 21,
+        unitName: 'அலகு 21: ஊட்டச்சத்து மற்றும் ஆரோக்கியம்',
+        q: 'மத்திய அரசின் உணவு மற்றும் உணவுக் கலப்படச் சட்டம் இயற்றப்பட்ட ஆண்டு',
+        options: ['1964', '1954', '1950', '1963'],
+        answer: 1
+      },
+      {
+        id: 'u21_5',
+        subject: 'உயிரியல்',
+        unitNum: 21,
+        unitName: 'அலகு 21: ஊட்டச்சத்து மற்றும் ஆரோக்கியம்',
+        q: 'உணவு கெட்டுப்போவதற்குக் காரணமாக உள்காரணியாகச் செயல்படுவது',
+        options: ['மெழுகுப் பூச்சு', 'சுகாதாரமற்ற சமையல் பாத்திரங்கள்', 'உணவின் ஈரத்தன்மை', 'செயற்கை உணவுப் பாதுகாப்புப் பொருட்கள்'],
+        answer: 2
+      },
+      {
+        id: 'u21_6',
+        subject: 'உயிரியல்',
+        unitNum: 21,
+        unitName: 'அலகு 21: ஊட்டச்சத்து மற்றும் ஆரோக்கியம்',
+        q: 'கூற்று: ஹீமோகுளோபினில் இரும்பு உள்ளது. காரணம்: இரும்புக் குறைபாடு இரத்தசோகை நோயை ஏற்படுத்துகிறது.',
+        options: [
+          'கூற்று மற்றும் காரணம் ஆகிய இரண்டும் சரி. காரணம் கூற்றின் சரியான விளக்கம்.',
+          'கூற்று மற்றும் காரணம் ஆகிய இரண்டும் சரி. காரணம் கூற்றின் சரியான விளக்கம் அல்ல.',
+          'கூற்று சரி. காரணம் தவறு.',
+          'கூற்று மற்றும் காரணம் இரண்டும் தவறு.'
+        ],
+        answer: 0
+      },
+      {
+        id: 'u21_7',
+        subject: 'உயிரியல்',
+        unitNum: 21,
+        unitName: 'அலகு 21: ஊட்டச்சத்து மற்றும் ஆரோக்கியம்',
+        q: 'கூற்று: அக்மார்க் என்பது ஒரு தரக் கட்டுப்பாட்டு நிறுவனம். காரணம்: ஐஎஸ்ஐ என்பது தரத்தின் குறியீடு.',
+        options: [
+          'கூற்று மற்றும் காரணம் ஆகிய இரண்டும் சரி. காரணம் கூற்றின் சரியான விளக்கம்.',
+          'கூற்று மற்றும் காரணம் ஆகிய இரண்டும் சரி. காரணம் கூற்றின் சரியான விளக்கம் அல்ல.',
+          'கூற்று சரி. காரணம் தவறு.',
+          'கூற்று மற்றும் காரணம் இரண்டும் தவறு.'
+        ],
+        answer: 1
+      },
+
+      // அலகு 22: நுண்ணுயிரிகளின் உலகம் (உயிரியல்)
+      {
+        id: 'u22_1',
+        subject: 'உயிரியல்',
+        unitNum: 22,
+        unitName: 'அலகு 22: நுண்ணுயிரிகளின் உலகம்',
+        q: 'கீழ்காண்பனவற்றுள் காற்றினால் பரப்பப்படுவது',
+        options: ['காசநோய்', 'மூளைக்காய்ச்சல்', 'டைபாய்டு', 'காலரா'],
+        answer: 0
+      },
+      {
+        id: 'u22_2',
+        subject: 'உயிரியல்',
+        unitNum: 22,
+        unitName: 'அலகு 22: நுண்ணுயிரிகளின் உலகம்',
+        q: 'மறைமுக விதத்தில் நோய் பரவும் வழிமுறை',
+        options: ['தும்மல்', 'இருமல்', 'கடத்திகள்', 'துளிர்தொற்று முறை'],
+        answer: 2
+      },
+      {
+        id: 'u22_3',
+        subject: 'உயிரியல்',
+        unitNum: 22,
+        unitName: 'அலகு 22: நுண்ணுயிரிகளின் உலகம்',
+        q: 'டிப்தீரியா எதைத் தாக்குகிறது?',
+        options: ['நுரையீரல்', 'தொண்டை', 'இரத்தம்', 'கல்லீரல்'],
+        answer: 1
+      },
+      {
+        id: 'u22_4',
+        subject: 'உயிரியல்',
+        unitNum: 22,
+        unitName: 'அலகு 22: நுண்ணுயிரிகளின் உலகம்',
+        q: 'காசநோயினால் பாதிக்கப்படும் முதன்மை உறுப்பு',
+        options: ['எலும்பு மஜ்ஜை', 'குடல்', 'மண்ணீரல்', 'நுரையீரல்'],
+        answer: 3
+      },
+      {
+        id: 'u22_5',
+        subject: 'உயிரியல்',
+        unitNum: 22,
+        unitName: 'அலகு 22: நுண்ணுயிரிகளின் உலகம்',
+        q: 'மூக்கின் வழியாக உடலினை அடையும் நுண்ணுயிரிகள் பெரும்பாலும் ……………………………… தாக்கும்.',
+        options: ['குடலினை', 'நுரையீரலினை', 'கல்லீரலினை', 'நிணநீர் முனைகளை'],
+        answer: 1
+      },
+      {
+        id: 'u22_6',
+        subject: 'உயிரியல்',
+        unitNum: 22,
+        unitName: 'அலகு 22: நுண்ணுயிரிகளின் உலகம்',
+        q: 'மஞ்சள் காமாலையால் பாதிக்கப்படும் உறுப்பு',
+        options: ['கல்லீரல்', 'நுரையீரல்', 'சிறுநீரகம்', 'மூளை'],
+        answer: 0
+      },
+      {
+        id: 'u22_7',
+        subject: 'உயிரியல்',
+        unitNum: 22,
+        unitName: 'அலகு 22: நுண்ணுயிரிகளின் உலகம்',
+        q: 'குழந்தை நிலையில் வாதத்தினைத் தரும் போலியோமைலிடிஸ் வைரஸானது இவ்வழியாக உடலினுள் செல்கிறது.',
+        options: ['தோல்', 'வாய் மற்றும் மூக்கு', 'காதுகள்', 'கண்'],
+        answer: 1
+      },
+
+      // அலகு 23: பொருளாதார உயிரியல் (உயிரியல்)
+      {
+        id: 'u23_1',
+        subject: 'உயிரியல்',
+        unitNum: 23,
+        unitName: 'அலகு 23: பொருளாதார உயிரியல்',
+        q: 'மீன் உற்பத்தி மற்றும் மேலாண்மை என்பது',
+        options: ['பிஸ்ஸி கல்ச்சர்', 'செரிகல்ச்சர்', 'அக்வா கல்ச்சர்', 'மோனா கல்ச்சர்'],
+        answer: 0
+      },
+      {
+        id: 'u23_2',
+        subject: 'உயிரியல்',
+        unitNum: 23,
+        unitName: 'அலகு 23: பொருளாதார உயிரியல்',
+        q: 'கீழ்கண்டவற்றில் எது அயல்நாட்டு இனம் அல்ல?',
+        options: ['ஜெர்சி', 'ஹோல்ஸ்டீன் - பிரிஸன்', 'ஷகிவால்', 'ப்ரௌன் சுவிஸ்'],
+        answer: 2
+      },
+      {
+        id: 'u23_3',
+        subject: 'உயிரியல்',
+        unitNum: 23,
+        unitName: 'அலகு 23: பொருளாதார உயிரியல்',
+        q: 'பின்வருவனவற்றுள் எது அயல்நாட்டு தேனீ இனம்?',
+        options: ['ஏபிஸ் மெல்லிபெரா', 'ஏபிஸ் டார்சோட்டா', 'ஏபிஸ் ப்ளோரா', 'ஏபிஸ் சிரானா'],
+        answer: 0
+      },
+      {
+        id: 'u23_4',
+        subject: 'உயிரியல்',
+        unitNum: 23,
+        unitName: 'அலகு 23: பொருளாதார உயிரியல்',
+        q: 'பின்வருவனவற்றில் எந்த ஒன்று முக்கிய இந்திய கெண்டை மீன் இல்லை?',
+        options: ['ரோகு', 'கட்லா', 'மிரிகால்', 'சின்காரா'],
+        answer: 3
+      },
+      {
+        id: 'u23_5',
+        subject: 'உயிரியல்',
+        unitNum: 23,
+        unitName: 'அலகு 23: பொருளாதார உயிரியல்',
+        q: 'தேன் கூட்டில் காணப்படும் வேலைக்காரத் தேனீக்கள் எதிலிருந்து உருவாகின்றன?',
+        options: ['கருவுறாத முட்டை', 'கருவுற்ற முட்டை', 'பார்த்தினோஜெனிஸிஸ்', 'ஆ மற்றும் இ'],
+        answer: 0
+      },
+      {
+        id: 'u23_6',
+        subject: 'உயிரியல்',
+        unitNum: 23,
+        unitName: 'அலகு 23: பொருளாதார உயிரியல்',
+        q: 'கீழ்கண்டவற்றில் அதிக அளவு பால் கொடுக்கும் பசுவினம் எது?',
+        options: ['ஹோல்ஸ்டீன் பிரிஸன்', 'டார்ஸெட்', 'ஷகிவால்', 'சிவப்பு சிந்தி'],
+        answer: 0
+      },
+      {
+        id: 'u23_7',
+        subject: 'உயிரியல்',
+        unitNum: 23,
+        unitName: 'அலகு 23: பொருளாதார உயிரியல்',
+        q: 'தேனீ வளர்ப்பில் பொதுவாக பயன்படுத்தப்படும் இந்திய தேனீ எது?',
+        options: ['ஏபிஸ் டார்சோட்டா', 'ஏபிஸ் ப்ளோரா', 'ஏபிஸ் மெல்லிபெரா', 'ஏபிஸ் இண்டிகா'],
+        answer: 3
+      },
+      {
+        id: 'u23_8',
+        subject: 'உயிரியல்',
+        unitNum: 23,
+        unitName: 'அலகு 23: பொருளாதார உயிரியல்',
+        q: 'மண்ணில்லாமல் தாவரங்களை வளர்க்கும் முறை',
+        options: ['தோட்டக்கலை', 'ஹைட்ரோபோனிக்ஸ்', 'போமாலஜி', 'இவற்றில் எதுவுமில்லை'],
+        answer: 1
+      },
+      {
+        id: 'u23_9',
+        subject: 'உயிரியல்',
+        unitNum: 23,
+        unitName: 'அலகு 23: பொருளாதார உயிரியல்',
+        q: 'பூஞ்சைகள் மற்றும் வாஸ்குலார் தாவரங்கள் நடத்தும் கூட்டுயிர் வாழ்க்கை',
+        options: ['லைக்கன்', 'ரைசோபியம்', 'மைக்கோரைசா', 'அசிட்டோபாக்டர்'],
+        answer: 2
+      },
+      {
+        id: 'u23_10',
+        subject: 'உயிரியல்',
+        unitNum: 23,
+        unitName: 'அலகு 23: பொருளாதார உயிரியல்',
+        q: 'காளான்களின் தாவர உடலம் என்பது',
+        options: ['காளான் விதை', 'மைசீலியம்', 'இலை', 'இவை அனைத்தும்'],
+        answer: 1
+      },
+
+      // அலகு 24: சூழ்நிலை அறிவியல் (உயிரியல்)
+      {
+        id: 'u24_1',
+        subject: 'உயிரியல்',
+        unitNum: 24,
+        unitName: 'அலகு 24: சூழ்நிலை அறிவியல்',
+        q: 'ஒரு உயிரினத்தின் வாழ்திறனையும், இனப்பெருக்கத்தினையும் பாதிக்கக் கூடிய உயிர்க் கோளத்தில் காணப்படும் அனைத்துக் காரணிகளும் ………………………. என அழைக்கப்படுகின்றன.',
+        options: ['உயிரியல் காரணங்கள்', 'உயிரற்ற காரணிகள்', 'உயிர்க் காரணிகள்', 'இயற் காரணிகள்'],
+        answer: 1
+      },
+      {
+        id: 'u24_2',
+        subject: 'உயிரியல்',
+        unitNum: 24,
+        unitName: 'அலகு 24: சூழ்நிலை அறிவியல்',
+        q: 'வட, தென் துருவங்களில் காணப்படும் பனிப்பாறைகளிலுள்ள பனிக்கட்டிகள் நேரடியாக ஆவியாக மாறும் நிலை ………………….. எனப்படும்.',
+        options: ['ஆவியாதல்', 'குளிர்வித்தல்', 'பதங்கமாதல்', 'உட்செலுத்துதல்'],
+        answer: 2
+      },
+      {
+        id: 'u24_3',
+        subject: 'உயிரியல்',
+        unitNum: 24,
+        unitName: 'அலகு 24: சூழ்நிலை அறிவியல்',
+        q: 'வளிமண்டல கார்பன் டைஆக்ஸைடு (CO₂) தாவரங்களுக்குள் உட்செல்லும் நிகழ்வு ………………………… எனப்படும்.',
+        options: ['ஒளிச்சேர்க்கை', 'உட்கிரகித்தல்', 'சுவாசித்தல்', 'சிதைத்தல்'],
+        answer: 0
+      },
+      {
+        id: 'u24_4',
+        subject: 'உயிரியல்',
+        unitNum: 24,
+        unitName: 'அலகு 24: சூழ்நிலை அறிவியல்',
+        q: '………………………….. ன் அளவு வளிமண்டலத்தில் உயர்வதன் விளைவாக பசுமை வீட்டு விளைவும் புவி வெப்பமயமாதலும் ஏற்படுகின்றன.',
+        options: ['கார்பன் மோனாக்சைடு', 'கந்தக டைஆக்ஸைடு', 'நைட்ரஜன் டைஆக்ஸைடு', 'கரியமில வாயு'],
+        answer: 3
+      },
+
+      // அலகு 25: லிப்ரே ஆபீஸ் இம்ப்ரஸ் (கணினி அறிவியல்)
+      {
+        id: 'u25_1',
+        subject: 'கணினி அறிவியல்',
+        unitNum: 25,
+        unitName: 'அலகு 25: லிப்ரே ஆபீஸ் இம்ப்ரஸ்',
+        q: '……………………….. என்பது தகவல்களின் கட்டமைக்கப்பட்ட விநியோகமாகும்.',
+        options: ['SlideShow', 'Page', 'WordArt', 'Presentation'],
+        answer: 3
+      },
+      {
+        id: 'u25_2',
+        subject: 'கணினி அறிவியல்',
+        unitNum: 25,
+        unitName: 'அலகு 25: லிப்ரே ஆபீஸ் இம்ப்ரஸ்',
+        q: 'Slide களை தொகுத்து முறைப்படுத்தி காட்சிப்படுத்துவது',
+        options: ['SlideShow', 'Charts', 'Page', 'Messages'],
+        answer: 0
+      },
+      {
+        id: 'u25_3',
+        subject: 'கணினி அறிவியல்',
+        unitNum: 25,
+        unitName: 'அலகு 25: லிப்ரே ஆபீஸ் இம்ப்ரஸ்',
+        q: 'ஒரு விளக்கக்காட்சி என்பது பல …………………… ஐ உள்ளடக்கியது.',
+        options: ['SlideShow', 'Slide', 'Place holders', 'Messages'],
+        answer: 1
+      },
+      {
+        id: 'u25_4',
+        subject: 'கணினி அறிவியல்',
+        unitNum: 25,
+        unitName: 'அலகு 25: லிப்ரே ஆபீஸ் இம்ப்ரஸ்',
+        q: '………………………. என்பது கவரும் விதமான உரைகளை சில்லில் உருவாக்க பயன்படுகிறது.',
+        options: ['SlideShow', 'Word art', 'Text', 'Header and Footer'],
+        answer: 1
+      }
+    ];
+
+    const OPTION_LABELS = ['அ', 'ஆ', 'இ', 'ஈ'];
+
+    // Derive unique units
+    const UNITS = [];
+    const unitMap = new Map();
+    QUESTION_BANK.forEach((item) => {
+      if (!unitMap.has(item.unitNum)) {
+        const u = {
+          unitNum: item.unitNum,
+          unitName: item.unitName,
+          subject: item.subject,
+          count: 0
+        };
+        unitMap.set(item.unitNum, u);
+        UNITS.push(u);
+      }
+      unitMap.get(item.unitNum).count += 1;
+    });
+
+    // App State
+    const state = {
+      subjectFilter: 'all',
+      selectedUnits: new Set(UNITS.map((u) => u.unitNum)),
+      mode: 'practice', // 'practice' | 'exam'
+      shuffle: true,
+      limit: 'all',
+      activeQuestions: [],
+      userAnswers: {}, // index -> optionIndex
+      currentIndex: 0,
+      score: 0,
+      timerId: null,
+      secondsRemaining: 0,
+      elapsedSeconds: 0,
+      startTimeMs: 0,
+      isSubmitted: false
+    };
+
+    // DOM Elements
+    const setupScreen = document.getElementById('setupScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultsScreen = document.getElementById('resultsScreen');
+    const unitsContainer = document.getElementById('unitsContainer');
+    const totalSelectedCount = document.getElementById('totalSelectedCount');
+    const setupError = document.getElementById('setupError');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+
+    // Theme Init
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('quiz9_theme');
+      } catch (e) {}
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+        themeIcon.textContent = '☀️';
+      } else {
+        themeIcon.textContent = '🌙';
+      }
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeIcon.textContent = isDark ? '☀️' : '🌙';
+      try {
+        localStorage.setItem('quiz9_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    });
+
+    // Setup Screen Rendering
+    function renderUnits() {
+      const filtered = state.subjectFilter === 'all'
+        ? UNITS
+        : UNITS.filter((u) => u.subject === state.subjectFilter);
+
+      unitsContainer.innerHTML = filtered.map((u) => {
+        const checked = state.selectedUnits.has(u.unitNum);
+        return `
+          <label class="flex items-center justify-between gap-2 p-3 rounded-xl border ${
+            checked
+              ? 'border-leaf-600 bg-leaf-50/70 dark:bg-leaf-900/25'
+              : 'border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40'
+          } cursor-pointer hover:border-leaf-500 transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <input type="checkbox" data-unit="${u.unitNum}" ${checked ? 'checked' : ''} class="unit-checkbox w-4 h-4 accent-leaf-700 rounded shrink-0" />
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">${u.unitName}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">${u.subject}</div>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 shrink-0">
+              ${u.count}
+            </span>
+          </label>
+        `;
+      }).join('');
+
+      updateSelectedCount();
+    }
+
+    function updateSelectedCount() {
+      const pool = QUESTION_BANK.filter((q) => state.selectedUnits.has(q.unitNum));
+      const limitVal = document.getElementById('limitSelect').value;
+      const effectiveCount = limitVal === 'all' ? pool.length : Math.min(pool.length, parseInt(limitVal, 10));
+      totalSelectedCount.textContent = effectiveCount;
+      if (pool.length > 0) {
+        setupError.classList.add('hidden');
+      }
+    }
+
+    // Event Delegation for Unit Checkboxes
+    unitsContainer.addEventListener('change', (e) => {
+      if (e.target.classList.contains('unit-checkbox')) {
+        const unitNum = parseInt(e.target.dataset.unit, 10);
+        if (e.target.checked) {
+          state.selectedUnits.add(unitNum);
+        } else {
+          state.selectedUnits.delete(unitNum);
+        }
+        renderUnits();
+      }
+    });
+
+    // Subject Tabs
+    document.getElementById('subjectTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.subject-tab');
+      if (!btn) return;
+      state.subjectFilter = btn.dataset.subject;
+      document.querySelectorAll('.subject-tab').forEach((b) => {
+        if (b === btn) {
+          b.className = 'subject-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-leaf-700 text-white transition';
+        } else {
+          b.className = 'subject-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+        }
+      });
+      renderUnits();
+    });
+
+    document.getElementById('selectAllBtn').addEventListener('click', () => {
+      const visible = state.subjectFilter === 'all'
+        ? UNITS
+        : UNITS.filter((u) => u.subject === state.subjectFilter);
+      visible.forEach((u) => state.selectedUnits.add(u.unitNum));
+      renderUnits();
+    });
+
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+      const visible = state.subjectFilter === 'all'
+        ? UNITS
+        : UNITS.filter((u) => u.subject === state.subjectFilter);
+      visible.forEach((u) => state.selectedUnits.delete(u.unitNum));
+      renderUnits();
+    });
+
+    document.getElementById('limitSelect').addEventListener('change', updateSelectedCount);
+
+    document.querySelectorAll('input[name="quizMode"]').forEach((radio) => {
+      radio.addEventListener('change', (e) => {
+        state.mode = e.target.value;
+        const pCard = document.getElementById('practiceModeCard');
+        const eCard = document.getElementById('examModeCard');
+        if (state.mode === 'practice') {
+          pCard.className = 'flex items-start gap-3 p-3 rounded-xl border-2 border-leaf-600 bg-leaf-50/60 dark:bg-leaf-900/20 cursor-pointer transition';
+          eCard.className = 'flex items-start gap-3 p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-leaf-500 cursor-pointer transition';
+        } else {
+          eCard.className = 'flex items-start gap-3 p-3 rounded-xl border-2 border-leaf-600 bg-leaf-50/60 dark:bg-leaf-900/20 cursor-pointer transition';
+          pCard.className = 'flex items-start gap-3 p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-leaf-500 cursor-pointer transition';
+        }
+      });
+    });
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuizWithQuestions(questions) {
+      if (!questions.length) {
+        setupError.classList.remove('hidden');
+        return;
+      }
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+      state.activeQuestions = questions;
+      state.userAnswers = {};
+      state.currentIndex = 0;
+      state.score = 0;
+      state.isSubmitted = false;
+      state.startTimeMs = Date.now();
+      state.elapsedSeconds = 0;
+
+      setupScreen.classList.add('hidden');
+      resultsScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+
+      if (state.mode === 'exam') {
+        state.secondsRemaining = questions.length * 60;
+        updateTimerOrScoreDisplay();
+        state.timerId = setInterval(() => {
+          state.secondsRemaining -= 1;
+          updateTimerOrScoreDisplay();
+          if (state.secondsRemaining <= 0) {
+            clearInterval(state.timerId);
+            state.timerId = null;
+            finishQuiz();
+          }
+        }, 1000);
+      } else {
+        updateTimerOrScoreDisplay();
+      }
+
+      renderQuestion();
+      renderPalette();
+    }
+
+    document.getElementById('startQuizBtn').addEventListener('click', () => {
+      let pool = QUESTION_BANK.filter((q) => state.selectedUnits.has(q.unitNum));
+      if (!pool.length) {
+        setupError.classList.remove('hidden');
+        return;
+      }
+      if (document.getElementById('shuffleToggle').checked) {
+        pool = shuffleArray(pool);
+      }
+      const limitVal = document.getElementById('limitSelect').value;
+      if (limitVal !== 'all') {
+        pool = pool.slice(0, parseInt(limitVal, 10));
+      }
+      startQuizWithQuestions(pool);
+    });
+
+    function formatTime(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerOrScoreDisplay() {
+      const box = document.getElementById('timerOrScoreBox');
+      if (state.mode === 'exam') {
+        box.textContent = `⏱️ நேரம்: ${formatTime(Math.max(0, state.secondsRemaining))}`;
+      } else {
+        let correctCount = 0;
+        Object.keys(state.userAnswers).forEach((idx) => {
+          if (state.userAnswers[idx] === state.activeQuestions[idx].answer) {
+            correctCount += 1;
+          }
+        });
+        state.score = correctCount;
+        box.textContent = `மதிப்பெண்: ${correctCount} / ${state.activeQuestions.length}`;
+      }
+    }
+
+    function renderQuestion() {
+      const idx = state.currentIndex;
+      const total = state.activeQuestions.length;
+      const qObj = state.activeQuestions[idx];
+      const chosen = state.userAnswers[idx];
+
+      document.getElementById('quizSubjectBadge').textContent = qObj.subject;
+      document.getElementById('quizUnitBadge').textContent = qObj.unitName;
+      document.getElementById('questionCounter').textContent = `வினா ${idx + 1} / ${total}`;
+      const answeredCount = Object.keys(state.userAnswers).length;
+      document.getElementById('answeredCounter').textContent = `விடையளித்தவை: ${answeredCount}`;
+      document.getElementById('progressBar').style.width = `${((idx + 1) / total) * 100}%`;
+      document.getElementById('questionText').textContent = `${idx + 1}. ${qObj.q}`;
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      const isPracticeAnswered = state.mode === 'practice' && chosen !== undefined;
+
+      optionsContainer.innerHTML = qObj.options.map((opt, oIdx) => {
+        let classes = 'option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-start gap-3 text-sm sm:text-base font-medium ';
+        if (isPracticeAnswered) {
+          if (oIdx === qObj.answer) {
+            classes += 'border-leaf-600 bg-leaf-50 dark:bg-leaf-900/40 text-leaf-900 dark:text-leaf-100';
+          } else if (oIdx === chosen) {
+            classes += 'border-red-500 bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200';
+          } else {
+            classes += 'border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 opacity-75';
+          }
+        } else if (chosen === oIdx) {
+          classes += 'border-leaf-600 bg-leaf-50 dark:bg-leaf-900/30 text-slate-900 dark:text-white';
+        } else {
+          classes += 'border-slate-200 dark:border-slate-700 hover:border-leaf-500 bg-white dark:bg-slate-800/50 text-slate-800 dark:text-slate-200';
+        }
+
+        return `
+          <button type="button" data-opt="${oIdx}" ${isPracticeAnswered ? 'disabled' : ''} class="${classes}">
+            <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs font-bold shrink-0">
+              ${OPTION_LABELS[oIdx]}
+            </span>
+            <span class="pt-0.5">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const feedbackBanner = document.getElementById('feedbackBanner');
+      if (isPracticeAnswered) {
+        const isCorrect = chosen === qObj.answer;
+        feedbackBanner.classList.remove('hidden');
+        if (isCorrect) {
+          feedbackBanner.className = 'rounded-xl p-4 text-sm border border-leaf-300 dark:border-leaf-800 bg-leaf-50 dark:bg-leaf-950/40 text-leaf-900 dark:text-leaf-200';
+          feedbackBanner.innerHTML = `<strong>சரியான விடை!</strong> (${OPTION_LABELS[qObj.answer]}) ${qObj.options[qObj.answer]}`;
+        } else {
+          feedbackBanner.className = 'rounded-xl p-4 text-sm border border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200';
+          feedbackBanner.innerHTML = `<strong>தவறான விடை.</strong> சரியான விடை: <strong>(${OPTION_LABELS[qObj.answer]}) ${qObj.options[qObj.answer]}</strong>`;
+        }
+      } else {
+        feedbackBanner.classList.add('hidden');
+      }
+
+      document.getElementById('prevBtn').disabled = idx === 0;
+      document.getElementById('nextBtn').classList.toggle('hidden', idx === total - 1);
+    }
+
+    document.getElementById('optionsContainer').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-opt]');
+      if (!btn || btn.disabled) return;
+      const optIdx = parseInt(btn.dataset.opt, 10);
+      state.userAnswers[state.currentIndex] = optIdx;
+      updateTimerOrScoreDisplay();
+      renderQuestion();
+      renderPalette();
+    });
+
+    function renderPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = state.activeQuestions.map((qObj, idx) => {
+        const chosen = state.userAnswers[idx];
+        const isCurrent = idx === state.currentIndex;
+        let cls = 'h-9 rounded-lg text-xs font-bold transition border ';
+        if (state.mode === 'practice' && chosen !== undefined) {
+          if (chosen === qObj.answer) {
+            cls += 'bg-leaf-600 text-white border-leaf-600 ';
+          } else {
+            cls += 'bg-red-500 text-white border-red-500 ';
+          }
+        } else if (chosen !== undefined) {
+          cls += 'bg-leaf-600 text-white border-leaf-600 ';
+        } else {
+          cls += 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-leaf-500 ';
+        }
+        if (isCurrent) {
+          cls += 'ring-2 ring-gold-500 ring-offset-1 dark:ring-offset-slate-900';
+        }
+        return `<button type="button" data-jump="${idx}" class="${cls}">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    document.getElementById('paletteGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-jump]');
+      if (!btn) return;
+      state.currentIndex = parseInt(btn.dataset.jump, 10);
+      renderQuestion();
+      renderPalette();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuestion();
+        renderPalette();
+      }
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+        renderPalette();
+      }
+    });
+
+    document.getElementById('exitQuizBtn').addEventListener('click', () => {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.add('hidden');
+      setupScreen.classList.remove('hidden');
+    });
+
+    function finishQuiz() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+      state.isSubmitted = true;
+      state.elapsedSeconds = Math.max(1, Math.round((Date.now() - state.startTimeMs) / 1000));
+
+      let correctCount = 0;
+      const wrongQuestions = [];
+      const unitStats = new Map();
+
+      state.activeQuestions.forEach((qObj, idx) => {
+        if (!unitStats.has(qObj.unitNum)) {
+          unitStats.set(qObj.unitNum, { unitName: qObj.unitName, total: 0, correct: 0 });
+        }
+        const stat = unitStats.get(qObj.unitNum);
+        stat.total += 1;
+
+        const chosen = state.userAnswers[idx];
+        if (chosen === qObj.answer) {
+          correctCount += 1;
+          stat.correct += 1;
+        } else {
+          wrongQuestions.push(qObj);
+        }
+      });
+
+      const total = state.activeQuestions.length;
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById('resScore').textContent = `${correctCount} / ${total}`;
+      document.getElementById('resPercent').textContent = `${pct}%`;
+      document.getElementById('resWrong').textContent = `${total - correctCount}`;
+      document.getElementById('resTime').textContent = formatTime(state.elapsedSeconds);
+      document.getElementById('resultEmoji').textContent = pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '📚';
+      document.getElementById('resultSubtitle').textContent =
+        pct >= 80
+          ? 'அருமை! மிகச் சிறப்பான மதிப்பெண் பெற்றுள்ளீர்கள்.'
+          : pct >= 50
+            ? 'நன்று! தவறான வினாக்களை மீண்டும் பயிற்சி செய்யுங்கள்.'
+            : 'தொடர்ந்து பயிற்சி செய்தால் முழு மதிப்பெண் பெறலாம்!';
+
+      const retryBtn = document.getElementById('retryWrongBtn');
+      if (wrongQuestions.length > 0) {
+        retryBtn.classList.remove('hidden');
+        retryBtn.onclick = () => startQuizWithQuestions(wrongQuestions);
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      // Render unit-wise breakdown
+      const unitReportContainer = document.getElementById('unitReportContainer');
+      unitReportContainer.innerHTML = Array.from(unitStats.values()).map((st) => {
+        const uPct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+            <div class="flex justify-between text-sm font-semibold">
+              <span>${st.unitName}</span>
+              <span class="text-leaf-700 dark:text-leaf-300">${st.correct} / ${st.total} (${uPct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full bg-leaf-600" style="width: ${uPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render review list
+      const reviewContainer = document.getElementById('reviewContainer');
+      reviewContainer.classList.add('hidden');
+      document.getElementById('toggleReviewBtn').textContent = 'விடைகளைப் பார்';
+      reviewContainer.innerHTML = state.activeQuestions.map((qObj, idx) => {
+        const chosen = state.userAnswers[idx];
+        const isCorrect = chosen === qObj.answer;
+        const chosenText = chosen !== undefined ? `(${OPTION_LABELS[chosen]}) ${qObj.options[chosen]}` : 'விடையளிக்கவில்லை';
+        const correctText = `(${OPTION_LABELS[qObj.answer]}) ${qObj.options[qObj.answer]}`;
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border ${
+            isCorrect ? 'border-leaf-300 dark:border-leaf-800' : 'border-red-300 dark:border-red-800'
+          } p-4 shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-500 dark:text-slate-400">${qObj.unitName}</span>
+              <span class="px-2 py-0.5 rounded-full font-bold ${
+                isCorrect
+                  ? 'bg-leaf-100 dark:bg-leaf-900/50 text-leaf-800 dark:text-leaf-300'
+                  : 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300'
+              }">
+                ${isCorrect ? 'சரி' : 'தவறு'}
+              </span>
+            </div>
+            <div class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${idx + 1}. ${qObj.q}</div>
+            <div class="text-xs sm:text-sm space-y-1">
+              <div class="${isCorrect ? 'text-leaf-700 dark:text-leaf-300' : 'text-red-600 dark:text-red-400'}">
+                உங்கள் விடை: <strong>${chosenText}</strong>
+              </div>
+              ${
+                !isCorrect
+                  ? `<div class="text-leaf-700 dark:text-leaf-300">சரியான விடை: <strong>${correctText}</strong></div>`
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.remove('hidden');
+    }
+
+    document.getElementById('submitQuizBtn').addEventListener('click', finishQuiz);
+
+    document.getElementById('toggleReviewBtn').addEventListener('click', () => {
+      const rev = document.getElementById('reviewContainer');
+      const isHidden = rev.classList.toggle('hidden');
+      document.getElementById('toggleReviewBtn').textContent = isHidden ? 'விடைகளைப் பார்' : 'விடைகளை மறை';
+    });
+
+    document.getElementById('newQuizBtn').addEventListener('click', () => {
+      resultsScreen.classList.add('hidden');
+      setupScreen.classList.remove('hidden');
+    });
+
+    // Init
+    initTheme();
+    renderUnits();
+  </script>
+</body>
+</html>
